@@ -42,3 +42,24 @@ js/armies.js: marching, camps, sieges and battles along the drawn path.
 ## The look (approved by the user on 22 Dec 2026)
 shots/reference/detail-city.png and detail-camp.png are the reference: warm light, straw, slate and clay, painted model world, rich but calm. Styles,
 models, armies and marks must fit into these pictures. Compare every visual change with them before it goes in.
+
+## Decisions (the user, 22 Dec 2026: "a big driver of fun would be the decisions you have to take. That they're unique and impactful but not random")
+This is the heart of the game and part of the first build. js/choices.js (story author) makes them, js/reign.js offers and carries them out.
+A decision is only offered if all of this holds:
+1. CAUSED. It grows out of something true in this reign that the player could have seen: an order they gave, a place, a person, a debt, a running
+   chain, an earlier decision. The first sentence shows the cause. Never "suddenly".
+2. TWO GOOD REASONS. Two or three answers, each of which a sensible ruler could defend, each giving up something the player cares about right now. No
+   right answer, no joke answer, no free middle way. What is scarce in this moment decides what is at stake.
+3. NOT RANDOM. The outcome follows from the state of the world and can be traced afterwards. The same choice in the same situation ends the same way.
+   Where something is truly uncertain, the text says so and says what it depends on, and the player can influence it beforehand.
+4. IT CHANGES THE WORLD FOR GOOD. A place, a custom, a law, a border, a person's fate, what a neighbour thinks of you: visible on the map within a
+   minute. No answer that only moves a number.
+5. IT COMES BACK. At least once, minutes or generations later, in a form that follows from the answer. You are immortal: grandchildren come with it.
+6. ONLY ONCE. A decision is never offered twice in a reign. It names real people and places of this world, and could not happen in another in the
+   same way. Earlier answers open, close and change later ones, so that two reigns grow apart.
+Rhythm: one weighty decision every 2 to 3 minutes. Time slows, it does not stop; waiting is an answer too, and says what will happen then. Small requests
+may come between them, but they look smaller.
+After the choice the player sees at once that it was heard: people move, a gate closes, somebody leaves. "Why?" on any later event leads back to it.
+`AEON.Choices.next(tale, facts) -> {tale, decision|null}`; `AEON.Choices.answer(tale, id, key, facts) -> {tale, text, effects, marks, later}`;
+`AEON.Choices.step(tale, facts, dt) -> {tale, returns:[...]}`; `facts` = what js/reign.js knows (people with names, towns, stores, works, neighbours and what
+they remember, chains, orders given, earlier answers). Plain JSON, deterministic. Claude may write further ones later through js/muse.js, by the same rules.
