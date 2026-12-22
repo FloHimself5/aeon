@@ -79,3 +79,8 @@ First build: spears, slingers or archers, and riders where there are horses. js/
 js/ages.js. Which types a nation can raise follows from its land, its buildings and what it has learned (horses from the plains, archers from the
 forest, knights from horses, iron and a village that keeps them), never from a list to tick. Each type is good against one and weak against
 another, and the choice says so in plain words. After the first build: knights, siege engines built on the spot, a breach or a surrender as a decision.
+
+## Buildings (the user: "I like the after but I think we could make it look better. You don't have to just do basic cube houses")
+Close up, no house is a box with a lid. js/houses.js (architect) makes real small buildings for each nation, seen from the player's usual distance: composed
+of several volumes, with a base, a body, a roof with depth and an edge, a way in, and signs of the people who live there. Far away the simple mesh stays.
+Bar: a screenshot of any town at close range could be the cover picture of the game. The approved light, colours and calm stay as they are.
