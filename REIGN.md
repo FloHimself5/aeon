@@ -63,3 +63,13 @@ After the choice the player sees at once that it was heard: people move, a gate 
 `AEON.Choices.next(tale, facts) -> {tale, decision|null}`; `AEON.Choices.answer(tale, id, key, facts) -> {tale, text, effects, marks, later}`;
 `AEON.Choices.step(tale, facts, dt) -> {tale, returns:[...]}`; `facts` = what js/reign.js knows (people with names, towns, stores, works, neighbours and what
 they remember, chains, orders given, earlier answers). Plain JSON, deterministic. Claude may write further ones later through js/muse.js, by the same rules.
+
+## Motion (the user: "animations to make things smooth, and also the progress and transitions")
+Nothing appears, disappears or jumps. js/motion.js (motion author) holds the shared timing, easing, springs, camera moves and the choreography of
+transitions; js/render.js, js/armies.js and js/lead.js use it, their owners put the calls in.
+- PROGRESS is seen on the thing itself, not on a bar: scaffolds and walls rise with the work, a forest thins tree by tree, a canal fills behind the diggers,
+  fields turn from earth to green to gold, a village grows house by house, a path is worn in by feet.
+- TRANSITIONS: borders creep, seasons and light glide, a new age arrives house by house, ruins sink in, sums at the top count softly.
+- MOVEMENT has weight: people and carts start, slow down and turn; companies ripple; the camera glides, never cuts, and always yields to the player's hand.
+- ANSWER: every touch is answered within 100 ms, choices unfold in under 200 ms, and nothing makes the player wait.
+- At higher speed motions shorten or blend, they never pile up. With reduced motion set in the system: short fades instead of travel.
