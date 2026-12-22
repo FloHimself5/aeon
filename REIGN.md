@@ -38,3 +38,7 @@ js/reign.js (rules author): `AEON.Reign.create(world, seed, {cell, name}) -> rei
 js/lead.js + reign.html + css/reign.css (interface author): time, orders beside the target, drawing paths, petitioners, word, sound.
 js/render.js: `view.works(list)`: columns of settlers with carts, felling, building sites that rise, canals, traders on the road; showMarks for traces.
 js/armies.js: marching, camps, sieges and battles along the drawn path.
+
+## The look (approved by the user on 22 Dec 2026)
+shots/reference/detail-city.png and detail-camp.png are the reference: warm light, straw, slate and clay, painted model world, rich but calm. Styles,
+models, armies and marks must fit into these pictures. Compare every visual change with them before it goes in.
