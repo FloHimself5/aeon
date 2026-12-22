@@ -130,3 +130,7 @@ Kinds and fields of realm.js that readers of events rely on (keep stable): treat
 Order {do:'join', to} (ask to become part of a bigger neighbour); {do:'break'} with treaty 'vassal' ends an oath, from either side. View: lord,
 vassals, options.settlers {people, grain}. options.cost.found and .war are 0: they cost people, grain and unrest, not gold; say so on the button.
 `realm.check(civ, order)` tells why an order is refused. Event kinds under `peace`: vassal, tribute, union, free; under `city`: daily (weight 1).
+
+## Releases
+releases/v1 = first playable, artifact slug 709cc21d-d89d-49f0-8801-c01995169169 (private), 22 Dec 2026. Frozen: never edit. Saves made with it exist
+from now on: a later version must either load them or say plainly that an old reign cannot be continued. It must never fail silently.

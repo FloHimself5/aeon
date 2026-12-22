@@ -148,6 +148,10 @@
     }
     return parts;
   }
+  function loose(r) { // for tests: parts that neither stand nor touch; bobbing ones may hover
+    const B = r.parts.map(boxesOf), E = extent(join(B.map(join))), e = E * 0.013, ok = new Set(); r.parts.forEach((p, i) => { if (join(B[i])[1] <= e) ok.add(i); });
+    for (let more = true; more;) { more = false; for (let i = 0; i < B.length; i++) if (!ok.has(i)) for (const j of ok) if (B[i].some((a) => B[j].some((b) => near(a, b, e)))) { ok.add(i); more = true; break; } } let n = 0; r.parts.forEach((p, i) => { if (!ok.has(i) && !(p.move && p.move.kind === "bob")) { const s = [...B[i]]; n += s.length ? 1 : 0; } }); return n;
+  }
   const clone = (o) => JSON.parse(JSON.stringify(o));
 
   function examine(raw) {
@@ -305,6 +309,7 @@
     const U0 = src.map((p) => join(boxesOf(p))), lift = new Float32Array(src.length);
     const parts = src.map((p, i) => { const b = U0[i]; if (p.paint !== "roof" || p.turn[0] || p.turn[2] || (p.shape !== "cone" && p.shape !== "prism")) return Object.assign({}, p); const nh = p.scale[1] * D.pitch * flatK, dy = nh - p.scale[1]; src.forEach((q, j) => { const c = U0[j]; if (j !== i && c[1] >= b[1] + p.scale[1] * 0.45 && c[0] < b[3] && c[3] > b[0] && c[2] < b[5] && c[5] > b[2]) { const x = (c[0] + c[3]) / 2, z = (c[2] + c[5]) / 2; if (x > b[0] && x < b[3] && z > b[2] && z < b[5]) lift[j] = Math.abs(dy) > Math.abs(lift[j]) ? dy : lift[j]; } }); return Object.assign({}, p, { scale: [p.scale[0] * over, nh, p.scale[2] * over] }); });
     parts.forEach((p, i) => { if (lift[i]) { p.at = [p.at[0], p.at[1] + lift[i], p.at[2]]; if (p.move && p.move.around) p.move = Object.assign({}, p.move, { around: [p.move.around[0], p.move.around[1] + lift[i], p.move.around[2]] }); } });
+    if (detail) { const thin = extent(join(U0)) * (detail === 2 ? 0.034 : 0.014); parts.forEach((p) => { if (["beam", "cylinder", "box"].includes(p.shape)) p.scale = [Math.max(p.scale[0], thin), p.scale[1], Math.max(p.scale[2], thin)]; else if (p.shape === "torus") p.scale = [p.scale[0], p.scale[1], Math.max(p.scale[2], thin)]; }); } // masts and spokes must survive the distance
     const C = parts.map(copies), B = parts.map((p, i) => C[i].map((q) => boxOf(p, q))), all = join(B.map(join)), E = extent(all), K = 1 / E, cx = (all[0] + all[3]) / 2, cz = (all[2] + all[5]) / 2;
     const occ = []; parts.forEach((p, i) => { if (["torus", "arch", "sail", "beam", "tree"].includes(p.shape) || (p.move && p.move.kind !== "blink")) return; const f = ["cone", "sphere", "dome", "prism", "lathe"].includes(p.shape) ? 0.7 : 1; B[i].forEach((b, k) => { const mx = (b[0] + b[3]) / 2, mz = (b[2] + b[5]) / 2, hx = ((b[3] - b[0]) / 2) * f, hz = ((b[5] - b[2]) / 2) * f; occ.push({ i, k, x0: mx - hx, x1: mx + hx, y0: b[1], y1: b[4], z0: mz - hz, z1: mz + hz, v: hx * hz * (b[4] - b[1] + 0.5) }); }); }); occ.sort((a, b) => b.v - a.v || a.i - b.i || a.k - b.k); if (occ.length > 18) occ.length = 18;
     const inside = (x, y, z, i, k) => { for (const o of occ) if (x > o.x0 && x < o.x1 && y > o.y0 && y < o.y1 && z > o.z0 && z < o.z1 && !(o.i === i && o.k === k)) return true; return false; };
@@ -497,5 +502,5 @@ Facts: ${facts.slice(0, 1500)}`;
     finally { clearTimeout(timer); if (outer && onStop) outer.removeEventListener("abort", onStop); }
   }
 
-  A.Forge = { check, read, build, mesh, library, index, closest, variation, standIn, imagine, prompt, GLSL, EXAMPLES, SHAPES, PAINTS, LIMITS: { parts: MAX_PARTS, triangles: MAX_TRIS, copies: MAX_COPIES } };
+  A.Forge = { check, loose, read, build, mesh, library, index, closest, variation, standIn, imagine, prompt, GLSL, EXAMPLES, SHAPES, PAINTS, LIMITS: { parts: MAX_PARTS, triangles: MAX_TRIS, copies: MAX_COPIES } };
 })(typeof window !== "undefined" ? window : globalThis);

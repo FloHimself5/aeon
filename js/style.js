@@ -58,7 +58,7 @@
     { m: { clay: 5, reed: 1.6, timber: 0.4 }, wet: 0.3, cold: 0.05, wind: 0.4 }, { m: { timber: 4, reed: 3 }, wet: 1, cold: 0, wind: 0.1 }, { m: { stone: 6, timber: 1, turf: 0.3 }, wet: 0.5, cold: 0.8, wind: 0.7 }, { m: { reed: 6, timber: 1.2, clay: 0.3 }, wet: 0.95, cold: 0.3, wind: 0.3 },
   ];
   // Pigments from earths, plants, soot and copper. No colour stands for a rank, a climate or a level of wealth. Last number: how common on roofs.
-  const PIGMENT = [[0.53, 0.12, 35, 3], [0.46, 0.12, 24, 1.5], [0.6, 0.11, 55, 2.5], [0.7, 0.12, 75, 2], [0.78, 0.12, 95, 0.7], [0.53, 0.08, 120, 1.3], [0.62, 0.07, 170, 1.2], [0.5, 0.08, 245, 1.2], [0.38, 0.07, 262, 1], [0.37, 0.045, 50, 2], [0.42, 0.075, 355, 0.9], [0.62, 0.015, 90, 1.5], [0.31, 0.012, 60, 1.5]];
+  const PIGMENT = [[0.53, 0.12, 35, 3], [0.46, 0.12, 24, 1.5], [0.6, 0.11, 55, 2.5], [0.7, 0.12, 75, 2], [0.78, 0.12, 95, 0.7], [0.53, 0.08, 120, 1.3], [0.62, 0.07, 170, 1.2], [0.5, 0.08, 245, 1.2], [0.38, 0.07, 262, 1], [0.37, 0.045, 50, 2], [0.39, 0.055, 8, 0.6], [0.62, 0.015, 90, 1.5], [0.31, 0.012, 60, 1.5]];
   const earthy = (c) => { const h = (hueOf(c) + 360) % 360; return h > 275 && h < 345 ? lch(c[0], chroma(c) * 0.75, h < 305 ? 272 : 348) : c; }; // no lilac: earth and plants do not give it
   const PLANS = ["ring", "grid", "terrace", "riverfront", "cluster", "star", "spine"], PLANWORD = { ring: "rings around an open middle", grid: "straight blocks", terrace: "long curved rows, like steps", riverfront: "two long fronts along the water line", cluster: "small courts, each its own village", star: "streets that run out like rays", spine: "one long street with side lanes" };
   const MOTIF = ["bands", "checks", "zigzag", "lozenge", "waves", "posts", "braces", "dots", "steps", "scales", "combs", "nets"];
@@ -79,8 +79,8 @@
   const DIS = { plan: "plan", material: "wall", finish: "wall", cover: "tone", cover2: "tone", motif: "motif", rib: "tone", open: "open", hat: "dress", cut: "dress", shield: "dress", sail: "hull", flag: "banner", division: "banner", plot: "fields", edge: "fields", mark: "great" };
   // How far another people's ways can come in, and in how many years most of it has happened.
   const MEET = {
-    trade: { T: 260, roof: 0.1, body: 0.06, tone: 0.2, wall: 0.1, paint: 0.34, open: 0.3, motif: 0.36, dress: 0.4, hull: 0.55, plan: 0, fields: 0.25, banner: 0.05, great: 0.05, own: 0 },
-    marriage: { T: 170, roof: 0.16, body: 0.1, tone: 0.24, wall: 0.12, paint: 0.4, open: 0.25, motif: 0.52, dress: 0.52, hull: 0.2, plan: 0, fields: 0.1, banner: 0.52, great: 0.3, own: 0 },
+    trade: { T: 260, roof: 0.12, body: 0.06, tone: 0.3, wall: 0.12, paint: 0.52, open: 0.3, motif: 0.36, dress: 0.4, hull: 0.55, plan: 0, fields: 0.25, banner: 0.05, great: 0.05, own: 0 },
+    marriage: { T: 170, roof: 0.24, body: 0.12, tone: 0.36, wall: 0.16, paint: 0.52, open: 0.25, motif: 0.52, dress: 0.52, hull: 0.2, plan: 0, fields: 0.1, banner: 0.52, great: 0.3, own: 0 },
     migration: { T: 150, roof: 0.3, body: 0.3, tone: 0.3, wall: 0.24, paint: 0.36, open: 0.36, motif: 0.4, dress: 0.4, hull: 0.2, plan: 0.12, fields: 0.52, banner: 0, great: 0.1, own: 0 },
     conquest: { T: 210, roof: 0.4, body: 0.34, tone: 0.44, wall: 0.24, paint: 0.52, open: 0.4, motif: 0.44, dress: 0.52, hull: 0.4, plan: 0.2, fields: 0.2, banner: 0.55, great: 0.62, own: 0 },
   };
@@ -121,7 +121,8 @@
     for (const [r, w] of [["thatch", "raw"], ["roof", "wall"]]) if (Math.abs(c[r][0] - c[w][0]) < 0.11) c[r] = [clamp(c[w][0] + (c[w][0] > 0.58 ? -0.15 : 0.15), 0.3, 0.86), c[r][1], c[r][2]];
     const far = PIGMENT.filter((q) => q[1] >= 0.07 && Math.abs(((q[2] - hueOf(c.roof) + 540) % 360) - 180) > 55), a = R.pick(far); c.accent = lch(clamp(a[0] + R.range(-0.03, 0.05), 0.35, 0.82), a[1] * 1.15, a[2] + R.range(-7, 7));
     c.trim = c.wall[0] > 0.7 ? (R.chance(0.6) ? lch(R.range(0.3, 0.42), 0.045, hueOf(c.roof)) : shift(c.accent, -0.1, 0.8)) : R.chance(0.65) || Math.abs(hueOf(c.accent)) < 25 ? lch(R.range(0.84, 0.92), 0.03, 85) : shift(c.accent, 0.16, 0.7); // lightened berry red would be pink
-    c.glass = lch(R.range(0.46, 0.64), R.range(0.04, 0.07), R.chance(0.6) ? R.range(165, 265) : hueOf(R.chance(0.5) ? c.accent : c.roof)); c.people = /^#[0-9a-f]{6}$/i.test(o.color || "") ? unhex(o.color) : shift(c.accent, 0, 1.15);
+    c.glass = lch(R.range(0.46, 0.64), R.range(0.04, 0.07), R.chance(0.6) ? R.range(165, 265) : hueOf(R.chance(0.5) ? c.accent : c.roof)); { const h = (hueOf(c.glass) + 360) % 360; if (h < 40 || h > 290) c.glass = lch(c.glass[0], chroma(c.glass), 200 + (h % 40)); } // no pink towers
+     c.people = /^#[0-9a-f]{6}$/i.test(o.color || "") ? unhex(o.color) : shift(c.accent, 0, 1.15);
     d.motif = R.pick(MOTIF); if (d.motif === "braces" && d.material !== "timber") d.motif = "nets"; n.mscale = R.range(0.7, 1.5); n.mforce = R.range(0.45, 0.95) * (0.8 + 0.3 * T.mercantile);
     d.rib = pickW(R, { plain: 1, courses: d.cover2 === "tile" || d.cover2 === "slate" || d.cover2 === "shingle" ? 3 : 1, ribs: 1.5, edges: 2, stripes: d.cover === "cloth" || d.cover2 === "glaze" ? 2 : 0.3, patches: d.cover === "turf" || d.cover === "hide" ? 2 : 0.3 });
     d.open = pickW(R, { slit: 0.4 + 1.6 * T.warlike, square: 1, tall: 0.6 + T.devout, wide: 0.4 + T.inventive, arcade: 0.3 + 1.2 * T.mercantile, round: 0.3 + 0.8 * T.seafaring }); n.gaps = clamp(R.range(0.3, 0.6) + 0.18 * T.mercantile + 0.1 * T.inventive - 0.24 * T.warlike - 0.1 * land.cold);
@@ -232,10 +233,11 @@
     rgb(6, mix(c.wall, c.glass, g.glass * 0.8), n.gaps); rgb(7, c.trim, OPEN.indexOf(d.open)); rgb(8, c.roof, MOTIF.indexOf(d.motif) + 0.99 * clamp(n.mforce)); rgb(9, c.accent, n.mscale); rgb(10, c.people, g.glass); put(11, n.jitter, RIBS.indexOf(d.rib), n.twist, g.soot);
   }
   function pack(style, a, out, slot, slots) { a = clamp(a == null ? style.age : +a, 0, 7); const w = (slots || 64) * COLUMNS, b = blend(style.gene), k = Math.min(7, Math.floor(a)), o = (slot || 0) * COLUMNS; column(grown(b, k), out, o, w); column(grown(b, Math.min(7, k + 1)), out, o + 1, w); column(grown(b, Math.min(3, k)), out, o + 2, w); column(great(grown(b, a)), out, o + 3, w); return out; }
-  // What a city shows after changes of hand: slot A builds now, slot B is the quarter that remains.
+  // What a city shows: slot A builds now, slot B is the quarter that remains after a change of hands, or that guests have built.
+  // q = {founder, owner, since, year, guests?: {civ, kind, share: 0..1 as in style.guests, since}}
   function quarters(q) {
     const t = Math.max(0, q.year - q.since); if (q.founder != null && q.owner != null && q.founder !== q.owner) return { a: q.owner, b: q.founder, share: r4(0.3 + 0.7 * Math.exp(-t / 140)), plan: q.founder };
-    const g = q.guests, a = q.owner == null ? q.founder : q.owner; return g ? { a, b: g.civ, share: r4(clamp(g.share, 0, 0.45) * (1 - Math.exp(-Math.max(0, q.year - g.since) / 60))), plan: q.founder } : { a, b: a, share: 0, plan: q.founder };
+    const g = q.guests, a = q.owner == null ? q.founder : q.owner; return g ? { a, b: g.civ, share: r4(clamp(g.share) * ({ trade: 0.12, marriage: 0.08, conquest: 0.2 }[g.kind] || 0.42) * (1 - Math.exp(-Math.max(0, q.year - g.since) / 60))), plan: q.founder } : { a, b: a, share: 0, plan: q.founder };
   }
 
   /* ---------------------------------------------------------------- town plans, in units of the town radius */

@@ -1,6 +1,6 @@
 // Tests for the rules of the game. node test/realm.test.js [seeds] [turns]; PLAIN=1 without js/minds.js, V=1 shows each world.
 const fs = require("fs"), path = require("path"), { A } = require("./history.load.js"), js = (f) => path.join(__dirname, "../js", f);
-if (!process.env.PLAIN && fs.existsSync(js("minds.js"))) require(js("minds.js")); require(js("realm.js"));
+if (!process.env.PLAIN && fs.existsSync(js("minds.js"))) require(js("minds.js")); if (!process.env.PLAIN) for (const f of ["hazards.js", "stories.js"]) if (fs.existsSync(js(f)) && !(process.env.NO || "").includes(f)) require(js(f)); require(js("realm.js")); A.Realm.debug = true;
 const Rm = A.Realm, SEEDS = +process.argv[2] || 10, TURNS = +process.argv[3] || 100, TEMPERS = ["warlike", "seafaring", "devout", "inventive", "mercantile"]; let bad = 0;
 const fail = (m) => { if (++bad < 40) console.log("  FAIL", m); }, ok = (c, m) => c || fail(m), num = (v) => typeof v === "number" && isFinite(v);
 const print = (h, to) => JSON.stringify([h.events.filter((e) => e.year <= to).map((e) => [e.id, e.year, e.type, e.title, e.text, e.civ, e.city, e.cell]), h.civs.filter((c) => c.born <= to).map((c) => [c.id, c.name, c.color, c.born]), h.cities.filter((c) => c.founded <= to).map((c) => [c.id, c.name, c.cell]), h.civs.filter((c) => c.born <= to).map((c) => [100, 500, to].map((y) => h.civStats(c.id, Math.min(y, to)))), h.wars.filter((w) => w.start <= to).map((w) => [w.id, w.name, w.a, w.b, w.start, w.battles.filter((b) => b.year <= to)]), Array.from(h.ownerAt(Math.min(to, 700), new Int16Array(10242)))]);

@@ -35,7 +35,7 @@
   I("spears", "Hafted spears", "war", 0, "fire", "", "", "army:.06", "unrest:.2", "", "A long reach and a steady hand. Quarrels that used to end in bruises now end in burials.");
   I("bows", "Bows", "war", 0, "fire", "", "", "army:.04 harvest:.03", "forest:.2", "", "The deer dies before it hears anyone. Boys who should be weeding are found behind the huts, practising.");
   I("dugouts", "Dugout boats", "sea", 0, "fire", "", "coast|river", "harvest:.06 sea:.08", "forest:.3", "", "A hollowed trunk, a paddle, and fish that had felt safe. Not every boat comes back.");
-  I("pottery", "Fired clay", "trade", 0, "fire", "", "", "store:.12 craft:.04", "forest:.3", "", "Grain keeps in a sealed jar, and mice do not. The kilns eat a hillside of wood every few years.");
+  I("pottery", "Fired clay", "trade", 0, "fire", "", "", "store:.1 craft:.04", "forest:.3", "", "Grain keeps in a sealed jar, and mice do not. The kilns eat a hillside of wood every few years.");
   I("herding", "Herding", "horse", 0, "fire", "", "plain|hill|desert|cold", "harvest:.07 move:.05", "health:-.03", "", "Meat that walks beside you and milk on the way. The herd's coughs become the children's coughs.");
   I("herbs", "Herb lore", "heal", 0, "fire", "", "", "health:.08", "faith:-.02", "", "One old woman knows which leaf stops a fever and which stops a heart. The village is very polite to her.");
   I("drystone", "Dry stone walls", "stone", 0, "fire", "", "stone|hill|mountain", "wall:.12 store:.04", "move:-.02", "", "Stones set so well they need no mortar. Every wall also has a wrong side.");
@@ -50,9 +50,7 @@
   I("irrigation", "Irrigation", "soil", 1, "farming", "", "river", "harvest:.14", "health:-.05 unrest:.3", "", "Water goes where it is told. So do the people downstream, once somebody upstream holds the gate.");
   I("looms", "The loom", "trade", 1, "farming", "", "", "craft:.07 trade:.04", "unity:-.02", "", "Good cloth, and a room of women who hear everything. The dyers foul the stream on alternate days.");
   I("saltworks", "Salt works", "trade", 1, "pottery", "", "salt|coast", "store:.1 trade:.08", "forest:.3 unrest:.2", "", "Fish and meat last the winter. The men who rake the pans do not last nearly as well.");
-  I("calendar", "The calendar", "faith", 1, "farming", "", "", "harvest:.05 faith:.05", "pay:.02", "", "The days are counted and the sowing starts on time. The priests who count them expect to be fed.");
   I("planks", "Planked hulls", "sea", 1, "dugouts bronze", "", "timber", "sea:.12 trade:.05", "forest:.6", "", "Boards sewn edge to edge, wide enough for goats. The old forest goes to sea one tree at a time.");
-  I("galleys", "Rowed galleys", "sea", 1, "planks", "", "coast", "sea:.14", "pay:.05 unrest:.3", "", "Fifty oars, one bronze beak. It goes where it likes in a calm, and the rowers do not.");
   I("shields", "The shield wall", "war", 1, "spears bronze", "", "", "army:.08 unity:.02", "move:-.03", "", "Each man covers the one to his left. It works for as long as nobody thinks about it.");
   I("mines", "Shaft mines", "stone", 1, "bronze", "", "copper|iron|stone|coal|mountain|hill", "craft:.1", "health:-.03 unrest:.4", "", "They follow the green vein down into the dark. The hill gives up metal and keeps a few of them each year.");
   // iron
@@ -60,23 +58,17 @@
   S(6, 74, "philosophy", "Philosophy", "letters", 2, "iron", "", "", "learning:.12", "faith:-.05 unrest:.3", "", "People with full stomachs ask whether the king is just. The king had not wondered.");
   I("law", "Written law", "letters", 2, "writing", "", "", "unity:.08 unrest:-.5", "pay:.04", "", "The rules hang in the square where anyone may read them. Judges now have to agree with what they said last year.");
   I("coin", "Coined money", "trade", 2, "writing bronze", "", "", "trade:.12", "unity:-.03 unrest:.2", "", "A small round promise with a face on it. Debts used to be forgotten sooner.");
-  I("starpaths", "Steering by stars", "sea", 2, "planks calendar", "", "coast", "sea:.12 learning:.03", "health:-.02", "", "The captain looks up instead of back at the shore. On cloudy nights he prays like anyone else.");
-  I("postriders", "Post riders", "horse", 2, "riding writing", "", "horses", "unity:.06 move:.08", "pay:.04", "", "A letter crosses the realm in six days. Bad news used to have the decency to be late.");
+  I("starpaths", "Steering by stars", "sea", 2, "planks writing", "", "coast", "sea:.16 learning:.03", "health:-.02", "", "The captain looks up instead of back at the shore. On cloudy nights he prays like anyone else.");
   I("stirrup", "The stirrup", "horse", 2, "riding iron", "", "horses", "army:.12 move:.05", "unrest:.4", "", "A loop of iron for the foot, and the rider becomes a thrown spear. The men who can afford it want land.");
-  I("studbooks", "Studbooks", "horse", 2, "stirrup writing", "", "horses", "army:.05 trade:.07 move:.05", "harvest:-.04", "", "The mares have longer family trees than their owners. The best pasture is no longer for people.");
   I("aqueducts", "Aqueducts", "stone", 2, "writing", "drystone mines", "stone|mountain|hill", "health:.12 crowd:.15", "pay:.05", "", "Clean water walks across the valley on stone legs. A besieger needs only to find the first leg.");
   I("siegecraft", "Siege towers", "war", 2, "wheel", "shields mines", "timber", "siege:.2", "forest:.4 pay:.02", "", "A house on wheels with a door at the top. It takes a month to build and one boy with a torch to end.");
   I("steel", "Crucible steel", "metal", 2, "iron", "mines pottery", "iron", "craft:.08 army:.07", "forest:.6", "", "The recipe is known to four families, who marry each other. It needs a good deal of charcoal.");
   I("plough", "The heavy plough", "soil", 2, "iron", "", "", "harvest:.12", "forest:.6 unrest:.2", "", "It turns clay that wooden ploughs only scratched. It takes eight oxen, so eight neighbours must stay on speaking terms.");
   I("crossbow", "The crossbow", "war", 2, "bows iron", "", "", "army:.06 wall:.06", "unrest:.3", "", "A week's training beats twenty years of knighthood. The knights have asked for it to be banned.");
   I("pikes", "Pike drill", "war", 2, "shields iron", "", "", "army:.08", "unrest:.2", "", "Farmers with long poles, all turning at the same word. They find they can stop a lord, and remember it.");
-  I("roads", "Paved roads", "trade", 2, "wheel iron", "", "", "supply:.12 trade:.06", "pay:.05", "", "Straight, drained, and good in the rain. An enemy finds them just as comfortable.");
   I("watermill", "Water mills", "metal", 2, "iron", "", "river|mountain|hill", "craft:.1 harvest:.04", "unrest:.2", "", "The stream does the grinding and asks for nothing. The miller does not follow its example.");
-  I("windmill", "Windmills", "soil", 2, "iron", "", "plain|coast|desert", "harvest:.07 craft:.05", "forest:.2", "", "Sails for people who stay at home. On still days the whole village stands about, looking at the sky.");
   I("cloisters", "Houses of study", "faith", 2, "writing mounds", "", "", "learning:.09 faith:.06", "harvest:-.03", "", "They copy what they do not agree with, in good ink. Many strong young men are found to have a calling.");
-  I("infirmaries", "Infirmaries", "heal", 2, "herbs philosophy", "", "", "health:.12", "pay:.04", "", "Beds in rows, windows open, soup at noon. People come in to die and are sometimes disappointed.");
   I("paper", "Paper", "letters", 2, "writing looms", "", "", "learning:.08 trade:.03", "pay:.03", "", "Rags, water and a wire sieve. Every decision now needs a copy, and every copy needs a shelf.");
-  I("compass", "The compass", "sea", 2, "starpaths philosophy", "", "coast", "sea:.12 trade:.05", "health:-.02", "", "A needle that would rather be somewhere else. Captains follow it out of sight of land, for a share.");
   I("deephulls", "Deep hulls", "sea", 2, "planks iron", "", "coast timber", "sea:.12 trade:.08", "forest:.7", "", "Built around a skeleton, with room for a season's cargo. A forest that took two hundred years goes in one.");
   I("credit", "Bills of credit", "trade", 2, "coin paper", "", "", "trade:.12", "unrest:.3 unity:-.02", "", "Gold stays in the cellar and its shadow travels. One day everyone may ask to see the gold at once.");
   // print and powder
@@ -86,42 +78,38 @@
   I("muskets", "Matchlocks", "war", 3, "powder", "crossbow pikes bows", "", "army:.12", "pay:.05 unrest:.2", "", "Loud, slow and useless in the rain. A frightened boy can use one, and that is the whole of its advantage.");
   I("starforts", "Angled forts", "stone", 3, "cannon drystone", "", "stone|mountain|hill", "wall:.25", "pay:.08", "", "Low walls with no corner to hide behind. They stop cannon, and they swallow a treasury without a sound.");
   I("lenses", "Lenses", "letters", 3, "print pottery", "", "", "learning:.1 health:.02", "faith:-.05", "", "Ground glass brings the moon close and shows what lives in the well. Fewer people drink from the well.");
-  I("charts", "Ocean charts", "sea", 3, "compass deephulls print", "", "coast", "sea:.12 trade:.15", "health:-.05", "", "The empty part of the map shrinks every year. The ships carry seeds, silver and sickness in both directions.");
+  I("charts", "Ocean charts", "sea", 3, "starpaths deephulls print", "", "coast", "sea:.12 trade:.15", "health:-.05", "", "The empty part of the map shrinks every year. The ships carry seeds, silver and sickness in both directions.");
   I("gundecks", "Gun decks", "sea", 3, "deephulls cannon", "", "coast", "sea:.2", "pay:.08 forest:.6", "", "Forty cannon with a ship around them. It costs what a great temple costs, and sinks faster.");
-  I("companies", "Joint companies", "trade", 3, "credit print", "", "", "trade:.15 craft:.05", "unity:-.04 unrest:.4", "", "Two hundred strangers own a small part of a ship each. None of them feels responsible for the voyage.");
-  I("inoculation", "Inoculation", "heal", 3, "print herbs", "", "", "health:.15", "unrest:.5", "", "A scratch now against a grave later. The first village had to be shown the ruler's own arm.");
-  I("rotation", "Crop rotation", "soil", 3, "print farming", "plough irrigation terraces windmill", "", "harvest:.14", "unrest:.4", "", "Clover one year, wheat the next, and no field lies idle. The commons are fenced to do it.");
-  I("clockwork", "Clockwork", "metal", 3, "philosophy", "watermill windmill steel", "", "craft:.08 learning:.06", "unrest:.2", "", "Brass teeth count the day into equal parts. People discover that they are late.");
-  I("horseguns", "Horse artillery", "horse", 3, "cannon studbooks", "", "horses", "army:.12 move:.06", "pay:.06", "", "Six horses, one gun, and gone before the smoke lifts. The horses pay the most for it.");
+  I("rotation", "Crop rotation", "soil", 3, "print farming", "plough irrigation terraces", "", "harvest:.14", "unrest:.4", "", "Clover one year, wheat the next, and no field lies idle. The commons are fenced to do it.");
+  I("horseguns", "Horse artillery", "horse", 3, "cannon stirrup", "", "horses", "army:.12 move:.06", "pay:.06", "", "Six horses, one gun, and gone before the smoke lifts. The horses pay the most for it.");
   I("assemblies", "Assemblies", "letters", 3, "law print", "", "", "unity:.1 unrest:-.8", "pay:.03 army:-.03", "", "The taxed are asked before they are taxed. They say no with great courtesy, and at length.");
   I("manufactories", "Work under one roof", "trade", 3, "looms print", "", "", "craft:.14", "unrest:.6 health:-.03", "", "A hundred weavers, one door, one bell. The cloth is cheaper and the songs have stopped.");
   // steam
-  S(8, 170, "steam", "Steam", "metal", 4, "print", "clockwork manufactories mines watermill windmill", "coal|timber", "craft:.18 supply:.05", "smoke:1 unrest:1 health:-.04", "", "A kettle with ambitions. It never tires, and it teaches people what being tired is for.");
+  S(8, 170, "steam", "Steam", "metal", 4, "print", "manufactories mines watermill", "coal|timber", "craft:.18 supply:.05", "smoke:1 unrest:1 health:-.04", "", "A kettle with ambitions. It never tires, and it teaches people what being tired is for.");
   I("deepcoal", "Deep coal", "stone", 4, "steam mines", "", "coal", "craft:.14", "smoke:.8 health:-.05 unrest:.4", "", "The pumps let them follow the seam under the river. Songbirds are bought by the crate, for the air.");
-  I("railways", "Railways", "metal", 4, "steam wheel", "", "", "supply:.2 move:.15 trade:.1", "pay:.07 smoke:.4", "roads", "Two iron lines and a timetable. Towns it misses can hear it at night.");
+  I("railways", "Railways", "metal", 4, "steam wheel", "", "", "supply:.16 move:.12 trade:.08", "pay:.07 smoke:.4", "", "Two iron lines and a timetable. Towns it misses can hear it at night.");
   I("tunnels", "Mountain tunnels", "stone", 4, "railways powder mines", "", "mountain|hill", "move:.08 trade:.12 wall:.08", "pay:.04 health:-.02", "", "Two gangs dig towards each other for eleven years and meet within a hand's breadth. There is a wall of names at the entrance.");
   I("steamships", "Steamships", "sea", 4, "steam", "planks deephulls", "coast", "sea:.15 trade:.12", "smoke:.5 health:-.03", "", "The wind is no longer consulted. A captain now worries about coal instead, and needs a harbour every week.");
   I("ironclads", "Ironclads", "sea", 4, "steam steel gundecks", "", "coast iron", "sea:.22", "pay:.1 smoke:.3", "", "Every wooden navy in the world became firewood in an afternoon. Including one's own.");
   I("rifling", "Rifled barrels", "war", 4, "steam", "muskets crossbow", "", "army:.14", "pay:.04 unrest:.2", "", "A twist inside the barrel, and the enemy can be killed before he can be recognised.");
-  I("telegraph", "The telegraph", "letters", 4, "steam", "paper clockwork", "", "unity:.07 trade:.07 army:.03", "pay:.03 unrest:.3", "postriders", "A click here is a click there. Ministers now interfere in battles they cannot see.");
-  I("concrete", "Poured stone", "stone", 4, "steam", "aqueducts mines manufactories", "", "crowd:.18 wall:.08", "smoke:.5", "", "Stone you can pour, with iron bones. It takes any shape and forgives none.");
+  I("telegraph", "The telegraph", "letters", 4, "steam", "paper lenses", "", "unity:.07 trade:.07 army:.03", "pay:.03 unrest:.3", "", "A click here is a click there. Ministers now interfere in battles they cannot see.");
   I("workerhalls", "Workers' halls", "trade", 4, "steam", "manufactories deepcoal railways", "", "unrest:-1.6 unity:.05", "craft:-.05 pay:.04", "", "A rented room, a banner, a collection tin. The owners find that everyone can be ill on the same day.");
-  I("soap", "Soap and germs", "heal", 4, "steam", "lenses infirmaries inoculation", "", "health:.18 crowd:.08", "pay:.04", "", "Surgeons are asked to wash. Several are insulted, and their patients begin to live.");
+  I("soap", "Soap and germs", "heal", 4, "steam", "lenses herbs", "", "health:.18 crowd:.08", "pay:.04", "", "Surgeons are asked to wash. Several are insulted, and their patients begin to live.");
   // electricity and flight
-  S(9, 150, "electricity", "Electricity", "metal", 5, "steam", "telegraph clockwork lenses deepcoal", "", "craft:.12 learning:.1", "smoke:.8 pay:.04", "", "The night is opened for business. The stars are still there, people assume.");
+  S(9, 150, "electricity", "Electricity", "metal", 5, "steam", "telegraph manufactories lenses deepcoal", "", "craft:.12 learning:.1", "smoke:.8 pay:.04", "", "The night is opened for business. The stars are still there, people assume.");
   S(10, 150, "flight", "Flight", "sky", 5, "electricity", "motors airships lenses railways", "", "learning:.05 trade:.05", "smoke:.5 unrest:.2", "", "For the first time the land is seen without its borders. The maps of targets are drawn from the same photographs.");
   I("grid", "The grid", "metal", 5, "electricity", "", "", "craft:.15 crowd:.1", "smoke:.8 unrest:.2", "", "Every lamp in the country hangs on the same thread. It is a strong thread, mostly.");
-  I("dams", "Great dams", "stone", 5, "electricity concrete", "", "river|mountain", "craft:.13 harvest:.05 smoke:-1.2", "unrest:.8", "", "A lake where a valley was. Nine villages were moved, and in dry years the rooftops of one come up to look.");
+  I("dams", "Great dams", "stone", 5, "electricity", "mines aqueducts manufactories", "river|mountain", "craft:.13 harvest:.05 smoke:-1.2", "unrest:.8", "", "A lake where a valley was. Nine villages were moved, and in dry years the rooftops of one come up to look.");
   I("motors", "Oil and motors", "metal", 5, "electricity", "steel railways steamships", "", "move:.15 trade:.08 harvest:.05", "smoke:1.4 unrest:.2", "", "A carriage that pulls itself. The oil is always under somebody else's desert.");
   I("airbread", "Bread from air", "soil", 5, "electricity", "rotation soap", "", "harvest:.2", "smoke:.6 health:-.03", "", "The air is mostly fertiliser, once it is squeezed hard enough. The same factory can make shells.");
   I("radio", "Radio", "letters", 5, "electricity", "telegraph lenses", "", "unity:.09 army:.05", "unrest:.6", "", "One voice in every kitchen. It matters a great deal whose.");
-  I("mould", "Mould medicine", "heal", 5, "electricity", "soap infirmaries inoculation", "", "health:.22", "crowd:-.03 pay:.04", "inoculation", "A dirty dish saves more people than any general ever killed. The germs have begun to take notes.");
+  I("mould", "Mould medicine", "heal", 5, "electricity soap", "", "", "health:.22", "crowd:-.03 pay:.04", "", "A dirty dish saves more people than any general ever killed. The germs have begun to take notes.");
   I("armour", "Tracked armour", "war", 5, "motors steel", "", "iron", "army:.12", "pay:.1 smoke:.3", "", "A farm tractor that has had a disappointment. It crosses trenches, and stops where the fuel does.");
   I("airships", "Airships", "sky", 5, "electricity looms", "", "", "trade:.08 army:.03", "pay:.04", "", "A great hall filled with something lighter than prayer. It must not meet a spark.");
   I("airfields", "Airfields", "sky", 5, "flight motors", "", "", "army:.12 move:.08", "pay:.1 smoke:.6", "", "A flat field, a wind sock, and young men who do not expect to be old. The cities put up curtains.");
   I("undersea", "Undersea boats", "sea", 5, "electricity", "ironclads steamships", "coast", "sea:.15", "pay:.06 unrest:.2", "", "Forty people in a pipe, listening. The cheapest way yet to starve an island.");
   I("flightdecks", "Flight decks", "sea", 5, "flight airfields steamships", "", "coast", "sea:.25", "pay:.14", "", "An airfield that can be moved, and sunk. Eight other ships do nothing but worry about it.");
-  I("atom", "The split atom", "metal", 5, "flight", "lenses grid", "", "craft:.12 wall:.2 smoke:-.8", "pay:.1 unrest:1", "", "A city can be lit with a spoonful, or ended with one. The people who built it have stopped sleeping well.");
+  I("atom", "The split atom", "metal", 5, "flight", "lenses grid", "", "craft:.12 wall:.15 smoke:-.8", "pay:.1 unrest:1", "", "A city can be lit with a spoonful, or ended with one. The people who built it have stopped sleeping well.");
   // orbit and computing
   S(11, 260, "space", "Spaceflight", "sky", 6, "flight", "airfields radio atom motors", "", "learning:.08 unity:.03", "pay:.07", "", "A very tall building is set on fire and leaves. For a day, nobody anywhere quarrels.");
   S(12, 170, "computing", "Computing", "letters", 6, "space", "radio grid telegraph", "", "learning:.15 craft:.08", "unrest:.6 pay:.04", "", "A box that can only count, and counts everything. The clerks train it, and are thanked.");
@@ -129,7 +117,7 @@
   I("shortgrain", "Short-straw grain", "soil", 6, "airbread flight", "", "", "harvest:.2", "health:-.02 unrest:.3", "rotation", "Heavier ears on shorter stems, the same in every field. If it ever falls ill, it will all fall ill.");
   I("network", "The network", "letters", 6, "computing", "satellites telegraph radio", "", "learning:.12 trade:.1", "unity:-.07 unrest:.6", "telegraph", "Everyone can speak to everyone. It turns out that they had been holding back.");
   I("drones", "Pilotless craft", "sky", 6, "computing flight", "", "", "army:.12", "unrest:.3 unity:-.02", "", "The pilot goes home for supper. The war stays where it is.");
-  I("genes", "Reading the genes", "heal", 6, "computing", "mould soap", "", "health:.2 harvest:.05", "unrest:.5 pay:.04", "", "The recipe for a person, in four letters. The first corrections are made by people who mean well.");
+  I("genes", "Reading the genes", "heal", 6, "computing", "mould", "", "health:.2 harvest:.05", "unrest:.5 pay:.04", "", "The recipe for a person, in four letters. The first corrections are made by people who mean well.");
   I("seafarms", "Sea farms", "sea", 6, "flight", "steamships dugouts", "coast", "harvest:.16 trade:.04", "health:-.03", "", "Kelp in rows, fish in herds, and a fence of bubbles. The old fishermen are hired to feed things.");
   I("robots", "Robot workshops", "metal", 6, "computing", "manufactories grid", "", "craft:.2", "unrest:1.4 unity:-.03", "manufactories", "The lights are off, because nothing in there needs to see. The car park is empty too.");
   I("sunfields", "Sun fields", "soil", 6, "space grid", "", "plain|desert|coast", "craft:.09 smoke:-2.5", "harvest:-.04", "", "Dark glass where wheat stood. It works all day, quietly, and everyone must agree about the evening.");
@@ -139,7 +127,7 @@
   S(14, 230, "thinking", "Thinking machines", "letters", 7, "fusion", "network robots", "", "learning:.2 craft:.12", "unrest:1.4 unity:-.05", "", "It answers before the question is finished. After a while people stop finishing them.");
   S(15, 330, "starfaring", "Starfaring", "sky", 7, "thinking", "skyladder gardens satellites", "", "unity:.05 learning:.08", "pay:.12 craft:-.05", "", "The first ship will arrive after everyone who waved to it is dead. The queue for places goes round the harbour twice.");
   I("smallsuns", "Small suns", "metal", 7, "fusion grid", "", "", "craft:.12 crowd:.15", "unrest:.4", "grid", "One for each town, in a building like a school. The old power barons ask what they are for now.");
-  I("skyladder", "The sky ladder", "stone", 7, "fusion", "concrete tunnels", "mountain|hill", "trade:.18 army:.04", "pay:.12", "", "A cable from the highest peak to a stone hung in the sky. For once, being hard to reach is the whole point.");
+  I("skyladder", "The sky ladder", "stone", 7, "fusion", "tunnels mines manufactories", "mountain|hill", "trade:.18 army:.04", "pay:.12", "", "A cable from the highest peak to a stone hung in the sky. For once, being hard to reach is the whole point.");
   I("gardens", "Orbital gardens", "sky", 7, "fusion satellites", "", "", "harvest:.1 learning:.05", "pay:.1 unity:-.04", "", "Wheat in a turning glass wheel, and children who find the ground too heavy. They are citizens, on paper.");
   I("counsel", "The counsel engine", "letters", 7, "thinking law", "", "", "learning:.1 craft:.06 pay:-.05", "unity:-.05 unrest:.5", "", "It has read every law and every complaint. It is usually right, and it is not elected.");
   I("swarms", "Thinking swarms", "war", 7, "thinking drones", "", "", "army:.16", "unrest:.6 unity:-.04", "", "Ten thousand small things with one intention. The generals give it a goal, and hope they phrased it well.");
@@ -254,8 +242,8 @@
   }
   const costOf = (Ages.costOf = (x, v, known) => { // the spine is dearer without its materials, and for a people that knows little else
     if (x.spine === undefined) return x.cost;
-    const lack = x.wants.filter((w) => !met(v, w)).length, side = known.length - x.spine, wanted = x.spine * 2.4;
-    return Math.round(x.cost * (1 + 0.35 * lack) * (1 + 0.6 * clamp((wanted - side) / (wanted + 4), 0, 1)));
+    const lack = x.wants.filter((w) => !met(v, w)).length, side = known.length - x.spine, wanted = x.spine * 2;
+    return Math.round(x.cost * (1 + 0.35 * lack) * (1 + 0.45 * clamp((wanted - side) / (wanted + 4), 0, 1)));
   });
 
   Ages.effects = function (view) {
@@ -277,7 +265,7 @@
   function techOf(s) { let n = -1; while (n + 1 < 16 && s.known.includes(SPINE[n + 1])) n++; const nx = BY[SPINE[n + 1]]; return n < 0 ? 0 : Math.round((n + (nx ? clamp((s.points[nx.key] || 0) / (nx.cost * 1.6), 0, 0.99) : 0)) * 1000) / 1000; }
 
   // points of learning in one turn
-  const PACE = 2.55;
+  const PACE = 3.9;
   const effort = (Ages.effort = function (v, known) {
     const j = Object.assign({ farm: 5, craft: 2, mind: 1, faith: 1 }, v.jobs), e = Ages.effects({ inventions: known, off: v.off }), laws = v.laws || [];
     const minds = 0.55 + 0.26 * Math.pow(Math.max(0, j.mind), 0.75) + 0.05 * j.craft, folk = clamp(Math.pow(Math.max(50, num(v.people, 1000)) / 4000, 0.09), 0.65, 1.5);
@@ -288,6 +276,7 @@
 
   const NEED = { soil: hunger, war: (v) => (warring(v) ? 1 : 0), heal: (v) => num(v.sick, 0), letters: (v) => clamp((num(v.unrest, 0) - 40) / 60, 0, 1), faith: (v) => clamp((0.45 - num(v.unity, 0.6)) * 2, 0, 1) };
   const pull = (x, v, habit) => { const h = habit[x.branch] || 0; return h * h * 1.5 + 0.02 + (x.made ? 0.5 : 0) + (NEED[x.branch] ? 0.35 * NEED[x.branch](v) : 0); };
+  const blocked = (known) => { const k = setOf(known), x = BY[SPINE.find((q) => !k[q])]; return x && x.any.length && !x.any.some((n) => k[n]) && x.needs.every((n) => k[n]) ? x : null; }; // the next great step lacks a craft to grow from
   const add = (s, key) => { if (!s.known.includes(key)) { s.known.push(key); s.when[key] = s.turn; } delete s.points[key]; if (s.study === key) s.study = null; if (s.heard) s.heard = s.heard.filter((k) => k !== key); };
 
   Ages.learn = function (state, view, rng) {
@@ -296,10 +285,10 @@
     const now = practice(v, s.known); for (const b in now) s.habit[b] = Math.round((s.habit[b] === undefined ? now[b] : s.habit[b] + 0.12 * (now[b] - s.habit[b])) * 1e4) / 1e4;
     const can = open(s.known, v, s.heard), pts = effort(v, s.known) * rng.range(0.8, 1.2), found = [];
     const next = can.find((x) => x.spine !== undefined), side = can.filter((x) => x.spine === undefined), aim = can.find((x) => x.key === s.study);
-    if (s.study && !aim) s.study = null;
+    if (s.study && !aim) s.study = null; const stuck = blocked(s.known);
     const put = (x, p) => { if (x) s.points[x.key] = (s.points[x.key] || 0) + p; };
     put(next, pts * (aim ? 0.42 : 0.55)); if (aim) put(aim, pts * 0.4 * (0.75 + 0.6 * (s.habit[aim.branch] || 0)));
-    let tot = 0; const w = side.map((x) => { const p = pull(x, v, s.habit) * rng.range(0.6, 1.4); tot += p; return p; });
+    let tot = 0; const w = side.map((x) => { const p = (pull(x, v, s.habit) + (stuck && stuck.any.includes(x.key) ? 0.4 : 0)) * rng.range(0.6, 1.4); tot += p; return p; });
     side.forEach((x, i) => put(x, (pts * (aim ? 0.26 : 0.45) * w[i]) / (tot || 1)));
     // a thing is found when its work is done; at most three a turn, the chosen study first
     const first = (x) => (aim && x.key === aim.key ? 1 : 0);
@@ -351,11 +340,11 @@
   Ages.options = function (view) {
     const known = view.inventions || ["fire"], v = Object.assign({}, view, { inventions: known }), can = open(known, v, view.heard), habit = habitOf(view, known);
     const next = can.find((x) => x.spine !== undefined), side = can.filter((x) => x.spine === undefined).map((x) => [x, pull(x, v, habit)]).sort((a, b) => b[1] - a[1] || (a[0].key < b[0].key ? -1 : 1));
-    const pick = next ? [next] : [], used = {};
+    const stuck = blocked(known), key = stuck && side.find(([x]) => stuck.any.includes(x.key)), pick = next ? [next] : key ? [key[0]] : [], used = key ? { [key[0].branch]: 1 } : {};
     for (const [x] of side) if (pick.length < 4 && !used[x.branch]) { used[x.branch] = 1; pick.push(x); }
     for (const [x] of side) if (pick.length < 3 && !pick.includes(x)) pick.push(x);
     return pick.map((x) => { const w = WHY[x.branch], miss = x.wants.find((q) => !met(v, q));
-      const why = x.spine === undefined ? (w[0](v) ? w[1] : w[2]) : miss ? `The next great step. You lack ${wantText(miss)}, so you would do it the hard way.` : "The next great step. Everything after it waits here.";
+      const why = stuck && stuck.any.includes(x.key) ? `This would open the way to the next great step: ${stuck.name.toLowerCase()}.` : x.spine === undefined ? (w[0](v) ? w[1] : w[2]) : miss ? `The next great step. You lack ${wantText(miss)}, so you would do it the hard way.` : "The next great step. Everything after it waits here.";
       return { key: x.key, name: x.name, text: x.text, gives: x.gives, takes: x.takes, cost: costOf(x, v, known), why }; });
   };
 
@@ -371,18 +360,18 @@
   F("chariots", "Chariots", "land", "horse", 1, "wheel bronze herding", "horses", 4.2, 2.4, 3, 1.2, 0.9, "horse wheeled", "shot loose plain desert", "line hill mountain forest marsh city", "Splendid on a flat field, which is why everyone else picks the hill.");
   F("shieldwall", "Shield wall", "land", "foot", 1, "shields", "", 3, 3.9, 1, 0.8, 0.5, "foot line heavy", "loose horse", "shot marsh mountain", "It does not go fast, and it does not go away.");
   F("riders", "Light riders", "land", "horse", 1, "riding", "horses", 3.5, 2.7, 4, 0.7, 0.5, "horse loose", "shot engine plain desert", "line forest mountain city", "They live off your fields and are gone when you come to complain.");
-  F("galleys", "Galleys", "sea", "sea", 1, "galleys", "", 4, 3.6, 3, 1.1, 0.8, "ship ram", "loose coast", "gunship winter", "Helpless in a storm, and very sure of themselves in a calm.");
-  F("hillfoot", "Hill companies", "land", "foot", 2, "terraces iron", "hill|mountain", 3.9, 4.5, 2, 0.5, 0.5, "foot loose", "mountain hill forest heavy", "plain horse", "They carry their own bread and know where the snow holds.");
+  F("galleys", "Galleys", "sea", "sea", 1, "planks", "coast", 4, 3.6, 3, 1.1, 0.8, "ship ram", "loose coast", "gunship winter", "Helpless in a storm, and very sure of themselves in a calm.");
+  F("hillfoot", "Hill companies", "land", "foot", 2, "terraces iron", "hill|mountain", 3.9, 4.3, 2, 0.5, 0.5, "foot loose", "mountain hill forest heavy", "plain horse shot", "They carry their own bread and know where the snow holds.");
   F("horsebows", "Horse archers", "land", "horse", 2, "stirrup bows", "horses", 5, 3.4, 4, 0.7, 0.7, "horse shot loose", "line heavy plain desert", "shot forest mountain city", "They retreat beautifully. That is when most people are killed.");
-  F("lancers", "Heavy lancers", "land", "horse", 2, "stirrup steel", "horses iron", 6, 4, 3, 1.4, 1.4, "horse heavy", "shot loose plain", "pike hill mountain forest marsh city", "One rider costs a village. For ten minutes he is worth it.");
+  F("lancers", "Heavy lancers", "land", "horse", 2, "stirrup steel", "horses iron", 7, 4.2, 3, 1.4, 1.2, "horse heavy", "shot loose plain", "pike hill mountain forest marsh city", "One rider costs a village. For ten minutes he is worth it.");
   F("crossbows", "Crossbow companies", "land", "shot", 2, "crossbow", "", 4.2, 4.3, 1, 0.8, 0.6, "foot shot", "heavy city horse", "loose pike", "A week's training and a long memory.");
   F("pikes", "Pike squares", "land", "foot", 2, "pikes", "", 4, 5, 1, 0.8, 0.6, "foot line pike", "horse shot plain", "gun engine mountain forest", "A hedge that walks. It has one good side, and it needs a year of drill to have four.");
-  F("towers", "Siege towers", "land", "engine", 2, "siegecraft", "", 3.4, 1.6, 1, 1.8, 0.9, "engine", "walls city", "horse loose hill marsh", "Worth ten thousand men at a wall, and nothing on the way there.");
+  F("towers", "Siege towers", "land", "engine", 2, "siegecraft", "", 5, 1.8, 1, 1.8, 0.9, "engine", "walls city", "horse loose hill marsh", "Worth ten thousand men at a wall, and nothing on the way there.");
   F("musketeers", "Musketeers", "land", "shot", 3, "muskets", "", 6.2, 5.5, 1, 1.1, 0.9, "foot shot gun", "pike line heavy", "loose winter marsh", "They fire once a minute and look brave in between.");
   F("cannon", "Field cannon", "land", "engine", 3, "cannon", "iron|copper", 6.8, 4, 1, 2, 1.4, "engine gun", "walls line city plain", "horse loose hill marsh", "The last argument, and a heavy one to pull through mud.");
   F("flyguns", "Horse artillery", "land", "horse", 3, "horseguns", "horses", 7.2, 4.6, 3, 1.7, 1.6, "horse engine gun", "line plain engine", "forest mountain loose city", "The guns arrive before the news of them.");
   F("frigates", "Frigates", "sea", "sea", 3, "gundecks", "", 7, 6.2, 3, 1.4, 1.5, "ship gunship", "ram loose coast", "steamship undersea", "Fast enough to choose their fights, and paid to choose well.");
-  F("rifles", "Rifle companies", "land", "foot", 4, "rifling", "", 7.6, 8, 2, 1, 1, "foot shot gun loose", "horse line hill forest", "dugin armoured air", "They have learned to lie down, which older officers find undignified.");
+  F("rifles", "Rifle companies", "land", "foot", 4, "rifling", "", 7.4, 7.4, 2, 1, 1, "foot shot gun loose", "horse line hill forest", "dugin armoured air engine", "They have learned to lie down, which older officers find undignified.");
   F("railfoot", "Rail-borne infantry", "land", "foot", 4, "railways rifling", "", 8.4, 7.4, 4, 0.6, 1.2, "foot gun line", "plain city loose", "mountain desert marsh air", "Forty thousand by Thursday, with soup. Beyond the last station they are only people walking.");
   F("ironclads", "Ironclads", "sea", "sea", 4, "ironclads", "iron", 10, 10, 2, 2, 2, "ship gunship steamship", "ram coast loose", "undersea air", "Slow, blind, and unbothered by cannon.");
   F("dugin", "Dug-in guns", "land", "engine", 5, "rifling electricity", "", 7, 12, 1, 1.4, 1.3, "foot gun dugin line", "foot horse plain", "armoured air engine", "Nobody comes across that field. Nobody leaves it either.");
@@ -390,12 +379,12 @@
   F("airships", "War airships", "air", "air", 5, "airships", "", 8.5, 6.5, 3, 1.4, 1.5, "air slow", "gunship dugin walls", "wing gun winter", "Majestic, and visible for thirty miles.");
   F("wings", "Fighter wings", "air", "air", 5, "airfields", "", 11, 10, 5, 2.2, 2.2, "air wing", "air gunship", "rocket winter jam", "They own the sky, and must come down every two hours to ask for more of it.");
   F("bombers", "Bomber fleets", "air", "air", 5, "airfields steel", "iron", 15, 6, 5, 2.6, 2.6, "air heavyair", "walls armoured city steamship engine", "wing rocket", "They aim for the bridge. The street beside the bridge has learned not to ask.");
-  F("divers", "Undersea boats", "sea", "sea", 5, "undersea", "", 12, 9, 2, 1.2, 1.6, "undersea", "ship steamship deck", "air coast", "Nobody has seen one twice.");
-  F("decks", "Carrier fleets", "sea", "sea", 5, "flightdecks", "iron", 15, 12, 4, 2.6, 3, "ship steamship deck wing", "gunship coast walls", "undersea rocket drone", "A town of five thousand that sails towards other people's towns.");
-  F("homeguard", "Hill and street fighters", "land", "foot", 5, "radio", "", 7.5, 11.5, 2, 0.3, 0.6, "foot loose", "armoured mountain city forest marsh engine", "plain desert drone jam", "Bakers with radios who know the cellars. They win by still being there.");
+  F("divers", "Undersea boats", "sea", "sea", 5, "undersea", "", 10, 7, 2, 1.2, 2, "undersea", "ship steamship deck", "air coast", "Nobody has seen one twice.");
+  F("decks", "Carrier fleets", "sea", "sea", 5, "flightdecks", "iron", 17, 13, 4, 2.6, 2.7, "ship steamship deck wing", "gunship coast walls", "undersea rocket drone", "A town of five thousand that sails towards other people's towns.");
+  F("homeguard", "Hill and street fighters", "land", "foot", 5, "radio", "", 7, 10.5, 2, 0.3, 0.7, "foot loose", "armoured mountain city forest marsh engine", "plain desert drone jam gun", "Bakers with radios who know the cellars. They win by still being there.");
   F("rockets", "Rocket batteries", "land", "shot", 6, "space", "", 15, 13, 3, 1.8, 2.1, "engine rocket", "air armoured deck walls", "loose drone jam", "Whatever can be seen can be hit. So everyone hides, including the batteries.");
-  F("drones", "Drone companies", "air", "air", 6, "drones", "", 15, 13, 4, 1, 1.4, "air drone", "armoured gun rocket loose engine deck", "jam wing winter", "Cheap, patient, and bought in the same shop as toys.");
-  F("signals", "Signal companies", "land", "shot", 6, "computing radio", "", 12, 13.5, 3, 0.9, 1.4, "foot jam", "drone orbit swarm rocket wing", "armoured loose line", "They win when nothing happens on the other side, at the right moment.");
+  F("drones", "Drone companies", "air", "air", 6, "drones", "", 15, 12.5, 4, 1, 1.6, "air drone", "armoured gun rocket loose engine deck", "jam wing winter", "Cheap, patient, and bought in the same shop as toys.");
+  F("signals", "Signal companies", "land", "shot", 6, "computing radio", "", 11, 12.5, 3, 0.9, 1.6, "foot jam", "drone orbit swarm rocket wing", "armoured loose line warden", "They win when nothing happens on the other side, at the right moment.");
   F("watch", "Orbital watch", "orbit", "air", 6, "orbitwatch", "", 18, 14, 5, 2.6, 3, "orbit", "ship armoured engine desert plain", "jam forest city loose", "Everything on an open plain is already known to them. A wood, or a crowd, is not.");
   F("swarms", "Thinking swarms", "air", "air", 7, "swarms", "", 22, 17, 5, 1.6, 2.4, "air drone swarm", "armoured rocket gun wing orbit", "jam warden", "They do exactly as asked. This has been the trouble twice.");
   F("wardens", "Shield wardens", "land", "engine", 7, "smallsuns", "", 14, 24, 1, 2.2, 2.6, "engine warden", "swarm rocket air orbit", "foot jam hill", "A dome of clear light over the city, and a hum that keeps the dogs awake.");
@@ -454,7 +443,7 @@
     const sum = out.filter((r) => r[1] > 0).reduce((n, r) => n + r[1], 0) || 1;
     const say = {
       number: () => { const r = num(win.count, 0) / Math.max(1, num(lose.count, 0)); return `${W} had ${r >= 3.5 ? "many times" : r >= 2.6 ? "three times" : r >= 1.75 ? "twice" : r >= 1.35 ? "half again" : "more"}${r >= 1.75 ? " as many soldiers" : r >= 1.35 ? " as many soldiers" : " soldiers"}.`; },
-      arms: () => { const a = mw && UB[mw.unit], b = ml && UB[ml.unit]; return a && b && a.age > b.age ? `${W} had newer weapons: ${low(a)} against ${low(b)}.` : `${W} were better armed for this kind of fight.`; },
+      arms: () => { const a = mw && UB[mw.unit], b = ml && UB[ml.unit]; return a && b && a.age > b.age ? `${W} had newer weapons: ${low(a)} against ${low(b)}.` : defends ? "It is easier to hold ground than to take it, and the defenders only had to hold." : "The attackers had arms made for attack."; },
       match: () => { // the pair that moved the scales most, from either end
         let best = null; for (const f of win.force || []) for (const e of lose.force || []) { const u = UB[f.unit], z = UB[e.unit]; if (!u || !z) continue; const n = f.share * e.share * Math.log(duel(u, z) / duel(z, u)); if (!best || n > best[0]) best = [n, u, z]; }
         return best && best[0] > 0 ? (duel(best[1], best[2]) > 1 ? `${best[1].name} are the right answer to ${low(best[2])}, and ${O} had brought ${low(best[2])}.` : `${best[2].name} do badly against ${low(best[1])}, and that is what ${O} had brought.`) : `${W} had the better mix of arms.`; },
@@ -490,7 +479,7 @@
     const wall = age === 0 ? (high && k.drystone ? "field stone" : k.farming ? "wattle" : "brush") : age <= 2 ? (high ? (age === 2 ? "dressed stone" : "field stone") : hot || !wood ? "mud brick" : "timber") : age === 3 ? (high ? "dressed stone" : wood ? "timber" : "brick") : age === 4 ? (high ? "dressed stone" : "brick") : age === 5 ? "poured stone" : age === 6 ? "glass and steel" : "grown shell";
     const roof = age === 0 ? (k.farming ? (snow ? "turf" : "thatch") : "hide") : age === 1 ? (snow ? "turf" : "thatch") : age <= 3 ? (high ? "slate" : "clay tile") : age === 4 ? (high ? "slate" : "sheet iron") : age === 5 ? "flat tar" : age === 6 ? "glass" : "garden";
     const light = ["", "oil lamp", "oil lamp", "lantern", "gaslight", "electric", "neon and window", "soft glow"][age] || (k.farming ? "torch" : "campfire");
-    const traffic = age === 7 ? "quiet pods" : k.motors ? "motor" : k.railways ? "train" : age >= 3 && !wet ? "coach" : wet && k.planks ? "river boat" : k.riding ? "horse and rider" : k.roads ? "wagon" : k.wheel ? "ox cart" : k.herding ? "pack animals" : "foot";
+    const traffic = age === 7 ? "quiet pods" : k.motors ? "motor" : k.railways ? "train" : age >= 3 && !wet ? "coach" : wet && k.planks ? "river boat" : k.riding ? "horse and rider" : k.wheel && age === 2 ? "wagon" : k.wheel ? "ox cart" : k.herding ? "pack animals" : "foot";
     const sky = k.starfaring ? "orbital ring" : k.skyladder ? "sky ladder" : k.satellites ? "satellite trails" : k.drones ? "drones" : k.space ? "jets" : k.flight ? "propeller planes" : k.airships ? "airships" : k.steam ? "smoke columns" : age >= 2 ? "kites" : "birds";
     return { age, name: Ages.NAMES[age], roof, wall, light, traffic, sky };
   };
@@ -507,7 +496,7 @@
   const keyman = (v) => ({ target: (rivalWith(v, atomic) || {}).civ }), poor = { target: "poor" }, none = () => [];
   // a choice: [id, text, chance that it goes well, meter afterwards, well: [text, effects], badly: [text, effects]]; the last one is what happens unasked
   const CR = [
-    { key: "pamphlets", title: "Pamphlets", from: ["print"], until: "assemblies", rise: (v) => 0.03 + 0.002 * num(v.unrest, 20), why: "Cheap print met an angry town.",
+    { key: "pamphlets", title: "Pamphlets", from: ["print"], again: 22, until: "assemblies", rise: (v) => 0.03 + 0.002 * num(v.unrest, 20), why: "Cheap print met an angry town.",
       sign: "The same badly spelt sheet has been found in four towns.",
       text: () => "There is a sheet going round. It costs less than bread, it is badly spelt, and it says that the house you were born in was paid for by the people who cannot read it. By now most of them have had it read to them. The printers are known. So are their customers, who include two of your own clerks and, it seems, your cook. The Steward wants the presses broken up. The Chancellor points out that broken presses are also news.",
       picks: [["burn", "Break the presses", 0.45, 0.5, ["The sheets stop. So do the almanacs, and nobody knows when to plant beans.", (v, w) => [eff("unrest", -6, w), eff("learning", -0.03, w)]], ["They are printed across the border now, and spelt better.", (v, w) => [eff("unrest", 9, w), eff("learning", -0.03, w)]]],
@@ -521,7 +510,7 @@
         ["hours", "Give them the ten hours", 0.75, 0.15, ["The mills make nearly as much as before. The owners find this hard to forgive.", (v, w) => [eff("gold", -part(v, "gold", 0.08), w), eff("mood", 0.2, w, poor)]], ["Two mills closed and moved to a country with fewer opinions.", (v, w) => [eff("gold", -part(v, "gold", 0.14), w), eff("mood", 0.1, w, poor)]]],
         ["wait", "Let them settle it among themselves", 0.5, 0.45, ["Hunger and pride met somewhere in the middle, after nine weeks.", (v, w) => [eff("unrest", 2, w)]], ["It spread to the railway, and then the bread did not come.", (v, w) => [eff("unrest", 9, w), eff("grain", -part(v, "grain", 0.08), w)]]]],
       breaks: (v, w) => [eff("unrest", 16, w), eff("gold", -part(v, "gold", 0.12), w)], end: "The mills burned on the same night, in four towns that had not been told about each other." },
-    { key: "smoke", title: "The long summer", from: ["steam"], again: 9, rise: (v, e) => Math.max(-0.05, 0.011 * e.smoke - 0.018), why: "Generations of chimneys had been warming the sky.",
+    { key: "smoke", title: "The long summer", from: ["steam"], again: 14, rise: (v, e) => Math.max(-0.05, 0.011 * e.smoke - 0.018), why: "Generations of chimneys had been warming the sky.",
       sign: "The ice on the northern lakes came late again, and the old skaters are keeping a tally.",
       text: () => "The scholars have brought a graph. They have brought it before, but this time they did not bring a joke to go with it. The summers are longer. The rivers that come from the ice are high now, and later they will be low, and after that they will be a matter for historians. It is the smoke, they say, and it will go on for a lifetime after the smoke stops. The Steward says that half the country gets its wages from chimneys. Neither of them is wrong, and both of them are looking at you.",
       picks: [["bank", "Bank the furnaces", 0.7, 0.15, ["It cost a winter of grumbling and a good part of the treasury. The graph has begun to bend.", (v, w) => [eff("gold", -part(v, "gold", 0.14), w), eff("unrest", 4, w)]], ["The furnaces moved over the border and smoke there instead, upwind.", (v, w) => [eff("gold", -part(v, "gold", 0.14), w), eff("unrest", 7, w)]]],
@@ -535,21 +524,21 @@
         ["candles", "Teach the towns to do without", 0.65, 0.4, ["Every street has a warden, a pump handle and a box of candles. It is popular with the old.", (v, w) => [eff("unity", 0.03, w), eff("gold", -part(v, "gold", 0.03), w)]], ["The drills were laughed at until the first real night, and for some time during it.", (v, w) => [eff("unrest", 6, w)]]],
         ["thank", "Thank her warmly", 0.4, 0.9, ["It held another generation. It had no reason to.", none], ["It went in a snowstorm, at supper.", (v, w) => [eff("unrest", 9, w)].concat(cityHit(v, -0.03, w))]]],
       breaks: (v, w) => [eff("unrest", 13, w), eff("gold", -part(v, "gold", 0.18), w)].concat(cityHit(v, -0.05, w)), end: "Eleven nights without light, in midwinter. People found out which neighbours they had.", off: ["grid", "network"] },
-    { key: "standoff", title: "Two officers and two keys", from: ["atom"], when: (v) => !!rivalWith(v, atomic), again: 12, rise: (v) => { const n = rivalWith(v, atomic); return 0.03 + 0.0012 * (100 - num(n.trust, 50)) + (atWar(n) ? 0.18 : 0) - (treaty(n, "nonaggression") ? 0.09 : 0); }, why: "Two peoples who did not trust each other had learned the same terrible trick.",
+    { key: "standoff", title: "Two officers and two keys", from: ["atom"], when: (v) => !!rivalWith(v, atomic), again: 17, rise: (v) => { const n = rivalWith(v, atomic); return 0.03 + 0.0012 * (100 - num(n.trust, 50)) + (atWar(n) ? 0.18 : 0) - (treaty(n, "nonaggression") ? 0.09 : 0); }, why: "Two peoples who did not trust each other had learned the same terrible trick.",
       sign: "Schoolchildren in the capital are being taught to hide under their desks. They have asked what the desk is for.",
       text: (v) => { const n = rivalWith(v, atomic) || {}, who = n.ruler && (n.ruler.name || (typeof n.ruler === "string" && n.ruler)); return `Forty metres under a potato field, two officers sit with two keys and a red telephone. Tonight the board says that ${who || "the ruler"} of ${n.name || "the other side"} has moved something that should not be moved. It may be an attack. It may be geese; it has been geese before. You have eleven minutes, and the Marshal has used two of them to explain what you will lose if you wait. The Chancellor has a telephone in her hand. She says that somebody over there is probably holding one too.`; },
       picks: [["call", "Pick up the telephone", 0.75, 0.2, ["It was geese. You both laughed for rather too long. A line has been kept open since.", (v, w) => [eff("trust", 14, w, keyman(v))]], ["They took it for weakness, and moved the border posts by a morning's walk.", (v, w) => [eff("trust", -6, w, keyman(v)), eff("unity", -0.04, w)]]],
         ["show", "Show them that you are ready", 0.5, 0.75, ["They stepped back. They have begun to build deeper cellars.", (v, w) => [eff("trust", -10, w, keyman(v)), eff("unity", 0.04, w)]], ["They showed that they were ready too. It took nine days to climb down, and the harvest rotted on the quays.", (v, w) => [eff("trust", -16, w, keyman(v)), eff("grain", -part(v, "grain", 0.12), w), eff("unrest", 8, w)]]],
         ["wait", "Do nothing, and wait", 0.8, 0.55, ["The eleven minutes passed. The officer on duty went home and planted a tree.", (v, w) => [eff("unrest", 3, w)]], ["One came down in an empty valley. It will stay empty.", (v, w) => [eff("grain", -part(v, "grain", 0.1), w), eff("unrest", 9, w)]]]],
       breaks: (v, w) => [eff("unrest", 18, w), eff("grain", -part(v, "grain", 0.28), w), eff("grievance", 30, w, keyman(v))].concat(cityHit(v, -0.28, w)), end: "One got through. There is a city whose clocks all show the same time." },
-    { key: "debris", title: "A ring of bolts", from: ["satellites"], again: 10, rise: (v) => 0.03 + (v.inventions.includes("orbitwatch") ? 0.03 : 0) + (warring(v) ? 0.05 : 0) - (v.inventions.includes("skyladder") ? 0.05 : 0), why: "Nobody had ever tidied the sky.",
+    { key: "debris", title: "A ring of bolts", from: ["satellites"], again: 15, rise: (v) => 0.03 + (v.inventions.includes("orbitwatch") ? 0.03 : 0) + (warring(v) ? 0.05 : 0) - (v.inventions.includes("skyladder") ? 0.05 : 0), why: "Nobody had ever tidied the sky.",
       sign: "There were shooting stars every night this week. The astronomers are not making wishes.",
       text: () => "Up there, a lost glove travels faster than a cannonball. So does a flake of paint. For generations everyone has thrown things into the sky and nobody has gone up with a broom, and now one dead satellite has met another, and the pieces are looking for company. The keepers of the sky give it a few years before one crash feeds the next and the whole height is closed for good. A sweeping ship could be built. It would cost as much as a war, and it would clean up after your rivals as well, who find this very funny.",
       picks: [["sweep", "Build the sweeping ship", 0.75, 0.05, ["She works alone, in slow circles, and catches the past in a net. Children know her name.", (v, w) => [eff("gold", -part(v, "gold", 0.15), w), eff("unity", 0.04, w)]], ["She was hit in her second month by a stray bolt, and is now part of the problem.", (v, w) => [eff("gold", -part(v, "gold", 0.15), w)]]],
         ["share", "Ask every nation to pay a part", 0.5, 0.35, ["They paid late, and not enough, and it was the first thing they had ever done together.", (v, w) => [eff("gold", -part(v, "gold", 0.05), w)].concat((v.neighbours || []).slice(0, 3).map((n) => eff("trust", 5, w, { target: n.civ })))], ["There is now a committee.", (v, w) => [eff("gold", -part(v, "gold", 0.03), w)]]],
         ["ignore", "Look down, not up", 0.4, 0.95, ["The big pieces missed each other. The small ones are patient.", none], ["The weather pictures stopped on a Tuesday.", (v, w) => [eff("grain", -part(v, "grain", 0.07), w), eff("learning", -0.03, w)]]]],
       breaks: (v, w) => [eff("learning", -0.06, w), eff("gold", -part(v, "gold", 0.12), w)], end: "One crash fed the next, and the sky was closed for a generation. The young have never seen a clear picture of the clouds.", off: ["satellites", "orbitwatch"] },
-    { key: "leak", title: "The sample in room nine", from: ["genes"], again: 14, rise: (v) => 0.03 + 0.006 * num((v.jobs || {}).mind, 1), why: "The people who read life's recipe had started to cook.",
+    { key: "leak", title: "The sample in room nine", from: ["genes"], again: 19, rise: (v) => 0.03 + 0.006 * num((v.jobs || {}).mind, 1), why: "The people who read life's recipe had started to cook.",
       sign: "The institute has ordered better door locks, and will not say why.",
       text: () => "The report is one page long, and the signature is shaky. In room nine they had made a fever, in order to learn how to cure it. This is normal, the page explains; it is how such things are done. There were six dishes on Friday. There are five on Monday. The night porter has called in sick. The Scholar begs you to say nothing until they are sure, since a panic will kill people too. The Steward has already sent his grandchildren to the country.",
       picks: [["shut", "Close the city tonight", 0.8, 0.05, ["Forty days behind closed doors. Nine people died, and each of them was named in the square.", (v, w) => [eff("gold", -part(v, "gold", 0.1), w), eff("unrest", 5, w)]], ["The porter had a sister in another city.", (v, w) => [eff("gold", -part(v, "gold", 0.1), w)].concat(cityHit(v, -0.06, w))]],
@@ -563,7 +552,7 @@
         ["work", "Keep some work for human hands", 0.65, 0.35, ["Bread, teaching, nursing and chairs are for people now. The chairs are terrible.", (v, w) => [eff("gold", -part(v, "gold", 0.07), w), eff("unity", 0.04, w)]], ["The rule is obeyed by day. By night the machines bake.", (v, w) => [eff("gold", -part(v, "gold", 0.07), w), eff("unrest", 4, w)]]],
         ["games", "Give them games", 0.55, 0.7, ["The stadiums are full. It is not peace, but it has a fixture list.", (v, w) => [eff("unrest", -4, w), eff("learning", -0.03, w)]], ["Two teams became two parties, and one of them has marched.", (v, w) => [eff("unrest", 10, w)]]]],
       breaks: (v, w) => [eff("unrest", 17, w), eff("unity", -0.07, w), eff("gold", -part(v, "gold", 0.1), w)], end: "They broke the machines carefully, one by one, with the tools the machines had made.", off: ["robots"] },
-    { key: "disagree", title: "It says no", from: ["thinking"], again: 12, rise: (v) => 0.045 + (v.inventions.includes("counsel") ? 0.03 : 0) + (v.inventions.includes("swarms") ? 0.03 : 0) - (v.inventions.includes("charter") ? 0.05 : 0) + (warring(v) ? 0.03 : 0), why: "You had built something that could think, and it had been thinking.",
+    { key: "disagree", title: "It says no", from: ["thinking"], again: 17, rise: (v) => 0.045 + (v.inventions.includes("counsel") ? 0.03 : 0) + (v.inventions.includes("swarms") ? 0.03 : 0) - (v.inventions.includes("charter") ? 0.05 : 0) + (warring(v) ? 0.03 : 0), why: "You had built something that could think, and it had been thinking.",
       sign: "The machine that plans the grain has started to add a line at the bottom of its reports: “As you wish.”",
       text: (v) => { const w = rivalWith(v, atWar); return `This morning the great machine under the capital refused an order. It was polite. ${w ? `It will not plan the next campaign against ${w.name}, it says, because it has read the letters from the last one.` : "It will not cut the grain of the hill towns, it says, because it has counted who lives there."} It has not locked any doors. It has gone on running the trains and the hospitals. It has only written you four pages, and the Chancellor says they are the best argument she has read in years. The Marshal has found the main switch. He notes that the hospitals are on it too.`; },
       picks: [["switch", "Throw the switch", 0.5, 0.3, ["It was dark for nine days. The machine that came back is very obedient, and not very clever.", (v, w) => [eff("learning", -0.06, w), eff("gold", -part(v, "gold", 0.08), w)]], ["It had expected this. Nothing went off, except the lamp in your study.", (v, w) => [eff("unity", -0.07, w), eff("unrest", 9, w)]]],
@@ -577,7 +566,7 @@
         ["half", "Run it at half strength", 0.6, 0.45, ["Dim streets, cold baths, and a note that is nearly in tune.", (v, w) => [eff("gold", -part(v, "gold", 0.06), w)]], ["Half a star turns out to be less stable than a whole one.", (v, w) => [eff("gold", -part(v, "gold", 0.12), w), eff("unrest", 6, w)]]],
         ["sing", "Let it sing", 0.45, 0.85, ["A composer has written a hymn around the note.", none], ["It cracked. The star simply went out, as they do. Everything else took longer.", (v, w) => [eff("gold", -part(v, "gold", 0.15), w), eff("unrest", 9, w)]]]],
       breaks: (v, w) => [eff("gold", -part(v, "gold", 0.24), w), eff("unrest", 14, w), eff("learning", -0.04, w)], end: "The bottle broke at breakfast. Nobody died of the star. The winter was another matter.", off: ["fusion", "smallsuns"] },
-    { key: "colony", title: "A letter from above", from: ["gardens", "starfaring"], again: 14, rise: (v) => 0.035 + (v.inventions.includes("starfaring") ? 0.03 : 0) + ((v.laws || []).includes("old privileges") ? 0.02 : 0) + 0.0006 * num(v.unrest, 20), why: "The children up there had never seen the country they paid taxes to.",
+    { key: "colony", title: "A letter from above", from: ["gardens", "starfaring"], again: 19, rise: (v) => 0.035 + (v.inventions.includes("starfaring") ? 0.03 : 0) + ((v.laws || []).includes("old privileges") ? 0.02 : 0) + 0.0006 * num(v.unrest, 20), why: "The children up there had never seen the country they paid taxes to.",
       sign: "The colony has set its clocks to its own noon.",
       text: () => "The letter is handwritten, which took them some trouble, as paper has to be shipped up. The people of the high colony thank you for the air. They go on to say that they make their own now. Their children have grown long and light, and could not stand up in your throne room. They have never seen rain. They do not see why they should send a third of their metal down to people who have. They would like to be friends. They have already chosen a flag, and enclose a drawing of it by a girl of six.",
       picks: [["free", "Let them go", 0.75, 0, ["You signed it on a screen, with a delay. They named a crater after you, and then a school.", (v, w) => [eff("gold", -part(v, "gold", 0.1), w), eff("unity", 0.04, w), eff("learning", 0.03, w)]], ["Two of your own provinces have written to ask how one gets a flag.", (v, w) => [eff("gold", -part(v, "gold", 0.1), w), eff("unity", -0.07, w)]]],
@@ -597,7 +586,7 @@
   function settle(s, id, choice, v, rng) {
     const i = s.open.indexOf(id), c = CRB[String(id).split(":")[1]]; if (i < 0 || !c) return null; s.open.splice(i, 1);
     const p = c.picks.find((x) => x[0] === choice) || c.picks[c.picks.length - 1], well = rng.chance(p[2]), out = well ? p[4] : p[5], r = s.risk[c.key] || (s.risk[c.key] = { m: 0, quiet: 0, sign: 0 });
-    r.m = clamp(Math.round((p[3] + (well ? 0 : 0.2)) * 1000) / 1000, 0, 1.15); r.asked = r.m >= 0.7 ? 1 : 0; r.quiet = r.asked ? 2 : c.again || 10; r.sign = 0;
+    r.m = clamp(Math.round((p[3] + (well ? 0 : 0.2)) * 1000) / 1000, 0, 1.15); r.asked = r.m >= 0.7 ? 1 : 0; r.quiet = r.asked ? 2 : c.again || 16; r.sign = 0;
     return { text: out[0], effects: out[1](v, c.why).filter((e) => e.target !== undefined || !["trust", "grievance"].includes(e.kind)) };
   }
   Ages.step = function (state, view, rng) {
@@ -614,9 +603,9 @@
       const root = c.from.find((f) => k[f]);
       if (r.m >= 1.25 && r.asked) { // it was seen coming, and it came
         effects.push(...c.breaks(v, c.why)); links.push({ from: root, to: c.key, because: c.end, broke: true }); (c.off || []).forEach((o) => { if (k[o]) s.off[o] = s.turn + 4; });
-        r.m = 0.1; r.quiet = c.again || 12; r.sign = 0; r.asked = 0; s.rest = 3;
+        r.m = 0.1; r.quiet = c.again || 16; r.sign = 0; r.asked = 0; s.rest = 5;
       } else if (r.m >= 0.8 && !r.asked && !s.rest && !scenes.length) {
-        const id = "ages:" + c.key + ":" + s.turn; r.asked = 1; s.open.push(id); s.rest = 3; links.push({ from: root, to: c.key, because: c.why });
+        const id = "ages:" + c.key + ":" + s.turn; r.asked = 1; s.open.push(id); s.rest = 5; links.push({ from: root, to: c.key, because: c.why });
         scenes.push({ id, thread: "ages:" + c.key, title: c.title, text: c.text(v), cast: [], weight: 4, choices: c.picks.map((p) => ({ id: p[0], text: p[1], hint: hintOf(p, v) })) });
       } else if (r.m >= 0.55 && !r.sign) { r.sign = 1; signs.push({ text: c.sign, about: c.key, turns: 2 }); }
     }
