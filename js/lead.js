@@ -11,7 +11,7 @@
   const el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; for (const x of k.flat()) if (x || x === 0) e.append(x); return e; }, svg = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   const still = matchMedia("(prefers-reduced-motion: reduce)"), full = (s) => { s = String(s || "").trim(); return s && !/[.!?”"]$/.test(s) ? s + "." : s; }, narrow = () => innerWidth <= 700;
   const short = (v) => { v = Math.max(0, +v || 0); return v >= 1e6 ? (v / 1e6).toFixed(v < 1e7 ? 1 : 0) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "k" : Math.round(v).toLocaleString("en-US"); };
-  const SPEED = (A.Reign && A.Reign.SPEED) || [0, 0.2, 0.6, 2], SEASONS = ["early spring", "spring", "early summer", "summer", "late summer", "autumn", "late autumn", "winter"], CLOSE = 1.24;
+  const SPEED = (A.Reign && A.Reign.SPEED) || [0, 0.2, 0.6, 2], SEASONS = ["early spring", "spring", "early summer", "summer", "late summer", "autumn", "late autumn", "winter"], CLOSE = 1.18;
   const S = { phase: "forming", speed: 1, was: 1, rate: 0, target: null, opts: [], draw: null, ptr: null, said: [], asks: new Map(), site: -1, name: "", orders: 0, idle: 0, saveAt: 0, lastCell: -1, lastAt: -99, hinted: "" };
   let world = null, view = null, reign = null, canvas = null, music = null, clock = 0, last = 0, seed = "";
   function phase(p) { S.phase = p; document.body.dataset.phase = p; }
