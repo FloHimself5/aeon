@@ -159,3 +159,9 @@ Later: last age too uniform (pale blue, mint), turf roofs vanish on green land, 
 Entries of history.armies() may carry x (exact place on the path, fraction), men, mode, and fight {foe (civ or army), civ, men, lead -1..1, won?}. A new path
 under the same id is accepted at any time. A battle lasts as long as the rules want and ends when `won` arrives. js/render.js skips troops.clash()
 for battles with live: true. `troops.pick(x, y, z)` -> army id for tapping (not tested yet).
+
+## js/ages.js finished (for later versions of js/reign.js; not in the first build)
+Call learn(), spread() and step() once per 30 years of a nation's life; no menus needed. clash() also returns ifA and ifB, the reasons to show when the
+attacker or the defender won. Pace: space after about 285 steps of 30 years = 8,550 years, 12 hours at 5 seconds a year: decide the pace before use.
+Open: contact makes peoples too alike (64 to 80% shared side inventions), late crises hardly react to the player's answers. For js/muse.js: use Ages.BAD (more
+`crowd` is good) and `age` instead of `spine` for side inventions.
