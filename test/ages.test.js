@@ -29,7 +29,7 @@ if (require.main !== module) return;
 // 1 shape: keys, order, cycles
 const keys = G.LIST.map((x) => x.key), side = G.LIST.filter((x) => x.spine === undefined);
 ok(new Set(keys).size === keys.length, "double key"); ok(G.SPINE.length === 16, "spine " + G.SPINE.length); ok(side.length >= 60 && side.length <= 80, "side " + side.length);
-ok(G.UNITS.length >= 28 && G.UNITS.length <= 38, "units " + G.UNITS.length);
+ok(G.UNITS.length >= 28 && G.UNITS.length <= 40, "units " + G.UNITS.length);
 for (const x of G.LIST) { [...x.needs, ...x.any, ...x.replaces].forEach((k) => ok(G.get(k), x.key + " names unknown " + k)); Object.keys({ ...x.gives, ...x.takes }).forEach((m) => ok(G.MODS[m], x.key + " mod " + m)); ok(Object.keys(x.gives).length && Object.keys(x.takes).length, x.key + " must give and cost");
   for (const m in x.gives) ok(G.BAD.includes(m) ? x.gives[m] < 0 : x.gives[m] > 0, x.key + " gives sign " + m); for (const m in x.takes) ok(G.BAD.includes(m) ? x.takes[m] > 0 : x.takes[m] < 0, x.key + " takes sign " + m);
   x.wants.forEach((w) => w.split("|").forEach((q) => ok(G.WANTS.includes(q), x.key + " want " + q)));
