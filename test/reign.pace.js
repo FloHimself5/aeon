@@ -4,7 +4,7 @@ const D = __dirname + "/../js/"; for (const f of ["common", "world", "culture", 
 const PLAYERS = { eager: { every: 7, idea: 0.6, answer: 5 }, slow: { every: 22, idea: 0.7, answer: 12 }, hardly: { every: 110, idea: 1, answer: 30 } };
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 function play(seed, who, min) {
-  const w = A.World.create(seed), g = A.Reign.create(w, seed, { cell: A.Reign.places(w)[0], name: "Tamar" }), P = PLAYERS[who], r = A.rng(seed + who), out = [], moments = [0], news = [], F = {}, seen = new Map(); let next = P.every * 0.7, max = 0, over4 = 0, work = 0, dead = 0;
+  const w = A.World.create(seed), g = A.Reign.create(w, seed, { cell: A.Reign.places(w)[0], name: "Tamar" }), P = PLAYERS[who], r = A.rng(seed + who), out = [], moments = [0], news = [], F = {}, seen = new Map(), asked = new Set(); let next = P.every * 0.7, max = 0, over4 = 0, work = 0, dead = 0;
   const first = (k, s) => { if (F[k] === undefined) F[k] = Math.round(s); }, line = (s, t) => out.push(`${clock(s)} y${g.year.toFixed(0)} ${t}`);
   for (let f = 0; f < min * 3600 && !g.over; f++) {
     const s = f / 60; let o = null; if (f % 30 === 0) { const p = g.petitions.find((q) => { if (!seen.has(q.id)) seen.set(q.id, s); return s - seen.get(q.id) > P.answer; }); if (p) { const l = p.answers.filter((a) => a.ok !== false); o = { do: "answer", petition: p.id, key: l[Math.floor(r() * r() * l.length)].key }; }
@@ -12,10 +12,11 @@ function play(seed, who, min) {
         l = l.filter((x) => x.ok && !x.draw); if (!l.length) dead++; else o = l[Math.floor(r() * r() * l.length)].order; } }
     if (o) { const q = g.act(o); if (q.ok) { first("order", s); moments.push(s); line(s, `     > ${o.do === "answer" ? "answers " + o.key : o.do + " " + (o.what || "") + (o.cell || "")}: ${q.text}`); } }
     const a = performance.now(); g.tick(0.2 / 60, 1 / 60); const m = performance.now() - a; if (m > max) max = m; if (m > 4) over4++; if (f % 30 === 0 && g.works.some((x) => !x.civ)) { work++; first("work", s); }
-    for (const e of g.events()) { moments.push(s); news.push(s); line(s, `[${e.kind}${e.big ? "!" : ""}] ${e.text}${e.because ? "  <- " + e.because : ""}`); const me = e.civ === 0; if (e.kind === "town" && me) first("village", s); if (["step", "blow", "luck"].includes(e.kind) && me && e.from !== null) first("chain", s); if (e.kind === "petition") first("asked", s); if (e.kind === "meet") first("met", s); if (e.kind === "petition" && g.petitions.some((p) => p.id === e.petition && p.civ)) first("rival", s); if (e.kind === "battle" && me) first("battle", s); if (e.kind === "blow" && me) first("blow", s); }
+    for (const p of g.petitions) if (!asked.has(p.id)) { asked.add(p.id); moments.push(s); news.push(s); line(s, `  ? ${p.name ? p.name + ": " : ""}${p.text} [${p.answers.map((x) => x.label + (x.ok === false ? " (no)" : "")).join(" | ")}]`); first("asked", s); if (p.civ) first("rival", s); }
+    for (const e of g.events()) { moments.push(s); news.push(s); line(s, `[${e.kind}${e.big ? "!" : ""}] ${e.text}${e.because ? "  <- " + e.because : ""}`); const me = e.civ === 0; if (e.kind === "town" && me) first("village", s); if (["step", "blow", "luck"].includes(e.kind) && me && e.from !== null) first("chain", s); if (e.kind === "meet") first("met", s); if (e.kind === "battle" && me) first("battle", s); if (e.kind === "blow" && me) first("blow", s); }
   }
   const end = g.year * 5; moments.push(end); let gaps = [], crowd = 0; for (let i = 1; i < moments.length; i++) if (moments[i] - moments[i - 1] > 25) gaps.push([moments[i - 1], moments[i] - moments[i - 1]]); for (let i = 3; i < news.length; i++) if (news[i] - news[i - 3] < 5) { crowd++; }
-  return { g, out, F, gaps, crowd, max, over4, news: news.length / (end / 60), work: work / (end * 2), dead, asks: seen.size };
+  return { g, out, F, gaps, crowd, max, over4, news: news.length / (end / 60), work: work / (end * 2), dead, asks: asked.size };
 }
 const LIMIT = { order: 10, work: 15, village: 120, chain: 240, rival: 420 };
 if (process.env.SHOW) { const [seed, who] = process.env.SHOW.split(":"), T = play(seed, who || "eager", +process.argv[2] || 15); console.log(T.out.join("\n")); console.log(JSON.stringify(T.F), JSON.stringify(T.g.stats)); process.exit(0); }
