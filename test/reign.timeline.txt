@@ -1,0 +1,154 @@
+0:05 y1      > clear 5323: They start with the crooked ones.
+0:10 y2      > build mill: They argue with the river about the wheel.
+0:12 y2 [small] In Uddacrus an old woman remembers you from when she was four. You have not changed.
+0:19 y4      > settle 1342: They set off. Nobody asked how far.
+0:22 y5 [land] The trees are down. There is room to sow.  <- You had the forest cleared.
+0:27 y6 [town!] 15 people call this place Elultuch, by the sea.  <- You sent 15 people from Uddacrus to settle.
+0:30 y6 [built!] Uddacrus has a mill. The miller already knows everybody's business.  <- You had a mill built in Uddacrus.
+0:34 y7      > trade : They load the donkey. The donkey has doubts.
+0:38 y8 [meet] There is smoke over there. They call themselves the Lallwen.  <- Your hunters followed a goat too far.
+0:49 y10      > clear 5308: Somebody asks where the owls should go.
+0:57 y12 [step] Water stood at Uddacrus up to the window sills.  <- Nothing was left on the slopes to hold the rain back.
+1:03 y13   ? Lochon: The roofs will not stand another wind like that. [Raise a dike | It will pass]
+1:09 y14      > answers do: They push the river back with baskets.
+1:11 y14 [land] The slope is clear. The rain will have it to itself.  <- You had the forest cleared.
+1:11 y14      > threat : Ailan has decided to be ill for a while.
+1:19 y16 [meet] There is smoke over there. They call themselves the Muda.  <- Your hunters followed a goat too far.
+1:27 y18 [blow] They opened the granary at Bellas and found a great many husks, very neatly emptied.  <- The rats had moved into the granary.
+1:29 y18      > trade : Three traders set out, and argue about the price before they have met anyone.
+1:35 y19 [trade] The traders of Uddacrus turned back. There is trouble in Bellas.  <- They opened the granary at Bellas and found a great many husks, very neatly emptied.
+1:37 y20      > threat : Pimesha has decided to be ill for a while.
+1:40 y20 [blow!] In Uddacrus the young buried the old and then the other way round.  <- The sickness was in every lane.
+1:44 y21      > clear 5317: They are cutting. It smells wonderful, which makes it worse.
+1:50 y22 [luck] A grey cat at Uddacrus was appointed Keeper of the Granary, with a salary in fish.  <- The cats had come for the rats and stayed for the company.
+2:13 y27 [luck] At Uddacrus the ears of grain were so heavy that they had to be propped.  <- The flood had left good mud on the fields.
+2:14 y27      > clear 4407: They take the axes. The trees say nothing.
+2:21 y28 [town] 23 people call this place Nolron, at the ford.  <- The Lallwen needed room.
+2:23 y29      > settle 4407: They go, most of them singing.
+2:29 y30 [absent] In Elultuch the children ask whether you are real.  <- Nobody there has been heard by you in 24 years.
+2:31 y30      > clear 1346: They start with the crooked ones.
+2:31 y30 [town!] 10 people call this place Cadabe, at the ford.  <- You sent 10 people from Elultuch to settle.
+2:39 y32      > trade : They leave with cloth, pots and a rehearsed smile.
+2:41 y32   ? Ulconan: The river is higher every morning. We need a dike. [Raise a dike | It will pass]
+2:47 y33      > answers do: They push the river back with baskets.
+2:49 y34 [blow] The sea came up the main street of Bellas and went down again with the fish market.  <- The wind did not let up.
+3:18 y40 [small] Two people in Elultuch are getting married. He can cook.
+3:39 y44 [step] The sea came up the main street of Uddacrus and went down again with the fish market.  <- The wind did not let up.
+3:42 y45   ? Ulconan: I dreamed of a market. My husband dreamed of a mill. Cadabe would like to know who was right. [A market (no) | A mill | Neither, for now]
+3:45 y45      > gift : A gift is on its way.
+3:48 y46      > answers no: They nod, both of them, and go home by different roads.
+3:50 y46 [answer] Ailan wears it at once.  <- You sent a gift.
+4:07 y50 [ruler] Pimesha of the Muda is dead. Ishush rules now, and sent you an apple.  <- The heir played with your traders' children.
+4:12 y51      > clear 5390: Somebody asks where the owls should go.
+4:21 y52      > threat : Ishush has decided to be ill for a while.
+4:21 y52 [blow] At Brovlem half the harvest was brought in by people whose teeth were chattering.  <- The gnats came in every evening.
+4:29 y54 [person] Lochon, who led Uddacrus, is dead. Colan has the big chair now.  <- Lochon was 74, and tired.
+4:30 y54      > threat : Ailan has decided to be ill for a while.
+4:33 y55   ? 10 hungry Muda are standing at the gate of Uddacrus. [Let them in | Let them dig | Send them away]
+4:36 y55      > clear 5392: They are cutting. It smells wonderful, which makes it worse.
+4:39 y56      > answers in: 10 strangers move in. They cook with something that bites.
+4:49 y58      > build harbour: They carry planks into the water, and then carry them out again.
+5:03 y61 [ruler] Ailan of the Lallwen is dead. Kechwen rules now, and has moved all the chairs.  <- The heir was raised in quiet years.
+5:13 y63 [built!] The harbour of Elultuch is open. The first ship brought onions.  <- You had a harbour built in Elultuch.
+5:35 y67 [small] In Cadabe they are teaching a crow to say your name. It says something close.
+5:39 y68   ? My neighbour in Uddacrus snores. I know because he is also my roof. [Settle over there | Clear more land here | Move closer together]
+5:41 y68      > clear : They take the axes. The trees say nothing.
+5:45 y69      > answers go: They take one last look, and then the good ladder.
+5:47 y70 [blow] The mountain above Malas opened at breakfast.  <- The mountain had been warming for years.
+5:55 y71 [town!] 43 people call this place Ducru, under the hill.  <- You said: Settle over there.
+6:07 y73      > plant 5329: They carry saplings up the hill.
+6:10 y74   ? Dailan: Nolron says our fence is in their field. We say their field is around our fence. [Pay for the field | Make it a wall (no) | Leave it as it is]
+6:16 y75      > gift : A gift is on its way.
+6:16 y75      > answers gift: They take the gold and help with the fence.
+6:18 y76 [custom] The strangers of Uddacrus opened a kitchen. There is a queue.  <- You said: Let them in.
+6:22 y77      > clear : They start with the crooked ones.
+6:26 y77 [absent] Cadabe has begun to decide things without you. It goes quite well.  <- Nobody there has been heard by you in 24 years.
+6:34 y79 [land] They planted trees, some of them upside down.  <- You had trees planted.
+6:38 y80      > threat : Ishush has decided to be ill for a while.
+6:44 y81      > threat : Kechwen sends 2 gold and a very polite letter.
+6:50 y82 [town] 25 people call this place Uawoewen, under the hill.  <- The Lallwen needed room.
+7:07 y85      > build mill: They argue with the river about the wheel.
+7:11 y86 [small] A boy in Ducru has walked around the whole village. It took him until lunch.
+7:18 y88   ? Colan: My grandfather cut down the wood when you said so. He missed it. [Plant it again | Bread before birds]
+7:24 y89      > answers plant: They are planting. He would have liked it.
+7:26 y89 [blow] They opened the granary at Zhokukde and found a great many husks, very neatly emptied.  <- The rats had moved into the granary.
+7:28 y90 [built!] Ducru has a mill. The miller already knows everybody's business.  <- You had a mill built in Ducru.
+7:31 y90      > clear : Somebody asks where the owls should go.
+7:44 y93      > clear : They are cutting. It smells wonderful, which makes it worse.
+7:49 y94 [blow] They opened the granary at Cadabe and found a great many husks, very neatly emptied.  <- The rats had moved into the granary.
+7:52 y94      > clear 347: They take the axes. The trees say nothing.
+8:07 y98      > clear : They start with the crooked ones.
+8:14 y99   ? Addan: The roofs will not stand another wind like that. [Raise a dike | It will pass]
+8:20 y100      > answers do: They push the river back with baskets.
+8:22 y101 [person] Colan, who led Uddacrus, is dead. Cracai has the big chair now.  <- Colan was 77, and tired.
+8:30 y102 [luck] A whale lay on the beach at Elultuch in the morning.  <- The wind did not let up.
+8:41 y104      > build harbour: They carry planks into the water, and then carry them out again.
+8:43 y105 [step] A grain ship split open on the bar at Elultuch.  <- The sea was rough and the ships were late.
+8:46 y105      > threat : Ishush sends 4 gold and a very polite letter.
+8:52 y106      > gift : A gift is on its way.
+8:59 y108 [absent] Somebody in Cadabe is wearing your hat.  <- Nobody there has been heard by you in 24 years.
+9:01 y108   ? Kechwen: Kechwen offers never to attack you, as long as anyone remembers. [Shake hands | Promise nothing]
+9:05 y109 [built!] The harbour of Uddacrus is open. The first ship brought onions.  <- You had a harbour built in Uddacrus.
+9:07 y110      > answers yes: You shook hands. Kechwen will be dead before it matters.
+9:14 y111 [town] 34 people call this place Irsotor, under the hill.  <- The Muda needed room.
+9:16 y111      > gift : A gift is on its way.
+9:22 y112 [answer] Kechwen wears it at once.  <- You sent a gift.
+9:30 y114 [ruler] Ishush of the Muda died in bed, which surprised everyone. Next is Dukmir.  <- The heir was raised in quiet years.
+9:36 y115      > plant 5329: They carry saplings up the hill.
+9:38 y116 [ruler] Leichei rules the Lallwen now, and asks how you have been. Nobody ever asks that.  <- The heir played with your traders' children.
+9:43 y117      > clear : Somebody asks where the owls should go.
+9:58 y120      > clear : They are cutting. It smells wonderful, which makes it worse.
+10:02 y121 [land] The trees are down. There is room to sow.  <- You had the forest cleared.
+10:09 y122   ? There are four families in our house in Elultuch, and one spoon. [Settle over there | Clear more land here | Move closer together]
+10:15 y123      > answers go: They leave at dawn. The dog decides to come too.
+10:21 y124 [town!] 35 people call this place Gubebua, among the trees.  <- You said: Settle over there.
+10:28 y126      > build mill: They argue with the river about the wheel.
+10:29 y126 [sign] In Cadabe the barley stands so thin that you can count it.  <- The same fields have fed them for too long. Fresh ground would help.
+10:34 y127   ? 8 hungry Lallwen are standing at the gate of Cadabe. [Let them in | Let them dig | Send them away]
+10:40 y128      > answers in: 8 strangers move in. They cook with something that bites.
+10:48 y130 [built!] The mill of Cadabe turns. It creaks in a key nobody likes.  <- You had a mill built in Cadabe.
+10:50 y130      > clear : They take the axes. The trees say nothing.
+11:05 y133      > threat : Leichei sends 2 gold and a very polite letter.
+11:10 y134      > gift : A gift is on its way.
+11:12 y135 [blow!] The river came into Ducru by the main gate, like a guest.  <- Nothing was left on the slopes to hold the rain back.
+11:20 y136 [sign] They have ploughed the same ground in Uddacrus since they came. It has had enough.  <- The same fields have fed them for too long. Fresh ground would help.
+11:28 y138   ? Dukmir: Dukmir offers never to attack you, as long as anyone remembers. [Shake hands | Promise nothing]
+11:34 y139      > answers yes: You shook hands. Dukmir will be dead before it matters.
+11:36 y139 [tech] Your people have learned bronze.  <- Uddacrus is large enough for someone to have time to think.
+11:42 y140      > clear : They start with the crooked ones.
+11:52 y143 [luck] Uddacrus gave its cats a feast day and a small tax exemption.  <- The cats had come for the rats and stayed for the company.
+11:57 y144      > clear : Somebody asks where the owls should go.
+12:00 y144 [blow] The fields of Nolron cracked into neat tiles.  <- The rain stayed away.
+12:08 y146 [luck] The fire had taken the rats with the barns.
+12:16 y147 [custom] The strangers of Cadabe opened a kitchen. There is a queue.  <- You said: Let them in.
+12:18 y148      > clear : They are cutting. It smells wonderful, which makes it worse.
+12:26 y149      > clear : They take the axes. The trees say nothing.
+12:29 y150   ? Lulai: The crop looks wrong. Is there grain put by? [Fill the stores | It will pass]
+12:35 y151      > answers no: They nod, and move their beds upstairs.
+12:43 y153      > build market: Elultuch is measuring out stalls. Everyone wants the corner.
+12:52 y154      > clear : They start with the crooked ones.
+13:00 y156      > clear : Somebody asks where the owls should go.
+13:01 y156 [luck] At Cadabe the ears of grain were so heavy that they had to be propped.  <- The soil had never been so good.
+13:07 y157      > clear : They are cutting. It smells wonderful, which makes it worse.
+13:08 y158 [built!] The market of Elultuch is open. The first quarrel was about shade.  <- You had a market built in Elultuch.
+13:15 y159      > clear : They take the axes. The trees say nothing.
+13:23 y161      > trade : The traders go. One of them promises to be honest, and is laughed at.
+13:24 y161 [blow] The river came into Nolron by the main gate, like a guest.  <- It rained, and then it rained on top of that.
+13:29 y162      > gift : A gift is on its way.
+13:36 y163   ? In Ducru the young ones have begun to look at the horizon. [Settle over there | Clear more land here | Move closer together]
+13:41 y164      > trade : They load the donkey. The donkey has doubts.
+13:42 y164      > answers go: They pack the pots. Someone packs a goat.
+13:52 y167 [ruler] Dukmir of the Muda is dead. Ilarava rules now, and sent you an apple.  <- The heir played with your traders' children.
+13:54 y167 [town!] 62 people call this place Bosagla, in the grass.  <- You said: Settle over there.
+13:58 y168      > build stables: Bosagla is building stables. The horses do not know yet.
+14:02 y169 [sign] The old fields of Ducru give less every year.  <- The same fields have fed them for too long. Fresh ground would help.
+14:09 y170   ? Glebulai: The goats of Loesas have eaten our barley. Loesas says it was theirs, by then. [Pay for the field | Make it a wall (no) | Leave it as it is]
+14:15 y171      > answers gift: They take the gold and help with the fence.
+14:17 y172 [town] 31 people call this place Ashmumil, at the spring.  <- The Muda needed room.
+14:20 y172 [built!] The stables of Bosagla are full. The children have stopped walking anywhere.  <- You had stables built in Bosagla.
+14:25 y173      > clear : They start with the crooked ones.
+14:26 y173 [blow!] The river came into Uddacrus by the main gate, like a guest.  <- Nothing was left on the slopes to hold the rain back.
+14:34 y175      > clear : Somebody asks where the owls should go.
+14:42 y177 [land] The slope is clear. The rain will have it to itself.  <- You had the forest cleared.
+14:51 y178      > clear : They are cutting. It smells wonderful, which makes it worse.
+{"order":5,"work":5,"village":28,"met":39,"chain":57,"asked":63,"blow":100,"rival":274,"quarrel":371} {"people":851,"food":2.2,"gold":15,"loyalty":50,"trend":{"people":1,"food":1,"gold":1,"loyalty":-1}}
