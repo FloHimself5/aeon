@@ -16,6 +16,12 @@
 //   signs: [{id, civ, city, cell, text, about, turns, help:[text]}].
 //   Effects: grain, gold, army, cityPop, migrants = whole signed numbers; unrest = points; mood, unity, learning, faith, forest,
 //   soil, herd, disease = signed parts of 0..1; building {target: city, what}; wall and route {target: city, amount: -1, turns}.
+//
+// flow(peril, land, dt, rng, works) is the same world in flowing time (js/reign.js), for a peril from start({seed, live: true}). dt in years.
+//   land as above, but need = food per YEAR; jobs, laws, gold, army may be missing; civs[].vows? = decrees with consequences
+//   ('no fish', 'no felling', 'no killing', 'holy cats', 'no digging'). works = [{kind, city, amount 0..1, order?, from?: cityId, what?: building}]: what people
+//   have done on orders since the last call; kinds in AEON.Hazards.works. Each happening also has line (one sentence), because, and work and
+//   order: the work and the order it grew from, or null. Signs also have line and ask {text, work}. wall and route effects carry years.
 // why(peril, id) -> [{id, year, text, because}] nearest first. now(peril, civ) -> {states, signs, big} for one nation.
 // brief(peril, civ?) -> {chains:[{id, kind, civ, city, year, text, links:[{id, text, because}]}], signs:[{id, civ, city, about, text}]}, for Muse.
 (function (root) {
@@ -55,13 +61,14 @@
   QK.forEach((k, i) => (QI[k] = i));
 
   // ---- facts: what people decided, built, or where they live. [value(city, nation, site), title, text] -------------------------
+  let LIVE = false; const JOBS = { farm: 5, craft: 2, army: 1, mind: 1, faith: 1 }; // LIVE: flow() is running, and need is food per year
   const has = (l, k) => (l && l.indexOf(k) >= 0 ? 1 : 0);
   const bld = (k) => (c) => has(c.buildings, k), law = (k) => (c, n) => has(n.laws, k);
   const mines = (c) => (c.uses ? (has(c.uses, "copper") || has(c.uses, "iron") || has(c.uses, "coal") ? 1 : has(c.uses, "salt") || has(c.uses, "stone") ? 0.5 : 0) : 0);
-  const store = (n) => n.grain / Math.max(1, n.need), job = (n, k) => (n.jobs && +n.jobs[k]) || 0, load = (c) => c.pop / (c.room || c.pop * 2 + 1);
+  const store = (n) => n.grain / Math.max(1, n.need) / (LIVE ? 1.6 : 1), job = (n, k) => (n.jobs ? +n.jobs[k] || 0 : JOBS[k]), load = (c) => c.pop / (c.room || c.pop * 2 + 1);
   const FACT = {
     full: [(c, n) => c01((store(n) - 0.45) / 0.8), "A full granary", ["The harvests were kept, and the granary at {city} was filled to the top.", "At {city} grain was put by, year after year, well past what anyone could eat."]],
-    empty: [(c, n) => c01((0.3 - store(n)) / 0.3), "Empty stores", ["The stores at {city} were let run down to the boards."]],
+    empty: [(c, n) => c01(((LIVE ? 0.12 : 0.3) - store(n)) / (LIVE ? 0.12 : 0.3)), "Empty stores", ["The stores at {city} were let run down to the boards."]],
     granary: [bld("granary"), "The granary", ["A great granary was built at {city}."]],
     harbour: [bld("harbour"), "The harbour", ["A harbour was built at {city}, and the world began to call in."]],
     temple: [bld("temple"), "The temple", ["A temple was built at {city}."]],
@@ -88,11 +95,16 @@
     felling: [(c, n, s) => (s.woods < 0.15 ? 0 : c.forest != null ? c01((s.woods - c.forest) / s.woods) : c01(0.65 * has(c.uses, "timber") + 0.3 * has(c.buildings, "harbour") + 0.25 * has(c.buildings, "wonder") + 0.35 * c01((job(n, "craft") - 1) / 3) + 0.4 * c01(load(c) - 0.6))), "The felling", ["The woods above {city} were felled for beams, boats and firewood."]],
     mining: [mines, "The mine", ["A mine was opened at {city}, and it paid."]],
     packed: [(c) => c01((load(c) - 0.65) / 0.6), "A growing city", ["{city} grew faster than its streets."]],
+    nofish: [(c, n) => has(n.vows, "no fish"), "The fish are safe", ["It was decreed that no fish be eaten."]],
+    nofell: [(c, n) => has(n.vows, "no felling"), "No axe", ["It was decreed that no tree be cut."]],
+    nokill: [(c, n) => has(n.vows, "no killing"), "Nothing may be killed", ["It was decreed that nothing be killed, however small."]],
+    holycats: [(c, n) => has(n.vows, "holy cats"), "Holy cats", ["It was decreed that cats are holy. The cats let it pass without comment."]],
+    nodig: [(c, n) => has(n.vows, "no digging"), "No spade", ["It was decreed that the ground be left in peace."]],
     // the weather and the ground: one node per region
     drought: [0, "Dry years", ["Dry years settled over the country around {city}.", "Around {city} the rain clouds came, looked, and went on."]],
-    rain: [0, "Wet years", ["It rained on the country around {city} for most of ten years.", "Around {city} the wet years came, and the moss was pleased."]],
+    rain: [0, "Wet years", ["It rained on the country around {city}, and went on raining.", "Around {city} the wet years came, and the moss was pleased."]],
     frost: [0, "Cold years", ["Cold years came to the country around {city}.", "Around {city} the first snow fell on people still carrying in the hay."]],
-    gales: [0, "Windy years", ["The winds were bad around {city} that decade."]],
+    gales: [0, "Windy years", ["The winds were bad around {city}, year after year."]],
     warm: [0, "Warm years", ["The world grew a little warmer."]],
     ground: [0, "The ground", ["Far under {city} two pieces of the world leaned on each other."]],
     mountain: [0, "The mountain", ["The mountain near {city} had been quiet for longer than anyone had been counting."]],
@@ -259,6 +271,15 @@
     ["f:school", "panic", -0.2, "The schoolmaster explained it, twice."],
     ["panic", "pilgrims", 0.6, "Frightened people went to the temple and stayed.", (c) => c.f[FI.temple]],
     ["f:wonder", "pilgrims", 0.35, "People walked for weeks to stand in front of it."],
+    // decrees
+    ["f:nofish", "lean", 0.2, "Nobody was allowed to eat the fish, which came closer to look.", coast],
+    ["f:nofell", "bare", -0.6, "No tree had been cut."],
+    ["f:nofell", "fuel", 0.2, "The dead wood lay where it fell, since nobody might touch it.", woods],
+    ["f:nokill", "vermin", 0.35, "Nothing was to be killed, and the rats had heard."],
+    ["f:nokill", "wolves", 0.3, "Nobody might lift a spear against them."],
+    ["f:holycats", "cats", 0.55, "The cats were holy, and knew it."],
+    ["f:nodig", "deep", -0.5, "Nobody might dig any further."],
+    ["f:nodig", "foul", 0.2, "No new well could be dug."],
     // repairs, ships, old things
     ["f:neglect", "debt", 0.55, "Hardly anyone had been spared for repairs."],
     ["f:levy", "debt", 0.25, "The hands that mended the dikes were holding spears."],
@@ -368,7 +389,7 @@
       text: ["The cattle of {city} lay down in the wet grass and did not see the point of getting up.", "At {city} the ploughs stood still, because there was nothing left to pull them but husbands."],
       push: [["thin", 0.6, "The herds had died."], ["wolves", 0.45, "There were carcasses in every ditch."], ["lean", 0.25, "There was no milk, and nothing to pull the plough."], ["foul", 0.25, "Some of the cattle had been thrown into the pond."], ["taint", -0.4, ""], ["crowd", 0.1, "Herdsmen without herds moved to the city."]],
       eff: { herd: -0.5, grain: -0.15, unrest: 3 }, mark: ["herd", 2] },
-    plague: { big: 1, at: 0.63, p: 0.4, cool: 21, rest: 6, weight: 5, by: { sick: [1, "The sickness was in every lane."], vermin: [0.3, "There were rats in the walls."] },
+    plague: { big: 1, live: 0.5, at: 0.63, p: 0.4, cool: 21, rest: 6, weight: 5, by: { sick: [1, "The sickness was in every lane."], vermin: [0.3, "There were rats in the walls."] },
       title: ["The Coughing Year", "Chalk on the Doors", "The Sickness at {city}"],
       signs: ["The candle maker at {city} is having a very good year, and will not talk about it.", "At {city} two families in one street have closed their shutters by day.", "The choir at {city} has been cut to those who can finish a verse."],
       help: ["Close the gates", "Build a school", "Do not hoard more grain than you need: grain feeds rats"],
@@ -432,7 +453,7 @@
       text: ["Bears came down to {city} for the honey. They were orderly, and formed something like a queue.", "A bear walked through the middle of {city}, ate eleven honey cakes and left by the same gate. The guards have written a report."],
       push: [["fright", 0.65, "The cattle had seen the bears."], ["bees", -0.3, "The bears had emptied the hives."], ["wolves", -0.15, "Even wolves make room for bears."]],
       eff: { gold: -0.03, herd: -0.04 }, mark: ["bears", 1] },
-    spoil: { at: 0.58, p: 0.5, cool: 18, rest: 12, weight: 3, gate: (c) => c01(c.q[QI.glut] * 1.8), by: { vermin: [0.8, "The rats had moved into the granary."], rot: [0.35, "The grain had been stored damp."] },
+    spoil: { live: 0.4, at: 0.58, p: 0.5, cool: 18, rest: 12, weight: 3, gate: (c) => c01(c.q[QI.glut] * 1.8), by: { vermin: [0.8, "The rats had moved into the granary."], rot: [0.35, "The grain had been stored damp."] },
       title: ["What Was Left in the Granary", "The Rats' Tenth"],
       signs: ["The granary at {city} is noisy at night.", "The keeper of the granary at {city} has asked for a taller stool and a second dog."],
       help: ["Sell or give away spare grain", "Trade: somebody will have cats", "More hands to craft, for tight doors"],
@@ -479,6 +500,36 @@
     ["At {city} the earth opened on a boat, whole, a very long way down and packed in dry sand.", "A second boat was found under {city}. It points in the same direction as the first.", "The boat under {city} had been provisioned for two. One of the cups had been used.", "At {city} they found a boat still being built. The shavings lay where they had fallen, and smelled of pine.", "Under {city} there was a quay with room for four boats, and four ropes neatly coiled."],
   ];
 
+  // ---- flowing time: flow() ------------------------------------------------------------------------------------------------------
+  // Years until a quantity has mostly settled. At five seconds a year, a player sees most of these happen.
+  const TAU = { dry: 0.9, wet: 0.6, cold: 0.6, wind: 0.5, fright: 1.2, drift: 1, bared: 1.5, immune: 8, fuel: 2, bare: 12, silt: 5, marsh: 4, gnats: 0.8, foul: 1.6, glut: 2.5, lean: 1.2, vermin: 1.5, cats: 4, sick: 1, taint: 1, thin: 5, wolves: 1.6, bees: 3, eggs: 1.2, rot: 1, rich: 8, ash: 1.6, panic: 1, pilgrims: 1.2, debt: 6, crowd: 2, deep: 14 };
+  // Orders that people carry out. push: [quantity, amount when the work is complete, because, gate?]. carry: what comes along from the other place.
+  const WORK = {
+    clear: { t: "A clearing", x: ["The forest above {city} was cleared, on orders.", "They cut down the woods at {city}, as they had been told."], push: [["bare", 0.8, "The forest had been cleared."], ["fuel", 0.3, "The branches from the clearing were left lying."], ["wolves", 0.2, "The deer had left with the trees, and the wolves had not."], ["bees", -0.2, "The hollow trees went with the rest."]] },
+    canal: { t: "The canal", x: ["A canal was dug at {city}."], push: [["dry", -0.4, "The canal brought water."], ["marsh", 0.4, "The canal leaked into the low fields."], ["silt", -0.2, "The canal had been dredged."], ["bared", 0.2, "The canal diggers had turned up more than earth."]] },
+    dike: { t: "The dike", x: ["A dike was raised at {city}."], push: [["wet", -0.5, "The dike held the river off."], ["debt", -0.2, "The old banks had been mended along with the new."], ["silt", 0.35, "Between its dikes the river had nowhere to leave its mud."]] },
+    well: { t: "A new well", x: ["A new well was dug at {city}."], push: [["foul", -0.45, "There was a clean well now."], ["dry", -0.25, "The new well went deep enough."], ["bared", 0.25, "The well diggers had gone past the water and found something else."]] },
+    fill: { t: "The granary fills", x: ["Cart after cart of grain was brought into the granary at {city}, on orders.", "The granary at {city} was to be filled, and it was."], push: [["glut", 0.9, "The granary had been filled, as ordered."], ["lean", -0.3, "There was grain in the granary."]] },
+    mine: { t: "The mine opens", x: ["A mine was opened at {city}."], push: [["foul", 0.5, "The mine washed its ore where people drew their water."], ["bare", 0.2, "The new mine needed props.", woods], ["bared", 0.35, "The miners had broken into something older."], ["deep", 0.15, "The first shaft went straight down."]] },
+    settle: { t: "New neighbours", x: ["Settlers came to {city} with their carts, their goats and their opinions."], carry: 1, push: [["crowd", 0.5, "The settlers had to sleep somewhere."], ["thin", -0.1, "The settlers had brought goats."]] },
+    camp: { t: "The camp", x: ["An army camped outside {city}."], carry: 1, push: [["foul", 0.6, "The army had camped upstream."], ["vermin", 0.2, "An army on the march feeds its own rats."], ["thin", 0.15, "The soldiers had been fond of beef."], ["lean", 0.2, "The army had to eat."], ["fuel", 0.15, "The army had left its fires to look after themselves."]] },
+    march: { t: "Soldiers on the road", x: ["An army came through {city}."], carry: 1, push: [["lean", 0.2, "The soldiers had eaten as they went."], ["taint", 0.25, "The army's oxen had drunk from every trough.", herd], ["fright", 0.2, "The herds were not used to drums."]] },
+    road: { t: "The road", x: ["A trade road was opened to {city}."], carry: 1, push: [["vermin", 0.15, "Rats came in with the first carts."], ["cats", 0.12, "One of the carters had a basket of kittens."], ["wolves", -0.2, "There was traffic on the road at all hours."], ["crowd", 0.1, "Some of the traders stayed."]] },
+    shut: { t: "The gates close", x: ["The gates of {city} were closed, on orders."], push: [["sick", -0.3, "The gates had been closed in time."], ["glut", 0.2, "With the gates closed, nothing could be sold."]] },
+    open: { t: "The gates open", x: ["The gates of {city} were opened, on orders."], push: [["crowd", 0.2, "The gates had been opened, and people came in."], ["vermin", 0.08, "The rats did not wait to be asked either."]] },
+    burn: { t: "The burning", x: ["The land at {city} was burnt off, on orders."], push: [["fuel", 0.5, "The burning had not stopped where it was told to.", (c) => (c.q[QI.dry] > 0.3 ? 1 : 0)], ["fuel", -0.45, "", (c) => (c.q[QI.dry] > 0.3 ? 0 : 1)], ["bare", 0.4, "The slopes had been burnt off."], ["rich", 0.35, "The ash was dug in."], ["bees", 0.35, "Fireweed bloomed on the burnt ground, and the bees moved in."], ["vermin", -0.2, "The burning drove the rats out."], ["fright", 0.3, "The herds had smelled the smoke."]] },
+    plant: { t: "Saplings", x: ["Trees were planted above {city}, by people who will not sit under them."], push: [["bare", -0.5, "Young trees had been planted on the slope."], ["bees", 0.2, "The young trees were in flower."]] },
+    build: { t: "The builders", x: [""], push: [["bare", 0.08, "The builders needed beams.", woods]] }, // with what: the building
+    feast: { t: "A feast", x: ["A feast was held at {city}."], push: [["panic", -0.35, "It is difficult to be afraid at a feast."], ["glut", -0.4, "The feast had made room in the granary."], ["lean", -0.2, "Everyone had eaten, for once."], ["vermin", 0.12, "There was a good deal under the tables."], ["sick", 0.12, "Everyone had drunk from the same cup."]] },
+  };
+  const FROM = { mining: "mine", felling: "clear", full: "fill", closed: "shut", open: "open", packed: "settle" }; // lasting facts that an order brought about
+  const CARRY = { sick: "It had come along from {from}, with the people.", vermin: "The rats had come along from {from}, in the grain sacks.", taint: "One ox from {from} had not looked well.", cats: "Somebody had brought a cat from {from}, and the cat had plans." };
+  const ASK = { // what people would ask for when they see the sign, and the work that helps
+    drought: ["Our well is almost dry.", "well"], flood: ["The river is higher every morning. We need a dike.", "dike"], fire: ["Everything here would burn. We want a well that is nearer.", "well"], storm: ["The roofs will not stand another wind like that.", "dike"], winter: ["It will be a long winter. Fill the granary.", "fill"], eruption: ["The mountain is awake. Let us move.", "settle"],
+    quake: ["The walls are cracking. Send us masons.", "walls"], slide: ["The hill is moving. Plant something on it.", "plant"], blight: ["The crop looks wrong. Is there grain put by?", "fill"], locusts: ["The hoppers are hatching. Get the harvest in.", "fill"], murrain: ["Keep strange cattle out.", "shut"], plague: ["Close the gates, before it comes in.", "shut"],
+    fever: ["The marsh is making us ill. Drain it.", "canal"], mine: ["The mine is talking at night. We would rather not go down.", "stop"], poison: ["The water is bad. We need a new well.", "well"], stampede: ["The herds want a wall between them and us.", "walls"], wreck: ["The harbour needs a light.", "harbour"], wolves: ["There are wolves at the well. We want a wall.", "walls"], bears: ["There are bears. They have been very polite so far.", "walls"], spoil: ["The rats eat before we do. Hold a feast, or sell it.", "feast"],
+  };
+
   // ---- the static facts of a place -----------------------------------------------------------------------------------------
   const SPOTS = 72;
   function site(world, cell) {
@@ -505,7 +556,13 @@
     if (s == null || d == null) throw new Error("hazards: unknown name in rule " + r[0] + " -> " + r[1]);
     return { t, m: t === "q" ? 0 : t === "f" ? 1 : 2, s, d, k: r[2] * DEC[d], why: r[3], n: linkId(r[3]), gate: r[4] || null, id: r[0] + ">" + r[1] };
   });
-  const NR = R.length, RM = Uint8Array.from(R, (x) => x.m), RS = Uint8Array.from(R, (x) => x.s), RD = Uint8Array.from(R, (x) => x.d), RK = Float64Array.from(R, (x) => x.k), RG = R.map((x) => x.gate), RT = Float64Array.from(R, (x) => Math.max(0.012, 0.09 * DEC[x.d])); // flat copies for the loop
+  for (const k in WORK) WORK[k].pushl = WORK[k].push.map((p) => ({ q: QI[p[0]], a: p[1], why: p[2], n: linkId(p[2]), g: p[3] || null, id: k + "~>" + p[0] }));
+  const NR = R.length, RM = Uint8Array.from(R, (x) => x.m), RS = Uint8Array.from(R, (x) => x.s), RD = Uint8Array.from(R, (x) => x.d), RK = Float64Array.from(R, (x) => x.k), RG = R.map((x) => x.gate), RT = Float64Array.from(R, (x) => Math.max(0.012, 0.09 * DEC[x.d])), STRONG = RULES.map((x) => x[2]), TAUS = QK.map((k) => TAU[k] || 0);
+  const PACE = {}; let paces = 0; // the same tables for a step of dt years
+  function pace(dt) {
+    const key = Math.round(dt * 1e4); if (PACE[key]) return PACE[key]; if (++paces > 60) { for (const k in PACE) delete PACE[k]; paces = 1; }
+    const dec = TAUS.map((x) => (x ? 1 - Math.exp(-dt / x) : 0)); return (PACE[key] = { dec, k: Float64Array.from(STRONG, (x, i) => x * dec[RD[i]]), min: Float64Array.from(STRONG, (x, i) => 0.05 * dec[RD[i]]) });
+  } // flat copies for the loop
   HK.forEach((k) => {
     const h = H[k]; h.k = k; h.byl = Object.keys(h.by).map((q) => ({ q: QI[q], w: h.by[q][0], why: h.by[q][1], id: q + "=>" + k }));
     h.pushl = h.push.map((p) => ({ g: p[3] || null, q: QI[p[0]], a: p[1], why: p[2], n: linkId(p[2]), id: k + "->" + p[0] })); h.guard = h.guard || [];
@@ -514,7 +571,7 @@
 
   const RISKY = new Uint8Array(NQ); HL.forEach((h) => h.byl.forEach((b) => (RISKY[b.q] = 1))); // relief is only remembered where a hazard could have come of it
 
-  function start(opts) { return { v: 1, seed: String((opts && opts.seed) || "aeon"), tick: 0, next: 1, find: 0, lastFind: -99, cities: {}, regions: {}, civs: {}, nodes: [], used: {} }; }
+  function start(opts) { return { v: 1, live: !!(opts && opts.live), seed: String((opts && opts.seed) || "aeon"), tick: 0, next: 1, find: 0, lastFind: -99, cities: {}, regions: {}, civs: {}, nodes: [], used: {} }; }
 
   // Who pushed a quantity: [source, text, weight, ...], at most 3, heaviest first. source > 0: a happening; < 0: fact -(i+1) here.
   // text: a number into LINK, or "number|name" when it names a neighbour.
@@ -526,12 +583,23 @@
     while (at > 0 && o[at + 2] > o[at - 1]) { for (let k = 0; k < 3; k++) { const s = o[at + k]; o[at + k] = o[at - 3 + k]; o[at - 3 + k] = s; } at -= 3; }
   }
   const EMPTY = [], str = (x) => { if (typeof x === "number") return LINK[x]; const i = x.indexOf("|"); return LINK[+x.slice(0, i)].replace("{from}", x.slice(i + 1)); };
-  function fade(l, keep) { if (!l.length) return EMPTY; if (l.length === 3) { const w = l[2] * keep; return w > 0.02 ? [l[0], l[1], w] : EMPTY; } const o = []; for (let k = 0; k < l.length; k += 3) { const w = l[k + 2] * keep; if (w > 0.02) o.push(l[k], l[k + 1], w); } return o.length ? o : EMPTY; }
+  function fade(l, keep, min) { if (!l.length) return EMPTY; if (l.length === 3) { const w = l[2] * keep; return w > min ? [l[0], l[1], w] : EMPTY; } const o = []; for (let k = 0; k < l.length; k += 3) { const w = l[k + 2] * keep; if (w > min) o.push(l[k], l[k + 1], w); } return o.length ? o : EMPTY; }
   const fill = (s, c, extra) => s.replace(/\{(\w+)\}/g, (_, k) => (k === "city" ? c.src.name || "the camp" : (extra && extra[k]) || "the next valley"));
 
-  function step(old, land, rng) {
-    const P = { v: 1, seed: old.seed, tick: old.tick + 1, next: old.next, find: old.find, lastFind: old.lastFind, cities: {}, regions: {}, civs: {}, nodes: old.nodes.slice(), used: Object.assign({}, old.used) };
-    const t = P.tick, turn = land.turn != null ? land.turn : Math.floor(old.tick / PER_TURN), year = land.year || 0, salt = Math.floor(rng() * 4294967296);
+  // Flowing time. dt in years; works = [{kind, city, amount 0..1, order?, from?}]: what people have done on orders since the last call.
+  function flow(old, land, dt, rng, works) {
+    const n = Math.max(1, Math.ceil(dt / 0.25 - 1e-9)), d = Math.round((dt / n) * 1e4) / 1e4, y0 = land.year || 0; let out = null;
+    for (let i = 0; i < n; i++) {
+      const o = step(out ? out.peril : old, n > 1 ? Object.assign({}, land, { year: y0 + i * d }) : land, rng, d, i ? null : works);
+      if (out) { for (const k of ["effects", "links", "signs", "marks", "happenings"]) for (const x of o[k]) out[k].push(x); out.peril = o.peril; } else out = o;
+    }
+    return out;
+  }
+
+  function step(old, land, rng, dt, works) {
+    const live = (LIVE = !!old.live), F = live ? pace(dt || 0.1) : { dec: DEC, k: RK, min: RT }, slow = live ? 0.8 : 1, high = live ? 0.42 : HI, gone = live ? 0.25 : LO, ease = live ? 0.9 : 1, fadeMin = live ? 1e-4 : 0.02;
+    const P = { v: 1, live, seed: old.seed, tick: old.tick + (live ? dt || 0.1 : 1), next: old.next, find: old.find, lastFind: old.lastFind, cities: {}, regions: {}, civs: {}, nodes: old.nodes.slice(), used: Object.assign({}, old.used) };
+    const t = P.tick, turn = live ? Math.floor(P.tick / 3) : land.turn != null ? land.turn : Math.floor(old.tick / PER_TURN), year = land.year || 0, salt = Math.floor(rng() * 4294967296);
     const out = { peril: P, effects: [], links: [], signs: [], marks: [], happenings: [] }, stat = A.Hazards.watch; // watch: counters for the tests
     const nat = {}; for (const n of land.civs || []) nat[n.civ] = n;
     const clim = land.climate || {}, cw = clamp(+clim.wet || 0, -1, 1), ch = clamp(+clim.warm || 0, -1, 1);
@@ -542,36 +610,41 @@
       if (P.regions[id]) return P.regions[id];
       const o = old.regions[id], r = A.rng(P.seed + ":sky:" + salt + ":" + id), p = o || { rain: 0, cold: 0, wind: 0, heat: r() * 0.4, strain: r() * 0.5, f: {} };
       const g = () => r() + r() + r() - 1.5;
+      if (live) { const h = dt || 0.1, k = Math.exp(-h / 3.2), n = Math.sqrt(1 - k * k), k2 = Math.exp(-h / 2), n2 = Math.sqrt(1 - k2 * k2);
+        return (P.regions[id] = { rain: clamp(p.rain * k + g() * n * 0.86 + cw * 0.4 * (1 - k), -1, 1), cold: clamp(p.cold * k2 + g() * n2 * 0.8 - ch * 0.4 * (1 - k2), -1, 1), wind: clamp(p.wind * k2 + g() * n2 * 0.8, -1, 1), heat: c01(p.heat + r() * 0.024 * h), strain: c01(p.strain + r() * 0.03 * h), f: Object.assign({}, p.f) }); }
       return (P.regions[id] = { rain: clamp(p.rain * 0.62 + g() * 0.68 + cw * 0.16, -1, 1), cold: clamp(p.cold * 0.6 + g() * 0.7 - ch * 0.16, -1, 1), wind: clamp(p.wind * 0.6 + g() * 0.72, -1, 1),
         heat: c01(p.heat + r() * 0.045), strain: c01(p.strain + r() * 0.05), f: Object.assign({}, p.f) });
     };
     for (const src of list) {
       const o = old.cities[src.id], S = src.site, n = nat[src.civ], w = region(S.region);
       const c = { src, n, site: S, R: w, nb: EMPTY, f: new Array(NF).fill(0), q: o ? o.q.slice() : new Array(NQ).fill(0), s: o ? o.s.slice() : new Array(NQ).fill(0), up: o ? o.up.slice() : new Array(NQ).fill(EMPTY), dn: o ? o.dn.slice() : new Array(NQ).fill(EMPTY),
-        fn: Object.assign({}, o && o.f), warn: Object.assign({}, o && o.warn), cool: Object.assign({}, o && o.cool), cut: o ? o.cut : 0 };
+        fn: Object.assign({}, o && o.f), warn: Object.assign({}, o && o.warn), cool: Object.assign({}, o && o.cool), wk: Object.assign({}, o && o.wk), cut: o ? o.cut : 0 };
       for (let i = 0; i < WEATHER; i++) c.f[i] = c01(FACT[FK[i]][0](src, n, S) || 0);
       c.f[FI.drought] = c01((-w.rain - 0.14 - 0.35 * (S.moist - 0.5)) * 1.55); c.f[FI.rain] = c01((w.rain - 0.05 + 0.3 * (S.moist - 0.5)) * 1.7); // dry country dries out sooner
       c.f[FI.frost] = c01((w.cold - 0.15) * 1.7) * c01(0.25 + S.frost); c.f[FI.gales] = c01((w.wind - 0.1) * 1.8); c.f[FI.warm] = c01(ch) * S.warm;
       if (S.volcano) c.q[QI.heat] = w.heat; if (S.fault) c.q[QI.strain] = w.strain;
-      for (const k in c.fn) if (!c.f[FI[k]]) delete c.fn[k]; // a decision that was taken back
+      for (const k in c.fn) if (!c.f[FI[k]] && (!live || !find(old, c.fn[k]) || P.tick - find(old, c.fn[k]).tick > 12)) delete c.fn[k]; // a decision that was taken back
       all[src.id] = c; C.push(c);
     }
     for (const c of C) if (c.src.routes && c.src.routes.length && c.cut <= t && c.src.besieged == null) { c.nb = []; for (const id of c.src.routes) { const n = all[id]; if (n && n !== c && n.cut <= t && c.nb.length < 8) c.nb.push(n); } }
     const on = {}; for (const c of C) for (let i = WEATHER; i < NF; i++) if (c.f[i] > 0.02) on[c.site.region + FK[i]] = 1;
-    for (const id in P.regions) for (const k in P.regions[id].f) if (k !== "ground" && k !== "mountain" && !on[id + k]) delete P.regions[id].f[k];
+    for (const id in P.regions) for (const k in P.regions[id].f) if (k !== "ground" && k !== "mountain" && !on[id + k] && !live) delete P.regions[id].f[k];
 
     // --- nodes: things that happened -------------------------------------------------------------------------------------------
     const node = (c, kind, title, text, by, more) => {
       const n = Object.assign({ id: P.next++, year, turn, tick: t, civ: c.src.civ, city: c.src.id, cell: c.site.cell, kind, title, text, weight: 1, good: false, quiet: true, by }, more);
+      if (!n.work) { n.work = null; n.order = null; for (const b of by) { const p = find(P, b[0]); if (p && p.work && (!n.work || p.work > n.work) && (!live || t - (find(P, p.work) || p).tick < 60)) { n.work = p.work; n.order = p.order; } } } // the order it grew from
       n.deep = by.reduce((m, b) => { const p = find(P, b[0]); return p ? Math.max(m, p.deep + (p.quiet || p.kind === "averted" ? 0 : 1)) : m; }, 0); // how many hazards stand behind it
       P.nodes.push(n); out.happenings.push({ id: n.id, year, civ: n.civ, city: n.city, cell: n.cell, kind, title, text, weight: n.weight, good: n.good, quiet: n.quiet });
+      if (live) Object.assign(out.happenings[out.happenings.length - 1], { line: (/^.*?[.!?](?= |$)/.exec(text) || [text])[0], because: by.length ? (by.find((b) => n.work && (find(P, b[0]) || n).work === n.work) || by[0])[1] : null, work: n.work, order: n.order });
       for (const b of by) out.links.push({ from: b[0], to: n.id, because: b[1] });
       return n;
     };
     const variant = (k, arr, c) => { if (arr.length < 2) return arr[0]; const key = k + ":" + c.src.civ, u = P.used[key] || 0; P.used[key] = u + 1; return arr[(A.hash(P.seed + key) + u) % arr.length]; };
     const factNode = (c, i) => { // a decision or a run of weather gets its node when it first matters
-      const k = FK[i], w = i >= WEATHER, box = w ? c.R.f : c.fn, was = box[k] && w && i < FI.ground ? find(P, box[k]) : 1;
-      if (!was || (was !== 1 && t - was.tick > 5)) delete box[k]; // the next run of dry years is another one
+      const k = FK[i], done = live && (WORK[FROM[k]] ? c.wk[FROM[k]] : c.wk["build:" + k]); if (done && find(P, done[0])) return done[0]; // the player's own order
+      const w = i >= WEATHER, box = w ? c.R.f : c.fn, was = box[k] && w && i < FI.ground ? find(P, box[k]) : 1;
+      if (!was || (was !== 1 && t - was.tick > (live ? 8 : 5))) delete box[k]; // the next run of dry years is another one
       return box[k] || (box[k] = node(c, i >= WEATHER ? "weather" : "choice", FACT[k][1], fill(variant("f:" + k, FACT[k][2], c), c), []).id);
     };
     const from = (c, src) => (src > 0 ? src : factNode(c, -src - 1));
@@ -582,6 +655,16 @@
     };
     const srcOf = (c, q) => c.s[q] || (c.up[q].length ? c.up[q][0] : 0); // pass a cause through a quantity too small to notice
 
+    // --- orders carried out ------------------------------------------------------------------------------------------------------------
+    for (const w of works || []) {
+      const c = all[w.city], W = WORK[w.kind], a = c01(+w.amount || 0); if (!c || !W || !a) continue;
+      const B = w.kind === "build" ? FACT[w.what] : null, key = B ? "build:" + w.what : w.kind; if (w.kind === "build" && !B) continue; const old1 = c.wk[key], keep = old1 && t - old1[1] < 3 && find(P, old1[0]) && find(P, old1[0]).order === (w.order == null ? null : w.order), id = keep ? old1[0] : P.next;
+      if (!keep) node(c, "work", B ? B[1] : W.t, fill(variant("w:" + key, B ? B[2] : W.x, c), c), [], { work: id, order: w.order == null ? null : w.order, about: w.kind }); c.wk[key] = [id, t];
+      for (const p of W.pushl) { const g = p.g ? p.g(c) : 1; if (g < 0.15) continue; if (stat) stat("push", p.id); c.q[p.q] = c01(c.q[p.q] + p.a * a); if (p.why && (p.a > 0 || RISKY[p.q])) feed(p.a > 0 ? own(c, "up", p.q) : own(c, "dn", p.q), p.q, id, p.n, Math.abs(p.a) * a * 1.7); }
+      const o = W.carry && w.from != null && all[w.from]; if (o && o !== c && !(o.fn && !o.q)) for (const k in CARRY) { const q = QI[k], v = o.q[q] * 0.55 * a; if (o.q[q] < 0.2) continue; c.q[q] = c01(c.q[q] + v); feed(own(c, "up", q), q, id, linkId(CARRY[k]) + "|" + (o.src.name || "the next valley"), v * 1.7); }
+    }
+    function own(c, l, q) { c[l][q] = c[l][q].slice(); return c[l]; } // these lists still belong to the old peril
+
     // --- the rules, all from the old values --------------------------------------------------------------------------------------
     const D = C.map((c) => {
       const d = new Float64Array(NQ), q = c.q, hit = []; let alert = false; for (const k in c.warn) { alert = true; break; } // relief matters only while a sign is open
@@ -590,14 +673,14 @@
         if (m === 0) v = q[z]; else if (m === 1) v = c.f[z];
         else { if (!c.nb.length) continue; v = 0; for (const o of c.nb) if (o.q[z] > v) { v = o.q[z]; n = o; } if (v < 0.12) continue; v *= c.f[FI.closed] ? 0.25 : c.f[FI.open] ? 1.25 : 1; }
         if (v <= 0.03) continue;
-        const g = RG[i], a = RK[i] * v * (g ? g(c) : 1); if (!a) continue;
-        d[RD[i]] += a; if (stat) stat("rule", R[i].id); if (a > RT[i] || (alert && a < -RT[i] && RISKY[RD[i]])) hit.push(R[i], a, n, m === 1 ? -z - 1 : srcOf(n || c, z));
+        const g = RG[i], a = F.k[i] * v * (g ? g(c) : 1); if (!a) continue;
+        d[RD[i]] += a; if (stat) stat("rule", R[i].id); if (a > F.min[i] || (alert && a < -F.min[i] && RISKY[RD[i]])) hit.push(R[i], a, n, m === 1 ? -z - 1 : srcOf(n || c, z));
       }
       return { d, hit };
     });
     C.forEach((c, ci) => { // apply, and remember who pushed
       const { d, hit } = D[ci];
-      for (let i = 0; i < NQ; i++) { const keep = 1 - DEC[i], v = c01(c.q[i] * keep + d[i]); c.q[i] = v < 0.001 ? 0 : v; c.up[i] = v < FAINT ? EMPTY : fade(c.up[i], keep); c.dn[i] = fade(c.dn[i], keep); }
+      for (let i = 0; i < NQ; i++) { const keep = 1 - F.dec[i], v = c01(c.q[i] * keep + d[i]); c.q[i] = v < 0.001 ? 0 : v; c.up[i] = v < FAINT ? EMPTY : fade(c.up[i], keep, fadeMin); c.dn[i] = fade(c.dn[i], keep, fadeMin); }
       for (let h = 0; h < hit.length; h += 4) {
         const r = hit[h], a = hit[h + 1], n = hit[h + 2], o = a > 0 ? c.up : c.dn; if (a > 0 && c.q[r.d] < FAINT) continue; let src = hit[h + 3]; if (!src) continue;
         if (n && src < 0) src = factNode(n, -src - 1); // a neighbour's decision must become a happening, or it would be read as ours
@@ -608,8 +691,8 @@
     // --- quantities that become plain to see -------------------------------------------------------------------------------------
     for (const c of C) for (let i = 0; i < NQ; i++) {
       const S = QUANT[QK[i]]; if (!S[1]) continue;
-      if (c.s[i]) { const m = find(P, c.s[i]); if (!m || t - m.tick > 8) c.s[i] = 0; } // an old trouble is told again with its present causes
-      if (!c.s[i] && c.q[i] >= HI) c.s[i] = node(c, QK[i], S[1], fill(variant("q:" + QK[i], S[2], c), c), causes(c, i, 3)).id; else if (c.s[i] && c.q[i] < LO) c.s[i] = 0;
+      if (c.s[i]) { const m = find(P, c.s[i]); if (!m || t - m.tick > (live ? 12 : 8)) c.s[i] = 0; } // an old trouble is told again with its present causes
+      if (!c.s[i] && c.q[i] >= high) c.s[i] = node(c, QK[i], S[1], fill(variant("q:" + QK[i], S[2], c), c), causes(c, i, 3)).id; else if (c.s[i] && c.q[i] < gone) c.s[i] = 0;
     }
 
     // --- hazards -------------------------------------------------------------------------------------------------------------------
@@ -619,14 +702,14 @@
     for (const c of C) {
       const r = A.rng(P.seed + ":luck:" + salt + ":" + c.src.id);
       for (const h of HL) {
-        const v = risk(h, c), luck = r(), w = c.warn[h.k];
-        if ((c.cool[h.k] || 0) > t || (h.k === "find" && (t - P.lastFind < 18 || P.find >= 5))) continue;
-        if (w && v < h.at * 0.5) { delete c.warn[h.k]; if (!h.good) averted(h, c, w); continue; }
-        if (w && turn - w[0] > 4) { delete c.warn[h.k]; continue; } // an old sign warns nobody; there will be another
-        if (v < h.at * 0.72 || t - (P.civs[c.src.civ].last[h.k] || -99) < (h.rest || 6)) continue;
+        const v = risk(h, c), at = live && h.live ? h.live : h.at * ease, luck = r(), w = c.warn[h.k];
+        if ((c.cool[h.k] || 0) > t || (h.k === "find" && (t - P.lastFind < (live ? 25 : 18) || P.find >= 5))) continue;
+        if (w && v < at * 0.5) { delete c.warn[h.k]; if (!h.good) averted(h, c, w); continue; }
+        if (w && (live ? t - w[0] > 9 : turn - w[0] > 4)) { delete c.warn[h.k]; continue; } // an old sign warns nobody; there will be another
+        if (v < at * 0.72 || t - (P.civs[c.src.civ].last[h.k] || -99) < (h.rest || 6) * slow) continue;
         let deep = 0; for (const b of h.byl) if (c.s[b.q] && b.w > 0.25) { const m = find(P, c.s[b.q]); if (m) deep = Math.max(deep, m.deep); } // what follows from something is likelier than what comes from nowhere
-        if (v >= h.at && w && w[0] < turn && luck < h.p * (0.35 + 0.6 * v) * (1 + 0.6 * Math.min(2, deep))) may.push({ h, c, v, o: (h.good ? 0 : 1) + h.weight * 0.1 + luck + 0.5 * Math.min(2, deep) });
-        else if (v >= h.at * 0.94 && !w) may.push({ h, c, v, sign: 1, o: -2 + v / h.at + (h.good ? -0.5 : 0) + luck * 0.3 });
+        if (v >= at && w && (live ? t - w[0] >= 2 && luck < 1 - Math.exp(-(dt || 0.1) * 4 * h.p * (0.35 + 0.6 * v) * (1 + 0.6 * Math.min(2, deep))) : w[0] < turn && luck < h.p * (0.35 + 0.6 * v) * (1 + 0.6 * Math.min(2, deep)))) may.push({ h, c, v, o: (h.good ? 0 : 1) + h.weight * 0.1 + luck + 0.5 * Math.min(2, deep) });
+        else if (v >= at * (live ? 1.02 : 0.94) && !w) may.push({ h, c, v, sign: 1, o: -2 + v / at + (h.good ? -0.5 : 0) + luck * 0.3 });
       }
     }
     may.sort((a, b) => b.o - a.o || a.c.src.id - b.c.src.id || (a.h.k < b.h.k ? -1 : 1));
@@ -640,9 +723,9 @@
     }
     function warn(m) {
       const { h, c } = m, N = P.civs[c.src.civ]; if (N.signs >= 2) return;
-      if (C.some((o) => o !== c && o.src.civ === c.src.civ && o.warn[h.k] && (!h.wide || o.R === c.R))) { if (h.wide) c.warn[h.k] = [turn, 0]; return; } // one sign of a kind at a time
-      N.signs++; const text = fill(variant("s:" + h.k, h.signs, c), c), n = node(c, "sign", "A sign", text, roots(h, c, 2), { about: h.k }); c.warn[h.k] = [turn, n.id];
-      out.signs.push({ id: n.id, civ: c.src.civ, city: c.src.id, cell: c.site.cell, text, about: h.k, turns: m.v > h.at ? 1 : 2, help: h.help.slice() }); if (stat) stat("sign", h.k);
+      if (C.some((o) => o !== c && o.src.civ === c.src.civ && o.warn[h.k] && (!h.wide || o.R === c.R))) { if (h.wide) c.warn[h.k] = [live ? t : turn, 0]; return; } // one sign of a kind at a time
+      N.signs++; const text = fill(variant("s:" + h.k, h.signs, c), c), n = node(c, "sign", "A sign", text, roots(h, c, 2), { about: h.k }); c.warn[h.k] = [live ? t : turn, n.id];
+      out.signs.push({ id: n.id, civ: c.src.civ, city: c.src.id, cell: c.site.cell, text, about: h.k, turns: m.v > h.at ? 1 : 2, help: h.help.slice() }); if (live) { const g = out.signs[out.signs.length - 1], q = ASK[h.k]; g.line = n.text; g.ask = q ? { text: q[0], work: q[1] } : null; g.work = n.work; g.order = n.order; } if (stat) stat("sign", h.k);
     }
     function roots(h, c, max) { // what a hazard grew from: the quantities that carried the risk
       const L = h.byl.map((b) => ({ b, v: b.w * c.q[b.q] })).sort((x, y) => y.v - x.v), tot = L.reduce((s, x) => s + x.v, 0) || 1, by = [];
@@ -667,8 +750,8 @@
       const n = node(c, h.k, fill(variant("t:" + h.k, h.title, c), c), text, by, { quiet: false, good: !!h.good, weight: Math.min(5, h.weight + (hit.length > 3 ? 1 : 0)) }); if (stat) stat("fire", h.k);
       for (const o of hit) {
         let sh = 0; for (const g of h.guard) sh += g[1] * o.f[FI[g[0]]]; sh = Math.min(0.75, sh);
-        o.cool[h.k] = t + h.cool; delete o.warn[h.k]; after(h, o, n, force, sh); hurt(h, o, n, h.good ? 1 : force * (1 - sh));
-        if (h.mark) out.marks.push({ cell: o.site.cell, kind: h.mark[0], until: year + 10 * PER_TURN * h.mark[1] });
+        o.cool[h.k] = t + h.cool * slow; delete o.warn[h.k]; after(h, o, n, force, sh); hurt(h, o, n, h.good ? 1 : force * (1 - sh));
+        if (h.mark) out.marks.push({ cell: o.site.cell, kind: h.mark[0], until: year + (live ? 4 : 10 * PER_TURN) * h.mark[1] });
       }
       if (h.reach) for (const o of C) if (o.R === c.R && !hit.includes(o)) after(h, o, n, force * 0.7, 0);
     }
@@ -692,13 +775,13 @@
       for (const k of ["herd", "forest", "soil", "disease"]) if (E[k]) put(k, r3(E[k] * f), at);
       if (E.poorer) put("mood", r3(-E.poorer * f), { target: "poor" }); if (E.moodpoor) put("mood", E.moodpoor, { target: "poor" }); if (E.moodcourt) put("mood", E.moodcourt, { target: "court" });
       for (const k of ["unity", "learning", "faith"]) if (E[k]) put(k, E[k]);
-      if (E.wall && f > 0.35 && has(S.buildings, "walls")) put("wall", -1, { target: id, turns: 1 });
-      if (E.route && S.routes && S.routes.length) { c.cut = t + E.route * PER_TURN; put("route", -1, { target: id, turns: E.route }); }
+      if (E.wall && f > 0.35 && has(S.buildings, "walls")) put("wall", -1, live ? { target: id, years: 3 } : { target: id, turns: 1 });
+      if (E.route && S.routes && S.routes.length) { c.cut = t + E.route * (live ? 1.5 : PER_TURN); put("route", -1, live ? { target: id, years: E.route * 1.5 } : { target: id, turns: E.route }); }
       if (E.building && f > 0.5) { const b = (S.buildings || []).filter((x) => x !== "walls" && x !== "wonder"); if (b.length && A.rng(P.seed + ":beam:" + salt + ":" + id)() < E.building) put("building", -1, { target: id, what: b[n.id % b.length] }); }
     }
 
     // --- pack up -------------------------------------------------------------------------------------------------------------------
-    for (const c of C) P.cities[c.src.id] = { civ: c.src.civ, q: c.q, s: c.s, up: c.up, dn: c.dn, f: c.fn, warn: c.warn, cool: c.cool, cut: c.cut };
+    for (const c of C) P.cities[c.src.id] = { civ: c.src.civ, q: c.q, s: c.s, up: c.up, dn: c.dn, f: c.fn, warn: c.warn, cool: c.cool, wk: c.wk, cut: c.cut };
     for (const id in old.regions) if (!P.regions[id]) P.regions[id] = old.regions[id];
     if (P.nodes.length > KEEP) P.nodes = P.nodes.slice(P.nodes.length - KEEP);
     return out;
@@ -719,7 +802,7 @@
   // For Muse: chains that are still running, each told by its latest hazard, with the reasons that led there (oldest first), and the
   // signs nobody has answered yet. Newest first. civ is optional.
   function brief(P, civ) {
-    const fresh = P.nodes.filter((n) => P.tick - n.tick < 9 && !n.quiet && !n.good && (civ == null || n.civ === civ)), inner = new Set(), chains = [], signs = [];
+    const fresh = P.nodes.filter((n) => P.tick - n.tick < (P.live ? 15 : 9) && !n.quiet && !n.good && (civ == null || n.civ === civ)), inner = new Set(), chains = [], signs = [];
     for (let i = fresh.length - 1; i >= 0 && chains.length < 24; i--) {
       const n = fresh[i]; if (inner.has(n.id)) continue;
       const links = why(P, n.id, 6); links.forEach((l) => inner.add(l.id)); if (!links.length) continue;
@@ -729,5 +812,5 @@
     return { chains, signs: signs.sort((a, b) => b.id - a.id) };
   }
 
-  A.Hazards = { start, step, site, why, now, brief, watch: null, kinds: HK, quantities: QK, tables: { QUANT, FACT, RULES: R, H, MYSTERY, NOT } };
+  A.Hazards = { start, step, flow, works: Object.keys(WORK), site, why, now, brief, watch: null, kinds: HK, quantities: QK, tables: { WORK, CARRY, ASK, QUANT, FACT, RULES: R, H, MYSTERY, NOT } };
 })(typeof window !== "undefined" ? window : globalThis);

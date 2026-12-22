@@ -145,3 +145,8 @@ roof with aK; shadows = vertex(false) with uShadow = 1. Expects HEAD, CLOUD, civ
 New attribute in both: iS vec4 = (length, width, height, lift): [h.scale[0]*h.size, h.scale[1]*h.size, h.scale[2]*(h.kind ? h.size : 1),
 h.lift*(h.kind ? h.size : 1)] for a layout house h, else 1,1,1,0. Row 4 .x of tCity may be eased 0..1 over half a second. Wiring: build() and set() in
 test/style.html. The people's colour appears only in trim of great buildings, cloth and banners.
+
+## js/forge.js finished: additions
+For js/render.js: take MODEL_V and MODEL_F from test/forge.shader.js instead of the fragment lines given earlier (windows are lit at night only).
+aLook.z = 2 marks roof surfaces. `Forge.library`, `Forge.SHOWS[inventionKey]` -> library key, `Forge.standIn({thing, age, seed})` at once, `imagine()` in the
+background (recipe with from: 'claude' | 'library', null only when cancelled). First build of the game: granary, walls, market, harbour, temple from the library.

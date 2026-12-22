@@ -58,8 +58,8 @@
     { m: { clay: 5, reed: 1.6, timber: 0.4 }, wet: 0.3, cold: 0.05, wind: 0.4 }, { m: { timber: 4, reed: 3 }, wet: 1, cold: 0, wind: 0.1 }, { m: { stone: 6, timber: 1, turf: 0.3 }, wet: 0.5, cold: 0.8, wind: 0.7 }, { m: { reed: 6, timber: 1.2, clay: 0.3 }, wet: 0.95, cold: 0.3, wind: 0.3 },
   ];
   // Pigments from earths, plants, soot and copper. No colour stands for a rank, a climate or a level of wealth. Last number: how common on roofs.
-  const PIGMENT = [[0.53, 0.12, 35, 3], [0.46, 0.12, 24, 1.5], [0.6, 0.11, 55, 2.5], [0.7, 0.12, 75, 2], [0.78, 0.12, 95, 0.7], [0.53, 0.08, 120, 1.3], [0.62, 0.07, 170, 1.2], [0.5, 0.08, 245, 1.2], [0.38, 0.07, 262, 1], [0.37, 0.045, 50, 2], [0.39, 0.055, 8, 0.6], [0.62, 0.015, 90, 1.5], [0.31, 0.012, 60, 1.5]];
-  const earthy = (c) => { const h = (hueOf(c) + 360) % 360; return h > 275 && h < 345 ? lch(c[0], chroma(c) * 0.75, h < 305 ? 272 : 348) : c; }; // no lilac: earth and plants do not give it
+  const PIGMENT = [[0.53, 0.12, 35, 3], [0.46, 0.12, 24, 1.5], [0.6, 0.11, 55, 2.5], [0.7, 0.12, 75, 2], [0.78, 0.12, 95, 0.7], [0.53, 0.08, 120, 1.3], [0.62, 0.07, 170, 1.2], [0.5, 0.08, 245, 1.2], [0.38, 0.07, 262, 1], [0.37, 0.045, 50, 2], [0.37, 0.075, 22, 0.6], [0.62, 0.015, 90, 1.5], [0.31, 0.012, 60, 1.5]];
+  const earthy = (c) => { const h = (hueOf(c) + 360) % 360, off = clamp(1 - Math.abs(((h - 328 + 540) % 360) - 180) / 60); return off ? lch(c[0], chroma(c) * (1 - 0.85 * smooth(0, 0.6, off)), h) : c; }; // earth and plants give no lilac: it fades to grey, without a jump
   const PLANS = ["ring", "grid", "terrace", "riverfront", "cluster", "star", "spine"], PLANWORD = { ring: "rings around an open middle", grid: "straight blocks", terrace: "long curved rows, like steps", riverfront: "two long fronts along the water line", cluster: "small courts, each its own village", star: "streets that run out like rays", spine: "one long street with side lanes" };
   const MOTIF = ["bands", "checks", "zigzag", "lozenge", "waves", "posts", "braces", "dots", "steps", "scales", "combs", "nets"];
   const RIBS = ["plain", "courses", "ribs", "edges", "stripes", "patches"], OPEN = ["slit", "square", "tall", "wide", "arcade", "round"];
@@ -102,6 +102,7 @@
     for (const k in rf) { const steep = ROOFS[k][13]; rf[k] *= k === "parapet" || k === "vale" ? 1.5 - 1.35 * land.wet : 0.6 + land.wet * steep; if (k === "spire" || k === "tent") rf[k] *= 1.2 - 0.7 * land.wind; if (k === "whale" || k === "vault" || k === "dome") rf[k] *= 0.7 + 0.7 * land.wind; }
     if (rf.spire) rf.spire *= 0.6 + T.devout; if (rf.horn) rf.horn *= 0.6 + T.seafaring; if (rf.whale) rf.whale *= 0.7 + 0.6 * T.seafaring; if (rf.shed) rf.shed *= 0.5 + 1.1 * T.inventive; if (rf.vale) rf.vale *= 0.6 + T.inventive * 0.8; if (rf.step) rf.step *= 0.7 + 0.6 * T.warlike; if (rf.mansard) rf.mansard *= 0.6 + 0.9 * T.mercantile;
     const shape = pickW(R, rf), P = ROOFS[shape]; RN.forEach((k, i) => (n[k] = P[i] * (k === "sag" || k === "lean" ? 1 : R.range(0.95, 1.05)))); n.lean *= R.chance(0.5) ? 1 : -1; n.pitch = lerp(P[12], P[13], clamp(R() * 0.7 + 0.3 * land.wet)) * (1 + 0.12 * (T.devout - 0.4)); n.over = P[14] > 0.3 || shape === "parapet" || shape === "step" ? R.range(1, 1.1) : R.range(1.04, 1.2) + 0.12 * land.wet;
+    if (P[12] >= 0.8) for (const k of ["cover", "cover2"]) if (d[k] === "turf") d[k] = land.cold > 0.8 ? "hide" : "shingle"; // turf slides off steep roofs
     const rnd = R.chance(M.round + P[14] * 0.45) && P[6] < 0.7; n.round = rnd ? R.range(0.8, 1) : R.range(0, 0.12);
     n.taper = R.range(M.taper[0], M.taper[1]) - 0.06 * T.warlike; n.ratio = rnd || shape === "spire" || shape === "tent" ? R.range(1, 1.15) : R.range(1.15, 1.75) + 0.2 * (1 - land.cold); n.width = R.range(0.92, 1.1) * Math.sqrt(1.5 / n.ratio); n.height = R.range(M.h[0], M.h[1]) * (1 + 0.16 * T.warlike) * (1 - 0.12 * land.wind);
     n.core = R.range(0.15, 0.8) * (0.7 + 0.5 * T.devout); n.jitter = R.range(0.05, 0.4) * (1.15 - 0.5 * T.warlike);
@@ -116,7 +117,7 @@
     const stones = (k) => (k === "stone" && land.cold < 0.3 ? WARMSTONE : MATS[k].c), paint = (w, k) => lch(clamp(w[0] + R.range(-0.04, 0.04), 0.3, 0.94), w[1] * R.range(0.8, 1.2), w[2] + R.range(-7, 7));
     c.raw = paint(R.pick(stones(d.material))); c.wall = d.finish === d.material ? shift(c.raw, 0.03, 1.05) : paint(R.pick(stones(d.finish)));
     if (d.finish === "lime" && R.chance(0.1)) c.wall = lch(R.range(0.74, 0.82), R.range(0.06, 0.08), R.pick([32, 70, 160, 235])); // a few peoples paint their houses boldly, once they have lime
-    const roofs = {}; PIGMENT.forEach((p, i) => (roofs[i] = p[3])); const p = PIGMENT[+pickW(R, roofs)], pig = lch(p[0], p[1], p[2] + R.range(-7, 7)), cover = (k) => { const C = COVER[k], q = mix(lch(C[0], C[1], C[2]), pig, C[3] * R.range(0.8, 1)); return lch(clamp(q[0] + R.range(-0.07, 0.07), 0.3, 0.86), chroma(q), hueOf(q)); };
+    const roofs = {}; PIGMENT.forEach((p, i) => (roofs[i] = p[3])); const p = PIGMENT[+pickW(R, roofs)], pig = lch(p[0], p[1], p[2] + R.range(-7, 7)), cover = (k) => { const C = COVER[k], q = mix(lch(C[0], C[1], C[2]), pig, C[3] * R.range(0.8, 1)); return earthy(lch(clamp(q[0] + R.range(-0.07, 0.07), 0.3, 0.86), chroma(q), hueOf(q))); };
     c.thatch = cover(d.cover); c.roof = d.cover2 === d.cover ? c.thatch.slice() : cover(d.cover2);
     for (const [r, w] of [["thatch", "raw"], ["roof", "wall"]]) if (Math.abs(c[r][0] - c[w][0]) < 0.11) c[r] = [clamp(c[w][0] + (c[w][0] > 0.58 ? -0.15 : 0.15), 0.3, 0.86), c[r][1], c[r][2]];
     const far = PIGMENT.filter((q) => q[1] >= 0.07 && Math.abs(((q[2] - hueOf(c.roof) + 540) % 360) - 180) > 55), a = R.pick(far); c.accent = lch(clamp(a[0] + R.range(-0.03, 0.05), 0.35, 0.82), a[1] * 1.15, a[2] + R.range(-7, 7));
@@ -209,7 +210,7 @@
     const lime = smooth(1, 2.6, age); c.wall = mix(b.c.raw, b.c.wall, lime); c.roof = mix(b.c.thatch, b.c.roof, lime); // lime, tile and glaze come with the second and third age
     const brick = Math.sin(Math.PI * clamp((age - 3) / 2.6)) * 0.55; c.wall = mix(c.wall, lch(clamp(b.c.wall[0] - 0.14, 0.4, 0.68), 0.075, clamp(hueOf(b.c.wall), 20, 100) * 0.5 + 24), brick); c.wall = mix(c.wall, shift(b.c.wall, 0.08, 0.7), smooth(4.6, 6, age) * 0.6);
     c.roof = mix(c.roof, shift(c.roof, -0.09, 0.6), S.soot); c.glass = shift(b.c.glass, 0.07 * stars, 1 + 0.3 * stars); c.trim = mix(b.c.trim, shift(b.c.trim, 0.05, 0.9), late);
-    return { n, d: b.d, c, glass: S.glass, soot: S.soot, age };
+    c.roof = earthy(c.roof); c.wall = earthy(c.wall); return { n, d: b.d, c, glass: S.glass, soot: S.soot, age };
   }
   function great(g) { // temples, halls, towers: the same hand, spoken louder
     const n = Object.assign({}, g.n), c = Object.assign({}, g.c); n.width *= 1.3; n.height = Math.min(n.height * 1.5, 7); n.pitch *= 1.18; n.core = 0; n.jitter = 0; n.gaps *= 0.8; c.wall = shift(c.wall, 0.064); c.roof = mix(c.roof, shift(c.roof, c.roof[0] > 0.58 ? -0.12 : 0.12, 1.1), 0.9); return Object.assign({}, g, { n, c });
@@ -373,5 +374,5 @@
   }
   const GLSL = { vertex, fragment, mesh };
 
-  A.Style = { of, age, meet, pack, layout, quarters, distance, numbers, describe, outline: (s, a) => outline(numbers(s, a).n), see: (h, eye) => hex(see(unhex(h), eye)), borrowed: (s) => borrowed(blend(s.gene)), GLSL, ROWS, COLUMNS, NUM, KEYS, ROOFS, MEET };
+  A.Style = { of, age, meet, pack, layout, quarters, distance, numbers, describe, outline: (s, a) => outline(numbers(s, a).n), lab: unhex, see: (h, eye) => hex(see(unhex(h), eye)), borrowed: (s) => borrowed(blend(s.gene)), GLSL, ROWS, COLUMNS, NUM, KEYS, ROOFS, MEET };
 })(typeof window !== "undefined" ? window : globalThis);

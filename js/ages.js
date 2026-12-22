@@ -243,7 +243,7 @@
     return out;
   }
   const costOf = (Ages.costOf = (x, v, known) => { // practice makes cheap, strangeness dear; the spine is dearer without its materials, and for a people that knows little else
-    if (x.spine === undefined) return Math.round(x.cost * (v && v.habit && v.habit[x.branch] !== undefined ? clamp(1.9 - 1.6 * v.habit[x.branch], 0.7, 1.9) : 1));
+    if (x.spine === undefined) return Math.round(x.cost * (v && v.habit && v.habit[x.branch] !== undefined ? clamp(2.6 - 2.6 * v.habit[x.branch], 0.7, 2.6) : 1));
     const lack = x.wants.filter((w) => !met(v, w)).length, side = known.length - x.spine, wanted = x.spine * 2;
     return Math.round(x.cost * (1 + 0.35 * lack) * (1 + 0.45 * clamp((wanted - side) / (wanted + 4), 0, 1)));
   });
@@ -323,7 +323,8 @@
     const x = can.find((q) => q.key === from.key) || can.map((q) => [q, (q.spine !== undefined ? 0.7 : pull(q, v, s.habit)) * rng.range(0.5, 1.5)]).sort((a, b) => b[1] - a[1])[0][0];
     if (x.made && !(s.heard || []).includes(x.key)) s.heard = (s.heard || []).concat(x.key);
     const now = num(view.turn, s.turn), nth = how === "gift" || how === "spy" ? 1 : (s.met = s.met && s.met[0] === now ? [now, s.met[1] + 1] : [now, 1])[1];
-    const c = costOf(x, v, s.known), found = []; s.points[x.key] = Math.round(((s.points[x.key] || 0) + (c * h[0] * rng.range(0.7, 1.3)) / nth) * 100) / 100;
+    const suits = x.spine !== undefined || nth === 1 && (how === "gift" || how === "spy") ? 1 : clamp(1.9 * Math.pow(s.habit[x.branch] || 0, 2), 0, 1); // foreign ways pass through a people that has no use for them
+    const c = costOf(x, v, s.known), found = []; s.points[x.key] = Math.round(((s.points[x.key] || 0) + (c * h[0] * rng.range(0.7, 1.3) * suits) / nth) * 100) / 100;
     if (s.points[x.key] >= c) { add(s, x.key); found.push(x.key); }
     s.tech = techOf(s);
     return { state: s, found, key: x.key, text: `${from.name ? "From " + from.name + ": " + x.name : x.name} ${h[1]}.` };
@@ -427,7 +428,7 @@
     let m = 0, tot = 0; for (const f of force || []) { const e = UB[f.unit]; if (!e) continue; m += f.share * duel(u, e); tot += f.share; }
     return (tot ? m / tot : 1) * ground1(u, tags);
   }
-  const fits = (u, land) => land === "sea" ? (u.kind === "sea" ? 1 : u.kind === "land" ? 0.12 : 0.8) : u.kind === "sea" ? (land === "coast" ? 0.7 : 0.08) : 1;
+  const fits = (u, land) => land === "sea" ? (u.kind === "sea" ? 1 : u.kind === "land" ? 0.12 : 0.8) : u.kind === "sea" ? (land === "coast" ? 0.7 : 0.4) : 1; // crews can fight ashore, without enjoying it
 
   /* side = {count, force, supply, unity, morale, war, mods}; ground = {land, walls 0..1, winter}. The factors multiply to the power. */
   const era = (force) => { let a = 0, t = 0; for (const f of force || []) if (UB[f.unit]) { a += f.share * UB[f.unit].age; t += f.share; } return t ? a / t : 0; };
