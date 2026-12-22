@@ -150,3 +150,7 @@ test/style.html. The people's colour appears only in trim of great buildings, cl
 For js/render.js: take MODEL_V and MODEL_F from test/forge.shader.js instead of the fragment lines given earlier (windows are lit at night only).
 aLook.z = 2 marks roof surfaces. `Forge.library`, `Forge.SHOWS[inventionKey]` -> library key, `Forge.standIn({thing, age, seed})` at once, `imagine()` in the
 background (recipe with from: 'claude' | 'library', null only when cancelled). First build of the game: granary, walls, market, harbour, temple from the library.
+
+## js/style.js finished: decision
+The detailed building mesh gets its own small instance buffer with the near towns only (+0.19 ms instead of +1.38 ms). Pass `near` to Style.of.
+Later: last age too uniform (pale blue, mint), turf roofs vanish on green land, trade and marriage change styles too little to notice.
