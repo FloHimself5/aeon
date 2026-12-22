@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Aeon early globe</title>
+<meta name="claude:search" content="An early preview of Aeon, a tiny painted 3D planet grown from any word. Drag to spin it, scroll or pinch to zoom, and watch it form from dust and play through 10,000 years of history, with borders, cities, wars and captions unfolding live. Warm, natural colours against a dark starry sky. A procedural planet generator and history toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07080f;overflow:hidden;font:16px/1.4 Georgia,"Times New Roman",serif;color:#efe6d4}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}.row{display:flex;gap:6px;max-width:100%;overflow-x:auto}form{display:flex;gap:6px}
+button,#word{font:inherit;color:inherit;background:rgba(14,14,20,.72);border:1px solid rgba(214,178,116,.45);border-radius:99px;padding:8px 16px;min-height:44px}
+button{cursor:pointer;flex:none}#word{width:min(230px,56vw)}#word::placeholder{color:#c9bda6}
+button[aria-pressed=true],form button{background:#d6b274;color:#17120a}:focus-visible{outline:2px solid #f0d49a;outline-offset:2px}
+label{display:grid;gap:2px;width:min(560px,92vw);text-align:center;text-shadow:0 1px 6px #000}#year{width:100%;accent-color:#d6b274;height:32px;margin:0}
+#globe{position:fixed;inset:0;overflow:hidden}canvas{transition:opacity .7s linear}canvas.off{opacity:0}#now{font-size:15px;color:#f0d49a;text-shadow:0 1px 6px #000;text-align:center;min-height:1.4em}[hidden]{display:none!important}
+#cap{position:fixed;left:16px;top:16px;width:min(400px,calc(100vw - 32px));background:rgba(14,12,10,.74);border-radius:14px;padding:14px 18px;pointer-events:none}#cap b{font-size:21px;line-height:1.2;display:block}#cap span{color:#d6b274;font-size:15px}#cap p{margin:6px 0 0}
+#msg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font-size:20px;padding:20px;text-align:center}
+</style></head><body>
+<div id="globe" aria-label="A small painted planet. Drag to turn it, scroll or pinch to zoom, tap to fly closer."></div>
+<div id="msg" role="status">Growing a world…</div>
+<div id="cap" hidden aria-live="off"><b id="ct"></b><span id="cy"></span><p id="cx"></p></div>
+<div class="bar"><div id="now" role="status"></div><label><span id="y"></span><input id="year" type="range" min="0" max="10000" step="10" value="0" aria-label="Year"></label>
+<div class="row"><button id="play" type="button">Pause</button><button id="speed" type="button">Speed 1×</button><button id="war" type="button">Next war</button><button id="big" type="button">Biggest city</button><button id="orbit" type="button">Whole globe</button><button id="skip" type="button" hidden>Skip formation</button></div>
+<form id="f"><input id="word" maxlength="40" autocomplete="off" placeholder="Name a new world" aria-label="Name a new world"><button>Grow</button></form></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js"></script><script src="world.js"></script><script src="culture.js"></script><script src="history.js"></script><script src="render.js"></script>
+<script>{
+const $=i=>document.getElementById(i),rest=ms=>new Promise(r=>setTimeout(r,ms));
+let view=null,canvas=null,H=null,seed="",year=0,playing=true,mult=1,forming=false,busy=false,next=0,last=0,touched=-1e9,flown=0,capT=0,rate=8,focus=null;
+const setYear=y=>{year=Math.max(0,Math.min(10000,y));$("year").value=year;const e=H.era(year);$("y").textContent="Year "+Math.floor(year)+(e&&e.name?", "+e.name:"");view.setYear(year);
+ const w=H.warsAt(year),q=w.find(x=>x.id===focus)||w[0];if(focus!=null&&!w.some(x=>x.id===focus)){focus=null;view.focusWar(null)}
+ $("now").textContent=q?q.name+": "+H.civs[q.a].name+" against "+H.civs[q.b].name+(w.length>1?", and "+(w.length-1)+" more war"+(w.length>2?"s":""):""):""};
+const seek=y=>{setYear(y);next=H.events.findIndex(e=>e.year>=y);if(next<0)next=H.events.length;$("cap").hidden=true};
+const playUI=()=>{$("play").textContent=playing?"Pause":"Play"};
+const cap=(t,y,x)=>{$("cap").hidden=false;$("ct").textContent=t;$("cy").textContent="Year "+y;$("cx").textContent=x};
+const happen=(e,now)=>{if(e.cell!=null)view.pulse(e.cell,e.type,e.weight);
+ if(now-capT>2600||e.weight>=4){capT=now;cap(e.title,e.year,e.text);
+ if(focus==null&&e.cell!=null&&now-touched>12000&&now-flown>7000){flown=now;view.flyTo(e.cell,{distance:/war|conquest|city|wonder/.test(e.type)?1.5:2,ms:2800})}}};
+const step=dt=>{if(!playing||forming||busy)return;const now=performance.now(),ev=H.events,gap=next<ev.length?ev[next].year-year:0,war=H.warsAt(year).length;
+ const want=(focus!=null?2.2:now-capT<4200?5:war?7:gap>70?60:gap>15?22:9)*mult;rate+=(want-rate)*Math.min(1,dt*2);view.setTimeRate(rate);setYear(year+rate*Math.min(.1,dt));
+ while(next<ev.length&&ev[next].year<=year)happen(ev[next++],now);if(now-capT>9000)$("cap").hidden=true;
+ if(year>=10000){playing=false;playUI();const n=H.ending;if(n)cap(n.title,10000,n.text)}};
+const show=async(s,at)=>{if(busy)return;busy=true;seed=s;$("cap").hidden=true;$("now").textContent="";$("msg").textContent=view?"":"Growing a world…";const old=view,oc=canvas;let from=null;
+ try{if(old)from=await old.outro(2600);const W=AEON.World.create(s);await rest(20);H=AEON.History.create(W,s);await rest(20);
+ const c=document.createElement("canvas");c.className="off";$("globe").append(c);const v=AEON.Render.create(c,W,H);view=window.view=v;canvas=c;focus=null;const first=H.cities.slice().sort((a,b)=>a.founded-b.founded)[0];
+ seek(at||Math.max(0,(first?first.founded:12)-12));forming=!at;const done=at?Promise.resolve():v.intro(from?8000:9000,from?{from:old.handoff()}:undefined);$("skip").hidden=!forming;
+ v.on("pick",p=>{touched=performance.now();if(p&&p.cell!=null)v.flyTo(p.cell,{distance:p.city!=null?1.32:1.9})});v.on("frame",dt=>{if(view===v)step(dt)});
+ await rest(60);c.classList.remove("off");$("msg").textContent="";if(old)setTimeout(()=>{old.dispose();oc.remove()},900);playing=true;playUI();busy=false;
+ await done;if(view===v){forming=false;$("skip").hidden=true;capT=0;touched=-1e9;flown=performance.now()-4000;if(!at&&first)v.flyTo(first.cell,{distance:1.6,ms:3000})}
+ }catch(e){console.error(e);busy=forming=false;$("msg").textContent="This world could not be drawn. Your browser may not support WebGL."}};
+const ready=()=>{if(!view||busy)return false;if(forming)view.skipIntro();return true};
+$("year").oninput=()=>{const y=+$("year").value;if(ready()){focus=null;view.focusWar(null);seek(y)}};
+$("play").onclick=()=>{if(!view)return;if(year>=10000)seek(0);playing=!playing;playUI()};
+$("speed").onclick=()=>{mult=mult===1?3:mult===3?8:1;$("speed").textContent="Speed "+mult+"×"};
+$("war").onclick=()=>{if(!ready())return;const w=H.wars.find(w=>w.start>year+.5)||H.wars[0];if(!w)return;seek(w.start+.5);focus=w.id;rate=2.2*mult;view.focusWar(w.id);const e=H.events.find(e=>e.id===w.eventId);if(e)cap(e.title,e.year,e.text);capT=performance.now();playing=true;playUI()};
+$("big").onclick=()=>{if(!ready())return;let b=null,m=0;for(const c of H.cities){const p=H.cityPop(c.id,year);if(p>m){m=p;b=c}}if(b){touched=performance.now();focus=null;view.focusWar(null);view.flyTo(b.cell,{distance:1.32});cap(b.name,Math.floor(year),"Founded in "+Math.floor(b.founded)+". "+Math.round(m).toLocaleString("en")+" people live here.");capT=performance.now()}};
+$("orbit").onclick=()=>{if(!ready())return;touched=performance.now()+2e4;focus=null;view.focusWar(null);view.flyTo(H.cities[0].cell,{distance:3.4*Math.max(1,.62/Math.min(1,innerWidth/innerHeight))})};
+$("skip").onclick=()=>view&&view.skipIntro();
+for(const t of["pointerdown","wheel"])$("globe").addEventListener(t,()=>touched=performance.now(),{passive:true});
+$("f").onsubmit=e=>{e.preventDefault();const w=$("word").value.trim();if(w){show(w);$("word").blur()}};
+addEventListener("resize",()=>view&&view.resize());
+const start=d=>{if(d&&d.word)$("word").value=d.word;show(d&&d.seed||"ember",d&&d.year)},hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({seed,year,word:$("word").value}));
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}</script></body></html>

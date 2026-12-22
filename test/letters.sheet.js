@@ -1,0 +1,8 @@
+// Reading copy: node test/letters.sheet.js [seed] [turns]
+const { A, make, langs, NAMES } = require("./letters.fixtures.js"), L = A.Letters, seed = process.argv[2] || "a", n = +process.argv[3] || 40;
+for (let t = 0; t < n; t++) { const f = make(seed, t), l = L.letter(f); console.log(l ? `[${t} ${l.topic}] ${l.from}, ${l.role}, ${l.place}, ${l.year}: ${l.text}` : t + " null"); }
+for (let i = 0; i < 6; i++) { const f = make(seed, 30 + i); console.log("\nRUIN", JSON.stringify(L.ruin({ seed, realm: f.realm, city: f.cities[9 + (i % 3)], finder: i % 5, year: 2000 + i }), null, 1)); }
+for (let i = 0; i < 10; i++) { const f = make(seed, i * 3); console.log("\nFAREWELL", L.farewell({ seed, ruler: f.view.ruler, realm: f.realm, report: f.report })); }
+for (let i = 0; i < 4; i++) { const fs = [0, 1, 2].slice(0, 1 + (i % 3)).map((k) => make(seed, i * 5 + k)); console.log("\nREGENT", L.returning({ seed, reports: fs.map((f) => f.report), regent: "Orsa", realm: fs[0].realm })); }
+let i = 0; for (const land of ["A river bend", "A quiet bay", "Under the peaks", "Forest edge", "An oasis"]) for (const temper of ["warlike", "seafaring", "devout", "inventive", "mercantile"]) if (i++ % 2 === 0) console.log("\nOPENING", temper, land, L.opening({ seed, setup: { cell: i, name: NAMES[0], temper, house: "Orrin" }, site: { cell: i, title: land, text: "", food: 0.3, water: 0.6, safety: 0.7, trade: 0.8 }, lang: langs[0] }));
+for (const cause of ["conquest", "revolt", "vassal", "minority", "famine", undefined]) console.log("\nEXILE", cause, L.exile({ seed, realm: make(seed, 9).realm, cause: cause === "conquest" ? { kind: cause, civ: 1 } : cause }));

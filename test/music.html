@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><title>Aeon music bench</title>
+<style>body{font:15px/1.5 system-ui;margin:2rem;max-width:60rem}button{margin:.2rem;padding:.4rem .8rem}pre{white-space:pre-wrap}label{display:block}</style>
+<h1>Aeon music bench</h1>
+<p>Live: seed <input id="seed" value="ember"> <button id="go">start</button> <button id="halt">stop</button> <span id="theme"></span></p>
+<div id="moods"></div><div id="cues"></div>
+<label>tension <input id="tension" type="range" max="1" step=".01" value=".4"></label>
+<label>tech <input id="tech" type="range" max="11" step=".1" value="5"></label>
+<label>people <input id="pop" type="range" max="1" step=".01" value=".5"></label>
+<label>volume <input id="vol" type="range" max="1" step=".01" value=".8"></label>
+<pre id="log"></pre>
+<script src="../js/common.js"></script><script src="../js/music.js"></script>
+<script>
+const $ = (i) => document.getElementById(i), log = (s) => { $("log").textContent += s + "\n"; }, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let m = null, mood = "growth";
+const push = () => { if (m) { m.setState({ mood, tension: +tension.value, tech: +tech.value, pop01: +pop.value, year: 5000 }); m.setVolume(+vol.value); } };
+$("go").onclick = () => { if (m) m.stop(); m = AEON.Music.create($("seed").value); push(); m.start(); $("theme").textContent = JSON.stringify(m.theme); };
+$("halt").onclick = () => m && m.stop();
+Object.keys(AEON.Music.MOODS).forEach((k) => { const b = document.createElement("button"); b.textContent = k; b.onclick = () => { mood = k; push(); }; $("moods").append(b); });
+AEON.Music.CUES.concat(AEON.Music.RULER_CUES).forEach((k) => { const b = document.createElement("button"); b.textContent = k; b.onclick = () => m && m.cue(k, 4); $("cues").append(b); });
+const row = (name, list, f) => { const d = document.createElement("div"); d.append(name + " "); list.forEach((k) => { const b = document.createElement("button"); b.textContent = k; b.onclick = () => m && f(k); d.append(b); }); $("cues").after(d); };
+row("phase", ["none"].concat(AEON.Music.PHASES), (k) => m.setPhase(k)); row("people", ["none"].concat(AEON.Music.TEMPERS), (k) => m.setPeople(k === "none" ? null : { seed: "us", temper: k })); row("guest", ["none", "north", "south"], (k) => m.setGuest(k === "none" ? null : k));
+["tension", "tech", "pop", "vol"].forEach((k) => ($(k).oninput = push));
+
+// Automated part, driven by music.render.js with ?auto=1
+function wav(b) { // 32-bit float, so anything over full scale is visible to the analysis
+  const L = b.getChannelData(0), R = b.getChannelData(1), n = L.length, a = new ArrayBuffer(58 + n * 8), v = new DataView(a), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 50 + n * 8, true); s(8, "WAVEfmt "); v.setUint32(16, 18, true); v.setUint16(20, 3, true); v.setUint16(22, 2, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * 8, true); v.setUint16(32, 8, true); v.setUint16(34, 32, true); v.setUint16(36, 0, true);
+  s(38, "fact"); v.setUint32(42, 4, true); v.setUint32(46, n, true); s(50, "data"); v.setUint32(54, n * 8, true);
+  const f = new Float32Array(n * 2); for (let i = 0; i < n; i++) { f[2 * i] = L[i]; f[2 * i + 1] = R[i]; } new Uint8Array(a, 58).set(new Uint8Array(f.buffer)); return a;
+}
+const post = (name, body) => fetch("/out/" + name, { method: "POST", body });
+const TECH = { dawn: 1, growth: 4, golden: 6, strife: 5, dark: 5, industrial: 9, stellar: 11 }, TEN = { dawn: .2, growth: .3, golden: .15, strife: .8, dark: .4, industrial: .5, stellar: .15 };
+async function auto() {
+  const q = new URLSearchParams(location.search), rep = { renders: [], errors: [] }; window.onerror = (e) => { rep.errors.push(String(e)); };
+  window.onunhandledrejection = (e) => { rep.errors.push(String(e.reason && e.reason.stack || e.reason)); };
+  const st = (mood, o) => Object.assign({ mood, tension: TEN[mood], tech: TECH[mood], pop01: .6, year: TECH[mood] * 850 }, o);
+  const jobs = [];
+  (q.get("seeds") || "ember").split(",").forEach((s) => Object.keys(TECH).forEach((k) => jobs.push([s + "-" + k, s, [{ at: 0, state: st(k) }], 28])));
+  if (q.get("full")) {
+    const J = Object.keys(TECH).map((k, i) => ({ at: i * 11, state: st(k) })); // a whole history at speed, with an event every 0.7 s
+    for (let t = 2; t < 77; t += .7) J.push({ at: t, cue: [AEON.Music.CUES[Math.floor(t * 7) % 16], 1 + Math.floor(t * 13) % 5] });
+    jobs.push(["ember-journey", "ember", J, 78]);
+    jobs.push(["ember-loudest", "ember", [{ at: 0, state: st("golden", { tension: 1, pop01: 1, tech: 9 }) }, { at: 5, cue: ["wonder", 5] }, { at: 12, cue: ["disaster", 5] }, { at: 14, state: st("strife", { tension: 1, pop01: 1, tech: 9 }) }, { at: 20, cue: ["war", 5] }, { at: 26, cue: ["collapse", 5] }], 32]);
+    AEON.Music.CUES.forEach((c) => jobs.push(["cue-" + c, "ember", [{ at: 0, state: st("dark") }, { at: 3, cue: [c, 4] }], 10]));
+  }
+  if (q.get("ruler")) {
+    jobs.length = 0; const us = { seed: "house-of-ember", temper: "devout" }, him = { seed: "rival-1", temper: "warlike" };
+    jobs.push(["ruler-journey", "ember", [
+      { at: 0, people: us, phase: "founding", state: { mood: "dawn", tension: .1, tech: 2.6, pop01: .2, year: 0 } }, { at: 14.5, cue: ["city", 4] },
+      { at: 19, phase: "court", state: { mood: "growth", tension: .3, tech: 4, pop01: .4, year: 1200 } },
+      { at: 40, cue: ["turn", 4] }, { at: 40, phase: "years" }, { at: 47, state: { mood: "strife", tension: .8, tech: 4.2, pop01: .5, year: 1212 } }, { at: 47, cue: ["war", 5] }, { at: 56, cue: ["loss", 4] },
+      { at: 63, phase: "report", state: { mood: "growth", tension: .35, tech: 4.3, pop01: .4, year: 1230 } }, { at: 63.5, cue: ["funeral", 5] }, { at: 72, cue: ["heir", 5] }, { at: 78, phase: "court" }], 90]);
+    const T2 = { founding: 1, court: 5, years: 5, report: 5, envoy: 5, exile: 5 };
+    AEON.Music.PHASES.forEach((p) => jobs.push(["phase-" + p, "ember", [{ at: 0, people: us, guest: p === "envoy" ? him : null, phase: p, state: { mood: "growth", tension: .35, tech: T2[p], pop01: .5, year: 4000 } }], 40]));
+    ["dark", "golden", "stellar"].forEach((k) => jobs.push(["years-" + k, "tide", [{ at: 0, people: us, phase: "years", state: st(k) }], 26]));
+    jobs.push(["court-late", "tide", [{ at: 0, people: us, phase: "court", state: st("stellar") }], 60]); jobs.push(["court-early", "tide", [{ at: 0, people: us, phase: "court", state: st("dawn") }], 60]);
+    jobs.push(["court-long", "ember", [{ at: 0, people: us, phase: "court", state: { mood: "growth", tension: .4, tech: 5, pop01: .5, year: 4000 } }], 300]);
+    AEON.Music.RULER_CUES.concat("city").forEach((c) => jobs.push(["cue-" + c, "ember", [{ at: 0, people: us, guest: him, phase: "exile", state: st("growth") }, { at: 3, cue: [c, 4] }], 12]));
+  }
+  if (q.get("stems")) { jobs.length = 0; Object.keys(TECH).forEach((k) => { const c = AEON.Music.composer("ember"); c.setState(st(k)); const ls = new Set(); for (let i = 0; i < 32; i++) c.beat().notes.forEach((n) => ls.add(n.layer)); ls.forEach((l) => jobs.push(["stem-" + k + "-" + l, "ember", [{ at: 0, state: st(k) }], 22, [l]])); }); }
+  if (q.get("live")) jobs.length = 0;
+  for (const [name, seed, script, secs, only] of jobs) { const t = performance.now(), r = await AEON.Music._render(seed, script, secs, 44100, only); rep.renders.push([name, Math.round(performance.now() - t) + " ms for " + secs + " s"].concat(name.includes("journey") ? r.log.filter((x) => x[2]).length + "/" + r.log.length + " cues" : [])); await post(name + ".wav", wav(r.buffer)); }
+  if (q.get("full")) { // real-time context: repeated starts and stops, then a run
+    const live = (rep.live = {}), a = AEON.Music.create("ember"); let lag = 0, last = performance.now(); const w = setInterval(() => { const n = performance.now(); lag = Math.max(lag, n - last - 10); last = n; }, 10);
+    const t0 = performance.now(); a.start(); live.firstStartMs = Math.round(performance.now() - t0);
+    await sleep(1000); lag = 0; await sleep(7500); live.warmupLagMs = Math.round(lag); lag = 0; a.setState(st("golden")); await sleep(6000); a.setState(st("stellar")); await sleep(6000); live.firstTurnsLagMs = Math.round(lag); a.setState(st("dawn"));
+    for (let i = 0; i < 40; i++) { a.stop(); if (i % 3) await sleep(i * 7 % 60); a.start(); a.start(); } a.stop(); a.stop(); await sleep(1400); live.after40 = a._debug();
+    for (let i = 0; i < 12; i++) { const b = AEON.Music.create("s" + i); b.setState(st("golden")); b.start(); await sleep(150); b.stop(); live.lastSeed = b; } await sleep(1500); live.after12seeds = live.lastSeed._debug(); delete live.lastSeed;
+    lag = 0; a.setState(st("golden", { pop01: 1, tension: .8 })); a.start(); let maxV = 0; a.setPeople({ seed: "us", temper: "warlike" }); for (let i = 0; i < 100; i++) { await sleep(100); if (i % 9 === 0) { a.setPhase(AEON.Music.PHASES[(i / 9) % 6]); a.setGuest(i % 2 ? "them" : null); } maxV = Math.max(maxV, a._debug().voices); if (i % 5 === 0) a.cue("wonder", 4); if (i === 50) a.setState(st("strife")); }
+    live.run10s = Object.assign(a._debug(), { maxVoices: maxV, worstTimerLagMs: Math.round(lag) }); a.stop(); await sleep(1500); live.end = a._debug(); clearInterval(w);
+  }
+  await post("report.json", JSON.stringify(rep, null, 1)); await post("done", "");
+}
+if (new URLSearchParams(location.search).get("auto")) auto().catch((e) => post("report.json", "FAILED " + e.stack).then(() => post("done", "")));
+</script>

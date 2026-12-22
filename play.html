@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aeon</title>
+<meta name="claude:search" content="Aeon is a game about ruling one people on a tiny planet. Found them by a river, name them, and lead their house one generation at a time: share out the work, answer envoys, build, make treaties or war, and type any order in your own words. People at your court love, plot and die, and their stories ask for your choice. Every other nation has its own ruler, plans and memory. Dynasty strategy and story game with a globe, in umber, ivory and aged brass.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0a06">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23415a4a%27/%3E%3Cpath d=%27M8 13q5-6 9-2t7 1-3 7-7 4-6-10%27 fill=%27%23d8b678%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/play.css">
+</head>
+<body data-phase="intro" data-tab="council">
+
+<div id="stage"><div id="globe"></div><div id="labels" aria-hidden="true"></div></div>
+<div id="veil" aria-hidden="true"></div>
+<p id="globe-note" hidden></p>
+<div id="tip" aria-hidden="true" hidden></div>
+<p id="live" class="sr" role="status"></p>
+
+<main id="intro">
+  <h1>Aeon</h1>
+  <p class="lede">One small planet, and one people on it who are yours. Lead their house for as long as anyone remembers its name.</p>
+  <form id="begin" autocomplete="off">
+    <label for="seed">Name the world</label>
+    <div class="field"><input id="seed" type="text" maxlength="40" spellcheck="false" enterkeyhint="go" aria-describedby="seed-note"><button class="primary" type="submit" id="found">Begin</button></div>
+    <p id="seed-note" role="status"></p>
+  </form>
+  <div id="kept" hidden></div>
+</main>
+
+<div id="moment" aria-hidden="true"><p class="when"></p><p class="what"></p><p class="line"></p></div>
+
+<section id="founding" hidden></section>
+
+<div id="ui">
+  <header id="now">
+    <p id="year"><span class="sr" id="year-text"></span><span id="year-digits" aria-hidden="true"></span></p>
+    <p id="era"></p>
+  </header>
+  <nav id="tools" aria-label="More">
+    <button class="btn" type="button" id="menu" aria-expanded="false" aria-controls="tool-list">Menu</button>
+    <div id="tool-list">
+      <button class="btn" type="button" id="open-chronicle">Chronicle</button>
+      <button class="btn" type="button" id="open-saga">Saga</button>
+      <button class="btn" type="button" id="open-worlds">Worlds</button>
+      <button class="btn" type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button class="btn" type="button" id="open-help">Help</button>
+    </div>
+  </nav>
+  <div id="stats" role="group" aria-label="The state of your people"></div>
+
+  <section id="throne" aria-label="Your ruler and council">
+    <div id="ruler"></div>
+    <div id="counsel"></div>
+  </section>
+
+  <div id="tabs" role="group" aria-label="What to decide">
+    <button type="button" data-tab="council" aria-pressed="true">Council</button><button type="button" data-tab="work" aria-pressed="false">Work</button><button type="button" data-tab="peoples" aria-pressed="false">Peoples</button><button type="button" data-tab="deeds" aria-pressed="false">Deeds</button>
+  </div>
+
+  <div id="rule">
+    <section id="work" aria-labelledby="work-title"><h2 id="work-title">Work, in tenths</h2><div id="jobs"></div></section>
+    <section id="nations" aria-labelledby="nations-title"><h2 id="nations-title">Peoples</h2><div id="peoples"></div></section>
+    <section id="deeds" aria-label="Great deeds"><button class="btn line" type="button" id="deed-found">Settle</button><button class="btn line" type="button" id="deed-build">Build</button><button class="btn line" type="button" id="deed-law">Laws</button><button class="btn line" type="button" id="deed-war">War</button></section>
+  </div>
+
+  <footer id="dock">
+    <div id="orders"></div>
+    <div id="bar">
+      <form id="ask" autocomplete="off">
+        <label class="sr" for="order">Give any order in your own words</label>
+        <input id="order" type="text" maxlength="400" placeholder="Give any order in your own words" enterkeyhint="send">
+        <button class="btn icon" type="submit" id="order-send" aria-label="Give the order"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <button class="primary big" type="button" id="end-turn">Let 30 years pass</button>
+      <button class="btn line" type="button" id="skip-years">Skip to the news</button>
+    </div>
+    <div id="timeline"><canvas role="img" aria-label="The river of peoples, up to today"></canvas></div>
+  </footer>
+</div>
+
+<section id="report" tabindex="-1" aria-label="News" hidden></section>
+<section id="death" tabindex="-1" aria-label="A ruler has died" hidden></section>
+<section id="scene" tabindex="-1" aria-label="At court" hidden></section>
+<aside id="page" tabindex="-1" aria-label="Details" hidden><div id="page-head"><button class="btn" type="button" id="page-close">Back</button></div><div id="page-body"></div></aside>
+
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">How to rule</h2>
+  <p>Every turn is one generation, 30 years. Follow your council, or change the work and give your own orders, then let the years pass.</p>
+  <dl>
+    <div><dt>Work</dt><dd>Ten shares of your people. More in one place means fewer where there were most.</dd></div>
+    <div><dt>Peoples</dt><dd>Choose one to talk, trade, promise, threaten or remember.</dd></div>
+    <div><dt>Your words</dt><dd>“More farmers”, “build walls”, “marry into the coast people”. You see each order before it counts.</dd></div>
+    <div><dt>Court</dt><dd>The people around the throne, what they want, and what they hold against each other.</dd></div>
+    <div><dt>Why?</dt><dd>Every piece of news can tell you what led to it.</dd></div>
+    <div><dt>The river</dt><dd>Drag along it to look at the past.</dd></div>
+    <div><dt>/ and E</dt><dd>Write an order, end the turn</dd></div>
+    <div><dt>Escape</dt><dd>Close, or skip ahead</dd></div>
+  </dl>
+  <p>Your game is saved after every turn. While you are away, a regent rules for one generation a day, for up to three days. Then the world waits.</p>
+  <button class="primary" type="button" id="help-close">Close</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/world.js"></script>
+<script src="js/culture.js"></script>
+<script src="js/history.js"></script>
+<script src="js/minds.js"></script>
+<script src="js/realm.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/render.js"></script>
+<script src="js/music.js"></script>
+<script src="js/envoy.js"></script>
+<script src="js/play.js"></script>
+</body>
+</html>

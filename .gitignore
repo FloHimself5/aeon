@@ -1,0 +1,7 @@
+# built from the sources by tools/bundle.sh
+/site/
+/releases/
+# large audio samples
+*.wav
+.DS_Store
+node_modules/

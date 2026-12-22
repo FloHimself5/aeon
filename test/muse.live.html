@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muse bench</title>
+<meta name="claude:search" content="Test bench for the Aeon storyteller: shows the prompt, Claude's raw answer, the result of the check and the finished scene side by side.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; --ink: #ece2cf; --dim: #b3a58c; --line: #4a3c2a; --back: #17110b; --panel: #211910; --brass: #d8b678; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--back); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 0 0 8px; color: var(--brass); }
+  p { margin: 0 0 10px; max-width: 75ch; } #note { color: var(--dim); }
+  #bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 12px 0; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  button, select, input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+  input { width: 8ch; } button { cursor: pointer; } button.main { background: var(--brass); color: #1c1409; border-color: var(--brass); } button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  #cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+  pre, textarea { width: 100%; height: 62vh; margin: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 ui-monospace, monospace; color: var(--ink); background: transparent; border: 0; resize: vertical; }
+  #result, #scene { height: 62vh; overflow: auto; overflow-wrap: anywhere; } #result pre { height: auto; }
+  #scene h3 { margin: 12px 0 4px; font-size: 17px; } #scene .choice { border-top: 1px solid var(--line); padding: 8px 0; } .dim { color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Muse bench</h1>
+<p>Prompt, raw answer, check and scene for the storyteller of Aeon, in a small test world. Asking uses your own Claude allowance; the examples and pasted answers do not.</p>
+<div id="bar">
+  <label>Kind <select id="kind"><option value="dream">Scenario</option><option value="invent">Invention</option></select></label>
+  <label>Turn <input id="turn" type="number" value="28" min="1" max="300"></label>
+  <label>Language <select id="lang"></select></label>
+  <button id="ask" class="main" type="button">Ask Claude</button>
+  <button id="stop" type="button" disabled>Stop</button>
+  <label>Example <select id="example"><option value="">none</option></select></label>
+</div>
+<p id="note" role="status"></p>
+<div id="cols">
+  <section><h2>Prompt</h2><pre id="prompt" tabindex="0"></pre></section>
+  <section><h2>Raw answer (edit or paste, it is checked as you type)</h2><textarea id="raw" spellcheck="false" aria-label="Raw answer"></textarea></section>
+  <section><h2>Check</h2><div id="result" tabindex="0"></div></section>
+  <section><h2>Scene</h2><div id="scene" tabindex="0"></div></section>
+</div>
+<script src="../js/common.js"></script>
+<script src="../js/muse.js"></script>
+<script src="muse.stub.js"></script>
+<script src="muse.answers.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), M = AEON.Muse, X = MuseAnswers; if (!AEON.Ages) AEON.Ages = AgesStub;
+  const el = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; }; // every answer goes in as text
+  let f, S, job = null, avoid = [];
+  const say = (t) => { $("note").textContent = t; }, dream = () => $("kind").value === "dream";
+  for (const k in M.LANG) { const o = el("option", M.LANG[k]); o.value = k; $("lang").append(o); }
+  function examples() { const s = $("example"); s.replaceChildren(el("option", "none")); s.firstChild.value = ""; X[dream() ? "scenarios" : "inventions"].forEach((a, i) => { const o = el("option", a.name + " (" + a.expect + ")"); o.value = i; s.append(o); }); }
+  function fresh() { const r = MuseStub({ turn: Number($("turn").value) || 28 }); f = M.facts({ realm: r, language: $("lang").value, avoid }); S = M.shelf(r.V); $("prompt").textContent = dream() ? M.prompt(f) : M.inventPrompt(f, S, M.pressing(r.V, f)); show(); }
+  function show() {
+    const raw = $("raw").value.trim(), out = $("result"), scene = $("scene"); out.replaceChildren(); scene.replaceChildren(); if (!raw) return;
+    const r = dream() ? M.inspect(raw, f) : M.inspectInvention(raw, f, S), v = dream() ? r.scenario : r.invention;
+    out.append(el("p", v ? (r.problems.length ? "Accepted after repairs" : "Accepted as it is") : "Rejected")); r.problems.forEach((p) => out.append(el("p", p, "dim"))); if (!v) return; out.append(el("pre", JSON.stringify(v, null, 1)));
+    if (!dream()) { scene.append(el("h3", v.name), el("p", v.text), el("p", "Awkward side: " + v.side), el("p", "Look: " + v.look), el("p", "Gives " + Object.entries(v.gives).map((g) => g.join(" ")).join(", ") + ". Costs " + v.cost + ".", "dim")); return; }
+    const name = (id, l) => { const e = [...f.people, ...f.nations, ...f.cities].find((x) => x.id === id); return e ? e.name : id; };
+    scene.append(el("p", v.premise, "dim")); v.because.forEach((b) => scene.append(el("p", "Built on: " + b, "dim")));
+    v.beats.forEach((b, i) => { scene.append(el("h3", b.scene.title), el("p", (i ? b.after + " turns later" : "after " + b.after + " turns") + ", with " + b.scene.cast.map(name).join(", "), "dim"), el("p", b.scene.text));
+      b.scene.choices.forEach((c) => { const d = el("div", "", "choice"); d.append(el("p", c.text), el("p", c.hint + " [" + c.risk + "]" + (c.cost ? " Costs " + Object.entries(c.cost).map((x) => x.join(" ")).join(", ") : ""), "dim"));
+        c.outcomes.forEach((o) => d.append(el("p", Math.round(o.chance * 100) + "%: " + o.text), el("p", o.effects.map((x) => [x.kind, x.what, x.target === undefined ? "" : name(x.target), x.amount].filter((y) => y !== undefined && y !== "").join(" ")).join("; "), "dim"))); scene.append(d); }); });
+  }
+  async function ask() {
+    if (job) return; job = new AbortController(); $("ask").disabled = true; $("stop").disabled = false; $("example").value = ""; $("raw").value = ""; fresh(); say("Thinking. This can take a minute."); const t = Date.now();
+    try {
+      const sample = window.claude && window.claude.use ? await window.claude.use("sample") : null; if (!sample) { say("Claude is not available here. Open this page as an artifact that declares sample, or use the examples."); return; }
+      const got = await sample.json($("prompt").textContent, { modelTier: "default", cache: false, signal: job.signal, onText: (u) => { $("raw").value = u.text; } });
+      $("raw").value = JSON.stringify(got, null, 1); say("Answered in " + Math.round((Date.now() - t) / 1000) + " s."); if (got && typeof got.title === "string") avoid = avoid.concat(got.title + ": " + got.premise).slice(-8);
+    } catch (e) { if (e && typeof e.text === "string") $("raw").value = e.text; say(e && e.code === "cancelled" ? "Stopped." : "No complete answer: " + ((e && (e.code || e.message)) || "unknown reason")); }
+    finally { job = null; $("ask").disabled = false; $("stop").disabled = true; show(); }
+  }
+  $("ask").addEventListener("click", ask); $("stop").addEventListener("click", () => { if (job) job.abort(); }); $("raw").addEventListener("input", show);
+  $("turn").addEventListener("change", fresh); $("lang").addEventListener("change", fresh); $("kind").addEventListener("change", () => { $("raw").value = ""; examples(); fresh(); });
+  $("example").addEventListener("change", () => { const a = X[dream() ? "scenarios" : "inventions"][$("example").value]; if (!a) return; $("turn").value = 28; $("lang").value = a.language || "en"; $("raw").value = typeof a.raw === "string" ? a.raw : JSON.stringify(a.raw, null, 1); fresh(); say(a.note || ""); });
+  examples(); fresh();
+})();
+</script>
+</body>
+</html>

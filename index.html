@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aeon</title>
+<meta name="claude:search" content="Aeon is a browser toy that grows a tiny planet and 10,000 years of invented history from any word you type. Spin the globe, play or scrub through time, type what should happen next to nudge its history, follow wars and cities, and inspect peoples, cities and wild places with their own languages and myths. It looks like an antique orrery in umber, ivory and aged brass, with a flowing timeline of peoples along the bottom. World generator, history simulator, map toy.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0a06">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23415a4a%27/%3E%3Cpath d=%27M8 13q5-6 9-2t7 1-3 7-7 4-6-10%27 fill=%27%23d8b678%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-phase="intro">
+
+<div id="stage"><div id="globe"></div><div id="labels" aria-hidden="true"></div></div>
+<p id="globe-note" class="note" hidden></p>
+<div id="tip" aria-hidden="true" hidden></div>
+
+<main id="intro">
+  <h1>Aeon</h1>
+  <p class="lede">Any word grows a small planet and ten thousand years of its history. The same word always grows the same world.</p>
+  <form id="begin" autocomplete="off" onsubmit="window.aeonBegin=1;return false">
+    <label for="seed">Name a world</label>
+    <div class="field">
+      <input id="seed" type="text" maxlength="40" spellcheck="false" enterkeyhint="go" aria-describedby="seed-note">
+      <button class="primary" type="submit">Begin</button>
+    </div>
+    <p id="seed-note" role="status"></p>
+  </form>
+</main>
+
+<section id="growing" aria-label="Growing the world" hidden>
+  <p class="grow-word" id="grow-word"></p>
+  <ol id="stages"></ol>
+  <p id="grow-status" role="status" class="sr"></p>
+  <div id="grow-error" hidden><p></p><button class="primary" type="button" id="grow-back">Choose another word</button></div>
+</section>
+
+<div id="moment" aria-hidden="true"></div>
+
+<div id="ui" hidden>
+  <header id="now">
+    <p id="world-name"></p>
+    <p id="year"><span class="sr">Year </span><span id="year-digits"></span></p>
+    <p id="era"></p>
+    <p id="count"></p>
+    <p id="pace-note"></p>
+  </header>
+
+  <button id="menu" class="btn" type="button" aria-expanded="false" aria-controls="tools">Menu</button>
+  <div id="tools">
+    <div id="modes" class="group" role="group" aria-label="View of the globe">
+      <button class="btn" type="button" data-mode="living" aria-pressed="true">Living</button>
+      <button class="btn" type="button" data-mode="peoples" aria-pressed="false">Realms</button>
+      <button class="btn" type="button" data-mode="climate" aria-pressed="false">Climate</button>
+    </div>
+    <div class="group">
+      <button class="btn" type="button" id="open-chronicle" aria-pressed="false">Chronicle</button>
+      <button class="btn" type="button" id="open-peoples" aria-pressed="false">Peoples</button>
+      <button class="btn" type="button" id="open-rank" aria-pressed="false">Ranking</button>
+      <button class="btn" type="button" id="open-nudges" aria-pressed="false" hidden>Nudges</button>
+    </div>
+    <div class="group" id="sound-group">
+      <button class="btn" type="button" id="sound" aria-pressed="false">Sound off</button>
+      <label id="volume-wrap" hidden><span class="sr">Volume</span><input id="volume" type="range" min="0" max="100" value="60"></label>
+    </div>
+    <div class="group">
+      <button class="btn" type="button" id="help-open">Help</button>
+      <button class="btn" type="button" id="hide">Hide</button>
+      <button class="btn" type="button" id="new-world" aria-expanded="false" aria-controls="renew">New world</button>
+    </div>
+  </div>
+
+  <form id="renew" autocomplete="off" hidden>
+    <label for="renew-name">Name a new world</label>
+    <div class="field"><input id="renew-name" type="text" maxlength="40" spellcheck="false" enterkeyhint="go"><button class="primary" type="submit">Grow</button></div>
+    <p class="soft">The one you are watching ends here.</p>
+  </form>
+
+  <section id="feed" aria-label="Latest events"></section>
+
+  <div id="side">
+    <section id="rank" aria-labelledby="rank-title" hidden>
+      <div class="cardhead"><h3 id="rank-title">Largest peoples</h3><button class="btn icon close" type="button" id="rank-close" aria-label="Close the ranking"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+      <div id="rank-list"></div>
+    </section>
+    <section id="follow" aria-label="The city you follow" hidden>
+      <div class="cardhead"><button class="link" type="button" id="follow-name"></button><button class="btn icon close" type="button" id="follow-close" aria-label="Stop following this city"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+      <p id="follow-now"></p>
+      <p id="follow-owner" class="soft"></p>
+      <svg id="follow-line" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="edge"/></svg>
+      <p id="follow-note" role="status"></p>
+    </section>
+    <section id="war" aria-label="Wars" hidden></section>
+  </div>
+
+  <aside id="panel" aria-labelledby="panel-title" hidden>
+    <div id="panel-head"><button class="btn" type="button" id="panel-back" hidden>Back</button><button class="btn" type="button" id="panel-close">Close</button></div>
+    <div id="panel-body" tabindex="-1"></div>
+  </aside>
+
+  <section id="ending" aria-labelledby="ending-title" hidden>
+    <h2 id="ending-title" tabindex="-1"></h2>
+    <p id="ending-text"></p>
+    <p id="ending-sum"></p>
+    <div class="row">
+      <button class="primary" type="button" id="copy">Copy this world's name</button>
+      <button class="btn line" type="button" id="another">Grow another</button>
+      <button class="btn" type="button" id="ending-close">Stay a while</button>
+    </div>
+    <p id="copy-note" role="status"></p>
+  </section>
+
+  <div id="reply" hidden><p id="reply-text" role="status"></p><div class="row" id="reply-actions"></div></div>
+
+  <footer id="dock">
+    <div id="timeline" role="slider" tabindex="0" aria-label="Year" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><canvas></canvas></div>
+    <div id="controls">
+      <div class="row">
+        <button class="btn icon" type="button" id="prev" aria-label="Previous turning point"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5.5 9.5 12l9.5 6.5z"/></svg></button>
+        <button class="btn icon" type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4.5 19.5 12 7 19.5z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
+        <button class="btn icon" type="button" id="next" aria-label="Next turning point"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5.5 14.5 12 5 18.5z"/></svg></button>
+      </div>
+      <div id="pace"><div id="speeds" role="group" aria-label="Speed"></div><button class="btn" type="button" id="speed"></button></div>
+      <form id="ask" autocomplete="off">
+        <label class="sr" for="wish">What should happen next?</label>
+        <input id="wish" type="text" maxlength="300" placeholder="What should happen next?" enterkeyhint="send">
+        <button class="btn icon" type="submit" id="send" aria-label="Make it happen"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none"/></svg></button>
+      </form>
+      <button class="btn" type="button" id="cinema" role="switch" aria-checked="false" title="Let the camera follow the turning points"><i aria-hidden="true"></i>Cinematic</button>
+    </div>
+  </footer>
+</div>
+
+<button id="unhide" class="btn" type="button" hidden>Show interface</button>
+
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">How to watch a world</h2>
+  <p>Drag the globe to turn it, scroll or pinch to come closer. Click a people, a city or empty land to read about it. The river of colour below is every people that ever lived here, each as wide as its share. It swells when people are many for their time and thins to a thread in dark ages. The marks above it are turning points.</p>
+  <dl>
+    <div><dt>Space</dt><dd>Play or pause</dd></div>
+    <div><dt>Left, Right</dt><dd>Move 50 years</dd></div>
+    <div><dt>Shift with Left, Right</dt><dd>Previous or next turning point</dd></div>
+    <div><dt>Up, Down</dt><dd>Faster, slower</dd></div>
+    <div><dt>1, 2, 3</dt><dd>Living, realms, climate</dd></div>
+    <div><dt>/</dt><dd>Say what should happen</dd></div>
+    <div><dt>C</dt><dd>Cinematic on or off</dd></div>
+    <div><dt>M</dt><dd>Sound on or off</dd></div>
+    <div><dt>H</dt><dd>Hide or show the interface</dd></div>
+    <div><dt>Esc</dt><dd>Close what is open</dd></div>
+  </dl>
+  <p>Type what should happen next, such as a plague in the largest city, a war between two peoples or a volcano, and history changes course from there. Every nudge can be undone.</p>
+  <p>Time hurries through quiet centuries and slows for wars and turning points. In cinematic mode the globe also turns to face them. Touch the globe or the river and you have the helm again.</p>
+  <button class="primary" type="button" id="help-close">Back to the world</button>
+</dialog>
+<div id="live" class="sr" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/world.js"></script>
+<script src="js/culture.js"></script>
+<script src="js/history.js"></script>
+<script src="js/nudge.js"></script>
+<script src="js/render.js"></script>
+<script src="js/music.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Aeon design options</title>
+<meta name="claude:search" content="A page of design choices for Aeon, a living planet civilisation simulation. Pick your role, how time, war, cities and realism work, which interface to use and which features to add, then copy the finished brief. Dark brown and brass look with real screenshots of the painted globe and small interface mock-ups. A game design menu or feature picker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14100d;--ink:#f2e8d5;--soft:#c9bca4;--brass:#e0ac54;--line:#4a3d2e;--sea:#123a4a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:25px}p{margin:0;max-width:64ch}
+.w{max-width:1240px;margin:auto}section,header .w{padding:clamp(36px,5vw,68px) max(5vw,16px)}
+header .w{padding-bottom:26px}header p{margin-top:14px;font-size:20px}
+header img{display:block;width:100%;max-height:74vh;object-fit:cover;object-position:50% 40%}
+.cap{color:var(--soft);font-size:15px;padding:8px max(5vw,16px) 0;max-width:none}
+section>.w>p{margin-top:10px;color:var(--soft)}.sea{background:var(--sea)}.sea p{color:#d5e0de!important}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:24px}
+label.o{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#1e1813;cursor:pointer}
+.sea label.o{background:#0e2e3b;border-color:#2f5a69}
+label.o:hover{border-color:var(--brass)}label.o:has(:checked){border-color:var(--brass);background:#33261480;box-shadow:inset 0 0 0 2px var(--brass)}
+label.o:has(:focus-visible),button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+input{position:absolute;right:18px;top:20px;width:22px;height:22px;accent-color:var(--brass);margin:0}label.o h3{padding-right:36px}
+small{font-size:15px;color:var(--soft);line-height:1.4}small b{color:var(--ink);font-weight:700}.sea small{color:#c5d5d5}
+.tag{align-self:start;font-size:14px;font-weight:700;border-radius:5px;padding:2px 9px;background:var(--brass);color:#1c1408}.tag.n{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #8f7d62}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.q{margin-top:44px;display:grid;gap:4px}.q p{color:var(--soft)}.q .g{margin-top:12px}
+.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.ui{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#07080f url(globe.jpg) center/cover;font-size:13px;line-height:1.25}
+.ui *{position:absolute}.ui .p{background:#14100de6;border-radius:4px;padding:6px 8px}.ui u{text-decoration:none;background:var(--brass);border-radius:2px;height:4px}
+.river{height:26px;background:linear-gradient(#c97b4a 0 28%,#5f8f8a 28% 58%,#d9b765 58% 78%,#8a5a6d 78%);clip-path:polygon(0 48%,20% 30%,40% 5%,52% 46%,56% 47%,75% 20%,100% 0,100% 100%,75% 82%,56% 54%,52% 55%,40% 95%,20% 68%,0 54%)}
+ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:4px}
+li{background:#0b2733;padding:18px 18px 20px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);padding-left:30px}li b{display:block;font:400 21px/1.15 "IM Fell English",Georgia,serif;margin-bottom:5px}li:last-child{background:var(--brass);color:#1c1408}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;align-items:center}.split img{width:100%;border-radius:12px;display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#271d13;border-top:1px solid var(--brass);padding:10px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between;z-index:5}
+#sum{font-size:16px;line-height:1.3;max-height:2.6em;overflow:hidden}
+button{font:700 17px "Alegreya Sans",system-ui,sans-serif;min-height:46px;padding:8px 20px;border:0;border-radius:6px;background:var(--brass);color:#1c1408;cursor:pointer;flex:none}
+#brief{white-space:pre-wrap;background:#1e1813;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:22px;font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+@media(max-width:600px){li{clip-path:none;padding-left:18px}#sum{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><h1>How should Aeon work?</h1><p>Pick a direction, then change any detail. My recommendations are already selected, and the bar at the bottom turns your choices into a brief you can paste back to me.</p></div>
+<img src="war.jpg" alt="Work in progress: two peoples fight over the city of Ve Lev, with armies under banners, a burning border, a war report and a timeline of coloured bands"><p class="cap">Real screenshot from today's build: the Ve Lev War, year 6761 of the world called Ember. Not yet in your link.</p></header>
+<main>
+<section><div class="w"><h2>Three whole directions</h2><p>Choosing one sets every option below. You can still mix.</p><div class="g" id="pre"></div></div></section>
+<section class="sea"><div class="w"><h2>What makes it feel real</h2><p>Realism comes from causes, not from more numbers. This is the kind of chain the “Cause and effect” option below would add. None of it is scripted: each step only makes the next one more likely.</p>
+<ol><li><b>Rains fail</b>Harvests shrink along one river.</li><li><b>Grain runs short</b>Prices rise and farmers move to the city.</li><li><b>The city swells</b>Crowding lets a fever spread along the trade road.</li><li><b>The army thins</b>Garrisons on the border stand half empty.</li><li><b>A neighbour notices</b>War begins over a bridge, and nobody mentions the rain.</li></ol></div></section>
+<section><div class="w"><h2>The big decisions</h2><p>One choice each.</p><div id="qs"></div></div></section>
+<section class="sea"><div class="w"><h2>The interface</h2><p>Four ways to arrange the screen, sketched over your real planet.</p><div class="g four" id="uis"></div></div></section>
+<section><div class="w"><div class="split"><div><h2>Features to add</h2><p style="margin-top:10px;color:var(--soft)">Tick as many as you like. Each one says what it adds. Size is the building effort compared with the others.</p></div><img src="close.jpg" alt="Close view of the painted planet's surface"></div><div class="g" id="fs"></div></div></section>
+<section class="sea"><div class="w"><h2>Your brief</h2><p>Copy it and paste it to Claude. You can add your own ideas in the same message.</p><div id="brief" tabindex="0"></div></div></section>
+</main>
+<div id="bar"><span id="sum" role="status"></span><button id="copy">Copy my brief</button></div>
+<script>{
+const $=i=>document.getElementById(i),H="Already running",N="Being built now";
+const pre=[["watch","The living documentary","You watch. The camera finds the drama and a narrator tells it. Beautiful on a second screen.","Risk: you may drift away after a few worlds."],
+["whisper","The whispering god","The world runs itself, and you type nudges that ripple through centuries. Peoples react in ways you did not plan.","It keeps the surprise and gives you a reason to care.",1],
+["throne","The hidden dynasty","You guide one people from its first camp: its focus, its rivals, its great works. Everyone else plays against you.","Risk: the biggest build, and it needs real game balance."]];
+const Q=[["role","Your role","How much power you have.",[
+["Observer","Look, follow and rewind, but never interfere.",H],["Whisperer","Type anything. Each nudge costs influence, which refills as the world surprises you, so timing matters.","Partly being built"],["Free god","Type anything, any time, without a cost. More chaos, less tension.",N],["Ruler of one people","Set priorities for a single people every generation.",""]],[0,1,3]],
+["time","How time moves","A war lasts 30 years, a world 10,000.",[
+["Drama clock","Quiet centuries fly past. Wars and turning points slow to a few years per second.",H],["Steady clock","Always the same speed, which you set yourself. More honest, with longer waits.",H],["Never-ending world","It moves on in real time, even while closed. You come back to news. Needs saved worlds.",""]],[0,0,0]],
+["war","How wars work","What decides who wins.",[
+["Campaigns","Armies march from real cities, besiege, win and lose ground battle by battle.",H],["Campaigns with supply","Also food, distance, winter, morale and exhaustion. Big empires can lose to small, close ones.",""],["You set the strategy","Choose the target and stance: raid, siege, hold or sue for peace.",""]],[0,1,2]],
+["city","How cities grow","What you see when you zoom in.",[
+["Living dioramas","Huts become towns, walls and towers. They can be besieged, burn and recover.",N],["Cities with a character","Each city also specialises: port, mine, temple, university or fortress. Its skyline shows it.",""],["Street level","Zoom right in to districts, markets and people walking. Stunning, and heavy on your computer.",""]],[0,1,1]],
+["real","How deep the simulation goes","More depth gives better causes, but only if you can see them.",[
+["Storybook","Climate, land, trade and technology drive events.",H],["Cause and effect","Adds food, migration, inequality, disease immunity and resources, plus a “why did this happen?” view for each event.",""],["Full model","Adds class, markets, laws and family lines. Rich, but hard to follow on a globe.",""]],[0,1,1]],
+["people","Who you get to know","Names make history matter.",[
+["Peoples","Each people has its language, emblem, myth and temperament.",H],["Peoples and great figures","Rulers, prophets, generals and inventors live, age, quarrel and die. Their choices tip events.",""],["Dynasties","Follow a family for centuries through marriages, feuds and lost heirs.",""]],[0,1,2]],
+["claude","What Claude does","Beyond the simulation's own rules. Each use counts towards your Claude usage.",[
+["Nothing","Runs by itself, offline and free.",H],["Interprets your nudges","Turns your sentences into events the simulation can carry out.",N],["Interprets and speaks","You can also talk to rulers and ask historians, who answer from what really happened in that world.",""]],[0,2,1]],
+["end","What it builds towards","A reason to reach year 10,000.",[
+["An ending","Each world closes with its own fate: stars, ruins, a garden or one great city.",H],["A fate you can bet on","At year 1000 you make a prophecy. At the end, you see how right you were.",""],["Challenges","Goals such as “nobody goes extinct” or “reach space without a single empire”.",""]],[0,1,2]]];
+const river='<i class="river" style="left:4%;right:4%;bottom:5%"></i>';
+const U=[["Cinema","Only the planet, one title line and the prompt. Everything else appears when you ask for it.","Best for beauty and phones.",'<b style="left:5%;top:7%;font-size:20px">6,761</b><span class="p" style="left:20%;right:20%;bottom:7%;text-align:center">What should happen next?</span>',""],
+["Observatory","Year, chronicle, ranking and a river of peoples along the bottom, with the prompt above it.","The best balance, and closest to today's build.",'<b style="left:5%;top:6%;font-size:20px">6,761</b><span class="p" style="right:3%;top:6%">Mili 3.4 m<br style="position:static">Xugik 2.1 m</span><span class="p" style="left:4%;bottom:38%;width:34%">The Ve Lev War begins</span><span class="p" style="left:26%;right:26%;bottom:23%;text-align:center">Nudge the world</span>'+river,N],
+["War table","A tilted, closer map with side panels: armies, supplies, city details and event causes.","For people who love detail. Crowded on a phone.",'<span class="p" style="left:0;top:0;bottom:0;width:27%">Armies<br style="position:static"><br style="position:static">Mili 12,000<br style="position:static">Kove 8,500</span><span class="p" style="right:0;top:0;bottom:0;width:29%">Ve Lev<br style="position:static"><br style="position:static">Besieged<u style="left:8px;right:40%;top:64px"></u><u style="left:8px;right:20%;top:76px;background:#5f9fa3"></u></span><span class="p" style="left:30%;right:32%;bottom:6%;text-align:center">Orders</span>',""],
+["Two worlds","Split screen: history with your nudge beside history without it, moving together.","The clearest way to see what you changed. Draws two planets at once.",'<i style="left:0;width:50%;top:0;bottom:0;background:url(globe.jpg) center/170%"></i><i style="right:0;width:50%;top:0;bottom:0;background:url(globe.jpg) center/170%;filter:sepia(.6) brightness(.75)"></i><i style="left:50%;top:0;bottom:0;width:3px;background:#e0ac54"></i><span class="p" style="left:3%;bottom:6%">Without you</span><span class="p" style="right:3%;bottom:6%">With your plague</span>',""]];
+const F=[["Why did this happen?","Click any event and trace its causes back through the centuries.","Medium","",1],["What if?","Undo a nudge and compare the two histories that follow.","Medium","",1],["Talk to a ruler","Ask a queen why she attacked. She answers from her world's real events.","Medium","",1],["Letters from the ground","Short diary entries by ordinary people: a baker during a siege, a sailor who found a coast.","Small","",1],["Migration you can see","Refugees leave burning cities and change the language of the place they reach.","Medium","",1],["Rumours and spies","Peoples act on what they believe, not what is true, so wars can start by mistake.","Large","",0],["Resources","Copper, horses, salt and coal lie in real places, and people fight over them.","Medium","",0],["Living climate","Forests get cut, deserts spread, seas rise, and late industry leaves its mark.","Large","",0],["Religions and ideas","Beliefs spread along trade roads, split and cross borders that armies cannot.","Medium","",0],
+["Ruins and archaeology","Later peoples dig up earlier ones and get their history slightly wrong.","Small","",1],["Seasons and weather","Snow lines move, storms sink fleets and winters stall sieges.","Medium","",0],["The newspaper","Each century gets a front page in the voice of its age, from clay tablet to screen.","Small","",0],["World postcards","Save the best view with its year and headline as a picture.","Small","",0],["Second planet","If a people reaches space, it can settle a moon, and history starts again there.","Large","",0],["Generated music","A theme for each world, from bone flutes to synths, that follows the age.","Done",H,1]];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),tag=(a,r)=>`<span class="tags">${r?'<span class="tag">My pick</span>':""}${a?`<span class="tag n">${a}</span>`:""}</span>`;
+$("pre").innerHTML=pre.map((p,i)=>`<label class="o"><input type="radio" name="pre" id="pre${i}"><h3>${p[1]}</h3><span>${p[2]}</span><small>${p[3]}</small>${tag("",p[4])}</label>`).join("");
+$("qs").innerHTML=Q.map(q=>`<div class="q" role="radiogroup" aria-label="${q[1]}"><h3>${q[1]}</h3><p>${q[2]}</p><div class="g${q[3].length===4?" four":""}">${q[3].map((o,i)=>`<label class="o"><input type="radio" name="${q[0]}" id="${q[0]}${i}"><h3>${o[0]}</h3><span>${o[1]}</span>${tag(o[2],q[4][1]===i)}</label>`).join("")}</div></div>`).join("");
+$("uis").innerHTML=U.map((u,i)=>`<label class="o"><div class="ui" aria-hidden="true">${u[3]}</div><h3 style="padding-right:0">${u[0]}</h3><input type="radio" name="ui" id="ui${i}" style="top:auto;bottom:18px"><span>${u[1]}</span><small>${u[2]}</small>${tag(u[4],i===1)}</label>`).join("");
+$("fs").innerHTML=F.map((f,i)=>`<label class="o"><input type="checkbox" id="f${i}"><h3>${f[0]}</h3><span>${f[1]}</span><small>${f[2]==="Done"?"":"Size: <b>"+f[2]+"</b>"}</small>${tag(f[3],f[4]&&!f[3])}</label>`).join("");
+const pick=n=>{const l=[...document.querySelectorAll(`input[name=${n}]`)];return l.findIndex(x=>x.checked)};
+const preset=k=>{Q.forEach(q=>$(q[0]+q[4][k]).checked=true);$("ui"+[0,1,2][k]).checked=true;$("pre"+k).checked=true};
+const text=()=>{const L=Q.map(q=>{const i=pick(q[0]);return `- ${q[1]}: ${q[3][i][0]}. ${q[3][i][1]}`}),f=F.filter((x,i)=>$("f"+i).checked);
+return `Build Aeon this way:\n${L.join("\n")}\n- Interface: ${U[pick("ui")][0]}. ${U[pick("ui")][1]}\n\nFeatures: ${f.length?f.map(x=>x[0]).join(", "):"none for now"}.`};
+const upd=()=>{$("brief").textContent=text();const n=F.filter((x,i)=>$("f"+i).checked).length;$("sum").textContent=`${Q[0][3][pick("role")][0]}, ${U[pick("ui")][0]} view, ${Q[4][3][pick("real")][0]}, ${n} feature${n===1?"":"s"}`;try{localStorage.setItem("aeon-options",JSON.stringify(save()))}catch{}};
+const save=()=>({on:[...document.querySelectorAll("main input:checked")].map(x=>x.id)});
+const start=d=>{preset(1);F.forEach((f,i)=>$("f"+i).checked=!!f[4]);try{d=d&&d.on?d:JSON.parse(localStorage.getItem("aeon-options")||"null")}catch{d=null}
+if(d&&Array.isArray(d.on)){const s=new Set(d.on);F.forEach((f,i)=>$("f"+i).checked=s.has("f"+i));if(![0,1,2].some(i=>s.has("pre"+i)))pre.forEach((p,i)=>$("pre"+i).checked=false);s.forEach(i=>{if($(i)&&$(i).tagName==="INPUT")$(i).checked=true})}upd()};
+document.querySelector("main").addEventListener("change",e=>{if(e.target.name==="pre")preset(+e.target.id.slice(3));else if(e.target.type==="radio")pre.forEach((p,i)=>$("pre"+i).checked=Q.every(q=>pick(q[0])===q[4][i])&&pick("ui")===i);upd()});
+$("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(text());b.textContent="Copied"}catch{$("brief").scrollIntoView();const r=document.createRange();r.selectNodeContents($("brief"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected, copy it"}setTimeout(()=>b.textContent="Copy my brief",2400)});
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(save);hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aeon city test</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}#o{position:fixed;left:8px;bottom:8px;font:11px monospace;color:#fff;white-space:pre-wrap;pointer-events:none;text-shadow:0 0 3px #000}</style>
+<canvas id="g" hidden></canvas><canvas id="c"></canvas><div id="o"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/common.js"></script><script src="../js/world.js"></script><script src="../js/culture.js"></script><script src="../js/history.js"></script><script src="../js/render.js"></script><script src="../js/city.js"></script>
+<script>
+// ?seed=&cell=&year=&pop=&food=0..1&unrest=0..100&refugees=&build=temple:0.4,walls:0.5&walls=0|1&farm=&craft=&army=&faith=&d=&x=&z=&yaw=&pit=&look=hall|market|granary|gate|harbour&state=burning&live=1&globe=1&hud=1
+const q=new URLSearchParams(location.search),g=(k,d)=>q.has(k)?q.get(k):d,num=(k,d)=>q.has(k)?+q.get(k):d,log=[],ce=console.error;console.error=(...a)=>{log.push(a.join(" ").slice(0,1800));ce.apply(console,a)};addEventListener("error",e=>log.push(e.message+" "+e.lineno+" "+(e.error&&e.error.stack||"").slice(0,300)));
+const seed=g("seed","ember"),W=AEON.World.create(seed),H=AEON.History.create(W,seed),year=num("year",3400),cell=num("cell",6566),hc=H.cities.find(c=>c.cell===cell&&c.founded<=year)||H.cities[0];
+const view={year,civ:H.cityState(hc.id,year).owner||0,people:num("pop",3000),grain:num("food",.7)*num("pop",3000),unrest:num("unrest",8),refugees:num("refugees",0),jobs:{farm:num("farm",5),craft:num("craft",2),army:num("army",1),mind:num("mind",1),faith:num("faith",1)},cities:[{id:hc.id,pop:num("pop",3000),state:g("state","stable")}],building:q.has("build")?q.get("build").split(",").map(s=>({city:hc.id,what:s.split(":")[0],done:+(s.split(":")[1]||.45)})):[]};
+let globe=null;if(q.has("globe")){document.getElementById("g").hidden=false;globe=AEON.Render.create(document.getElementById("g"),W,H);globe.setYear(year);globe.setPlayer(view.civ)}
+const t0=performance.now(),data={cell,city:hc.id,history:H,year,view,globe,state:{pop:view.people,walls:num("walls",1)==1,port:true,capital:true,wonder:q.has("wonder"),state:g("state","stable")}};if(q.has("live")===false)AEON.City.noAdapt=true;
+const v=window.v=AEON.City.create(document.getElementById("c"),W,data),ms=performance.now()-t0,D=v._dbg;
+const cam=()=>{const C=D.C;if(q.has("look")){v.lookAt(q.get("look"));}if(q.has("x"))C.tx=+q.get("x");if(q.has("z"))C.tz=+q.get("z");if(q.has("d"))C.td=+q.get("d");if(q.has("yaw"))C.tyaw=+q.get("yaw");if(q.has("pit"))C.tpit=+q.get("pit");C.x=C.tx;C.z=C.tz;C.d=C.td;C.yaw=C.tyaw;C.pit=C.tpit};cam();if(q.has("sun"))D.sun(+q.get("sun"));
+if(!q.has("globe")){if(q.has("live"))v.show();else{const n=num("n",90);const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;v.show();for(let i=0;i<n;i++){D.noDraw(i<n-1);D.tick(.033,.033)}const loop=()=>{D.tick(1e-5,1e-5);raf(loop)};raf(loop)}}
+const say=()=>{document.getElementById("o").textContent=(q.has("hud")||log.length)?["create "+(ms|0)+" ms "+JSON.stringify(D.counts())+JSON.stringify(D.stat),...log].join("\n"):""};say();setInterval(say,1000);
+</script>
