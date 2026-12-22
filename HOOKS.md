@@ -154,3 +154,8 @@ background (recipe with from: 'claude' | 'library', null only when cancelled). F
 ## js/style.js finished: decision
 The detailed building mesh gets its own small instance buffer with the near towns only (+0.19 ms instead of +1.38 ms). Pass `near` to Style.of.
 Later: last age too uniform (pale blue, mint), turf roofs vanish on green land, trade and marriage change styles too little to notice.
+
+## Live armies (js/armies.js finished; for js/reign.js and js/render.js)
+Entries of history.armies() may carry x (exact place on the path, fraction), men, mode, and fight {foe (civ or army), civ, men, lead -1..1, won?}. A new path
+under the same id is accepted at any time. A battle lasts as long as the rules want and ends when `won` arrives. js/render.js skips troops.clash()
+for battles with live: true. `troops.pick(x, y, z)` -> army id for tapping (not tested yet).
