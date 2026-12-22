@@ -73,3 +73,9 @@ transitions; js/render.js, js/armies.js and js/lead.js use it, their owners put 
 - MOVEMENT has weight: people and carts start, slow down and turn; companies ripple; the camera glides, never cuts, and always yields to the player's hand.
 - ANSWER: every touch is answered within 100 ms, choices unfold in under 200 ms, and nothing makes the player wait.
 - At higher speed motions shorten or blend, they never pile up. With reduced motion set in the system: short fades instead of travel.
+
+## Armies and sieges (the user: siege machinery; more unit types like archers, horsemen, spears, knights)
+First build: spears, slingers or archers, and riders where there are horses. js/reign.js supplies `force: [{unit, share}]` per army with keys from
+js/ages.js. Which types a nation can raise follows from its land, its buildings and what it has learned (horses from the plains, archers from the
+forest, knights from horses, iron and a village that keeps them), never from a list to tick. Each type is good against one and weak against
+another, and the choice says so in plain words. After the first build: knights, siege engines built on the spot, a breach or a surrender as a decision.
