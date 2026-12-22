@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 :is([data-phase=place],[data-phase=over]) #shade{background:linear-gradient(transparent 45%,color-mix(in srgb,var(--deep) 86%,transparent))}
 
 #opening{position:absolute;left:max(5vw,22px);bottom:max(8vh,26px);pointer-events:none;transition:opacity .8s;text-shadow:var(--halo)}
-#opening h1{font-size:clamp(96px,15vw,200px);line-height:.8;letter-spacing:-.035em;margin:0 0 .18em -.05em}#ask-place{font:clamp(22px,2.2vw,30px)/1.25 var(--display);max-width:25ch;min-height:2.5em}
+#opening h1:focus-visible{outline:none}#opening h1{font-size:clamp(96px,15vw,200px);line-height:.8;letter-spacing:-.035em;margin:0 0 .18em -.05em}#ask-place{font:clamp(22px,2.2vw,30px)/1.25 var(--display);max-width:25ch;min-height:2.5em}
 :is([data-phase=play],[data-phase=naming],[data-phase=over]) #opening{opacity:0;visibility:hidden}
 #naming{position:absolute;z-index:4;left:0;top:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:18px 22px 20px;border-radius:5px;background:color-mix(in srgb,var(--deep) 90%,transparent);animation:rise .4s ease-out}
 #naming label{font:italic 20px/1.2 var(--display);color:var(--mist)}#naming input{width:min(290px,70vw);height:52px;background:none;border:0;border-bottom:1px solid var(--edge);font:34px/1 var(--display);color:var(--sand);padding:0}#naming input:focus{border-color:var(--sand)}#naming .primary{margin-top:8px}
