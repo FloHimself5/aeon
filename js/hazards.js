@@ -505,7 +505,7 @@
     if (s == null || d == null) throw new Error("hazards: unknown name in rule " + r[0] + " -> " + r[1]);
     return { t, m: t === "q" ? 0 : t === "f" ? 1 : 2, s, d, k: r[2] * DEC[d], why: r[3], n: linkId(r[3]), gate: r[4] || null, id: r[0] + ">" + r[1] };
   });
-  const NR = R.length, RM = Uint8Array.from(R, (x) => x.m), RS = Uint8Array.from(R, (x) => x.s), RD = Uint8Array.from(R, (x) => x.d), RK = Float64Array.from(R, (x) => x.k), RG = R.map((x) => x.gate); // flat copies for the loop
+  const NR = R.length, RM = Uint8Array.from(R, (x) => x.m), RS = Uint8Array.from(R, (x) => x.s), RD = Uint8Array.from(R, (x) => x.d), RK = Float64Array.from(R, (x) => x.k), RG = R.map((x) => x.gate), RT = Float64Array.from(R, (x) => Math.max(0.012, 0.09 * DEC[x.d])); // flat copies for the loop
   HK.forEach((k) => {
     const h = H[k]; h.k = k; h.byl = Object.keys(h.by).map((q) => ({ q: QI[q], w: h.by[q][0], why: h.by[q][1], id: q + "=>" + k }));
     h.pushl = h.push.map((p) => ({ g: p[3] || null, q: QI[p[0]], a: p[1], why: p[2], n: linkId(p[2]), id: k + "->" + p[0] })); h.guard = h.guard || [];
@@ -526,7 +526,7 @@
     while (at > 0 && o[at + 2] > o[at - 1]) { for (let k = 0; k < 3; k++) { const s = o[at + k]; o[at + k] = o[at - 3 + k]; o[at - 3 + k] = s; } at -= 3; }
   }
   const EMPTY = [], str = (x) => { if (typeof x === "number") return LINK[x]; const i = x.indexOf("|"); return LINK[+x.slice(0, i)].replace("{from}", x.slice(i + 1)); };
-  function fade(l, keep) { if (!l.length) return l; const o = []; for (let k = 0; k < l.length; k += 3) { const w = l[k + 2] * keep; if (w > 0.02) o.push(l[k], l[k + 1], w); } return o.length ? o : EMPTY; }
+  function fade(l, keep) { if (!l.length) return l; if (l.length === 3) { const w = l[2] * keep; return w > 0.02 ? [l[0], l[1], w] : EMPTY; } const o = []; for (let k = 0; k < l.length; k += 3) { const w = l[k + 2] * keep; if (w > 0.02) o.push(l[k], l[k + 1], w); } return o.length ? o : EMPTY; }
   const fill = (s, c, extra) => s.replace(/\{(\w+)\}/g, (_, k) => (k === "city" ? c.src.name || "the camp" : (extra && extra[k]) || "the next valley"));
 
   function step(old, land, rng) {
@@ -591,7 +591,7 @@
         else { if (!c.nb.length) continue; v = 0; for (const o of c.nb) if (o.q[z] > v) { v = o.q[z]; n = o; } if (v < 0.12) continue; v *= c.f[FI.closed] ? 0.25 : c.f[FI.open] ? 1.25 : 1; }
         if (v <= 0.03) continue;
         const g = RG[i], a = RK[i] * v * (g ? g(c) : 1); if (!a) continue;
-        d[RD[i]] += a; if (stat) stat("rule", R[i].id); if (a > 0.012 || (a < -0.012 && RISKY[RD[i]])) hit.push(R[i], a, n, m === 1 ? -z - 1 : srcOf(n || c, z));
+        d[RD[i]] += a; if (stat) stat("rule", R[i].id); if (a > RT[i] || (a < -RT[i] && RISKY[RD[i]])) hit.push(R[i], a, n, m === 1 ? -z - 1 : srcOf(n || c, z));
       }
       return { d, hit };
     });

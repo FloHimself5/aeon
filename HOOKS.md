@@ -134,3 +134,7 @@ vassals, options.settlers {people, grain}. options.cost.found and .war are 0: th
 ## Releases
 releases/v1 = first playable, artifact slug 709cc21d-d89d-49f0-8801-c01995169169 (private), 22 Dec 2026. Frozen: never edit. Saves made with it exist
 from now on: a later version must either load them or say plainly that an old reign cannot be continued. It must never fail silently.
+
+## Heavy commands: tools/solo.sh (binding for everybody)
+The user plays on this machine. Every browser test, screenshot run and simulation over 5 seconds goes through `tools/solo.sh <command...>`: at
+most 3 run at once, at low priority. For measuring times: `SLOTS=1 tools/solo.sh ...`. One browser per run, several pages in it. Close what you start.

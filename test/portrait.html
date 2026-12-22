@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Aeon portraits</title>
+<style>body{margin:0;background:#120e0a;color:#cabda5;font:15px "Alegreya Sans",Optima,sans-serif;padding:18px}h2{font:400 22px "IM Fell DW Pica",Georgia,serif;color:#f4ead6;margin:14px 0 8px}.r{display:flex;flex-wrap:wrap;gap:14px}figure{margin:0}figure canvas{display:block;height:auto}figcaption{font-size:12px;margin-top:3px}</style>
+<body><script src="../js/common.js"></script><script src="../js/style.js"></script><script src="../js/culture.js"></script><script src="../js/minds.js"></script><script src="../js/portrait.js"></script>
+<script>
+// ?sheet=media|people|life|family|sizes|all  &m=rock,clay  &w=150  &n=24  &hats=1
+const q = new URLSearchParams(location.search), sheet = q.get("sheet") || "all", W = +(q.get("w") || 150), M = q.get("m") ? q.get("m").split(",") : AEON.Portrait.MEDIA, P = AEON.Portrait, COL = ["#b4503c", "#5e8494", "#7f9150", "#d3a044", "#87506a", "#e0c892", "#8a5f3c", "#5f9a86"], times = {};
+const el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; (p || document.body).append(e); return e; };
+const style = (i) => AEON.Style.of({ seed: "Ember", civ: i, biome: [6, 5, 4, 7, 8, 9, 10, 3][i % 8], coastal: i % 2 > 0, temper: ["devout", "warlike", "seafaring", "inventive", "mercantile"][i % 5], resources: [] });
+const person = (n, civ = n, parent, year = 0) => AEON.Minds.ruler({ seed: "Ember" + (q.get("s") || ""), civ, n, parent, year });
+function show(row, p, o, cap) { const t = performance.now(), c = P.draw(p, { size: W, ...o }); const d = performance.now() - t; (times[o.medium] = times[o.medium] || []).push(d); const f = el("figure", "", row); c.style.width = (o.size || W) + "px"; f.append(c); if (cap) el("figcaption", cap, f); }
+const row = (t) => { if (t) el("h2", t); const r = el("div"); r.className = "r"; return r; };
+P.warm();
+if (/all|people/.test(sheet)) for (const m of M) { const r = row("Twenty-four people in " + m); for (let i = 0; i < +(q.get("n") || 24); i++) { const p = person(i, i % 8), a = [23, 31, 38, 46, 55, 64, 72, 19][(i * 3) % 8]; show(r, p, { medium: m, age: a, color: COL[i % 8], style: style(i % 8), crown: i % 3 !== 2 }, p.name + ", " + a + (p.she ? " f" : " m")); } }
+if (/all|media/.test(sheet)) for (let i = 0; i < 3; i++) { const p = person(i + 1, i + 1), r = row(p.name + " through all media"); for (const m of M) show(r, p, { medium: m, age: 44, color: COL[i], style: style(i + 1), crown: true }, m); }
+if (/all|life/.test(sheet)) for (const m of M) { const r = row("One life in " + m); const p = person(+(q.get("who") || 5), 2); p.portrait.beard = p.she ? 0 : 2; for (const a of [8, 16, 24, 34, 44, 54, 66, 80]) show(r, p, { medium: m, age: a, color: COL[1], style: style(2), crown: a > 20 }, "" + a); }
+if (/all|family/.test(sheet)) for (const m of M) { const r = row("Four generations in " + m); let p = person(3, 4); for (let g = 0; g < 4; g++) { const kids = AEON.Minds.heirs ? AEON.Minds.heirs({ seed: "Ember", civ: 4, n: g, parent: p, year: 30 * g }) : [person(4 + g, 4, p)]; show(r, p, { medium: m, age: 45, color: COL[3], style: style(4), crown: true }, p.name + ", ruler " + (g + 1)); kids.slice(1, 3).forEach((k) => show(r, k, { medium: m, age: 30, color: COL[3], style: style(4) }, k.name)); p = kids[0]; } }
+if (/all|sizes/.test(sheet)) for (const m of M) { const r = row("Sizes, " + m); for (const s of [40, 48, 62, 82, 104, 190, 400]) show(r, person(2, 2), { medium: m, size: s, age: 50, color: COL[2], style: style(2), crown: true }, s + "px"); }
+const st = Object.entries(times).map(([k, v]) => { v = v.slice(4).sort((a, b) => a - b); return k + " " + (v[v.length >> 1] || 0).toFixed(1) + " / " + (v[Math.floor(v.length * 0.95)] || 0).toFixed(1) + " ms"; }).join("   "); el("p", "median / 95%: " + st); document.title = st;
+</script>
+<script>if (sheet === "big") { for (const m of M) { const r = row(m); for (const i of (q.get("who") || "2,7,12").split(",")) show(r, person(+i, +i % 8), { medium: m, size: W, age: +(q.get("age") || 40), color: COL[i % 8], style: style(i % 8), crown: q.get("crown") !== "0" }, i); } }</script>

@@ -265,13 +265,14 @@
   function techOf(s) { let n = -1; while (n + 1 < 16 && s.known.includes(SPINE[n + 1])) n++; const nx = BY[SPINE[n + 1]]; return n < 0 ? 0 : Math.round((n + (nx ? clamp((s.points[nx.key] || 0) / (nx.cost * 1.6), 0, 0.99) : 0)) * 1000) / 1000; }
 
   // points of learning in one turn
-  const PACE = 3.9;
+  const PACE = 3.8, GROWTH = [1, 1, 1.2, 1.5, 1.7, 2.7, 3.6, 3.7]; // later ages ask for more and have more hands, schools and books to give
   const effort = (Ages.effort = function (v, known) {
     const j = Object.assign({ farm: 5, craft: 2, mind: 1, faith: 1 }, v.jobs), e = Ages.effects({ inventions: known, off: v.off }), laws = v.laws || [];
     const minds = 0.55 + 0.26 * Math.pow(Math.max(0, j.mind), 0.75) + 0.05 * j.craft, folk = clamp(Math.pow(Math.max(50, num(v.people, 1000)) / 4000, 0.09), 0.65, 1.5);
     const calm = 1 - 0.45 * clamp((num(v.unrest, 20) - 25) / 75, 0, 1), fed = 1 - 0.3 * hunger(v), talk = 1 + 0.05 * Math.min(4, trading(v)) + 0.03 * Math.min(4, (v.neighbours || []).length);
     const school = 1 + 0.12 * clamp(built(v, "school") / Math.max(1, (v.cities || []).length), 0, 1) + (laws.includes("schools for all") ? 0.08 : 0) - (laws.includes("closed gates") ? 0.08 : 0);
-    return PACE * minds * folk * calm * fed * talk * school * (1 + 0.55 * e.learning) * (0.85 + 0.3 * num(v.learning, 0.5));
+    let n = 0; const kn = setOf(known); while (n < 15 && kn[SPINE[n + 1]]) n++;
+    return PACE * GROWTH[ageOf(n)] * minds * folk * calm * fed * talk * school * (1 + 0.55 * e.learning) * (0.85 + 0.3 * num(v.learning, 0.5));
   });
 
   const NEED = { soil: hunger, war: (v) => (warring(v) ? 1 : 0), heal: (v) => num(v.sick, 0), letters: (v) => clamp((num(v.unrest, 0) - 40) / 60, 0, 1), faith: (v) => clamp((0.45 - num(v.unity, 0.6)) * 2, 0, 1) };
@@ -288,8 +289,8 @@
     if (s.study && !aim) s.study = null; const stuck = blocked(s.known);
     const put = (x, p) => { if (x) s.points[x.key] = (s.points[x.key] || 0) + p; };
     put(next, pts * (aim ? 0.42 : 0.55)); if (aim) put(aim, pts * 0.4 * (0.75 + 0.6 * (s.habit[aim.branch] || 0)));
-    let tot = 0; const w = side.map((x) => { const p = (pull(x, v, s.habit) + (stuck && stuck.any.includes(x.key) ? 0.4 : 0)) * rng.range(0.6, 1.4); tot += p; return p; });
-    side.forEach((x, i) => put(x, (pts * (aim ? 0.26 : 0.45) * w[i]) / (tot || 1)));
+    let tot = 0; const w = side.map((x) => { const p = (pull(x, v, s.habit) + (stuck && stuck.any.includes(x.key) ? 1 : 0)) * rng.range(0.6, 1.4); tot += p; return p; });
+    side.forEach((x, i) => put(x, (pts * ((aim ? 0.26 : 0.45) + (next ? 0 : 0.42)) * w[i]) / (tot || 1)));
     // a thing is found when its work is done; at most three a turn, the chosen study first
     const first = (x) => (aim && x.key === aim.key ? 1 : 0);
     const ready = can.filter((x) => (s.points[x.key] || 0) >= costOf(x, v, s.known)).sort((a, b) => first(b) - first(a) || (a.key < b.key ? -1 : 1));
@@ -311,13 +312,16 @@
     s.study = key; return { state: s, ok: true };
   };
 
-  const HOW = { trade: [0.1, "came with the traders"], war: [0.22, "was learned in the war, from the wrong end"], marriage: [0.16, "came in a bride's household"], spy: [0.4, "was copied at night"], gift: [0.75, "was taught openly"], migrants: [0.25, "arrived with the newcomers"] };
-  Ages.spread = function (state, from, how, view, rng) { // from = {known, name?, key?}
+  const HOW = { trade: [0.03, "came with the traders"], war: [0.1, "was learned in the war, from the wrong end"], marriage: [0.1, "came in a bride's household"], spy: [0.25, "was copied at night"], gift: [0.6, "was taught openly"], migrants: [0.1, "arrived with the newcomers"] };
+  // from = {known, name?, key?}. The numbers above are shares of the whole work. A people can take in only so much at once: the second contact
+  // of a turn brings half, the third a third (gifts and spies always bring all). So Realm may call this for every partner and turn.
+  Ages.spread = function (state, from, how, view, rng) {
     const s = copy(state), h = HOW[how] || HOW.trade, k = setOf(from.known), v = Object.assign({}, view, { inventions: s.known });
     const can = open(s.known, v, (from.known || []).concat(s.heard || [])).filter((x) => k[x.key]); if (!can.length) return { state: s, found: [], key: null, text: "" };
     const x = can.find((q) => q.key === from.key) || can.map((q) => [q, ((q.spine !== undefined ? 0.8 : 0.3) + pull(q, v, s.habit)) * rng.range(0.5, 1.5)]).sort((a, b) => b[1] - a[1])[0][0];
     if (x.made && !(s.heard || []).includes(x.key)) s.heard = (s.heard || []).concat(x.key);
-    const c = costOf(x, v, s.known), found = []; s.points[x.key] = Math.round(((s.points[x.key] || 0) + c * h[0] * rng.range(0.7, 1.3)) * 100) / 100;
+    const now = num(view.turn, s.turn), nth = how === "gift" || how === "spy" ? 1 : (s.met = s.met && s.met[0] === now ? [now, s.met[1] + 1] : [now, 1])[1];
+    const c = costOf(x, v, s.known), found = []; s.points[x.key] = Math.round(((s.points[x.key] || 0) + (c * h[0] * rng.range(0.7, 1.3)) / nth) * 100) / 100;
     if (s.points[x.key] >= c) { add(s, x.key); found.push(x.key); }
     s.tech = techOf(s);
     return { state: s, found, key: x.key, text: `${from.name ? "From " + from.name + ": " + x.name : x.name} ${h[1]}.` };
@@ -361,18 +365,18 @@
   F("shieldwall", "Shield wall", "land", "foot", 1, "shields", "", 3, 3.9, 1, 0.8, 0.5, "foot line heavy", "loose horse", "shot marsh mountain", "It does not go fast, and it does not go away.");
   F("riders", "Light riders", "land", "horse", 1, "riding", "horses", 3.5, 2.7, 4, 0.7, 0.5, "horse loose", "shot engine plain desert", "line forest mountain city", "They live off your fields and are gone when you come to complain.");
   F("galleys", "Galleys", "sea", "sea", 1, "planks", "coast", 4, 3.6, 3, 1.1, 0.8, "ship ram", "loose coast", "gunship winter", "Helpless in a storm, and very sure of themselves in a calm.");
-  F("hillfoot", "Hill companies", "land", "foot", 2, "terraces iron", "hill|mountain", 3.9, 4.3, 2, 0.5, 0.5, "foot loose", "mountain hill forest heavy", "plain horse shot", "They carry their own bread and know where the snow holds.");
+  F("hillfoot", "Hill companies", "land", "foot", 2, "terraces iron", "hill|mountain", 3.8, 4.4, 2, 0.5, 0.5, "foot loose", "mountain hill forest heavy", "plain horse shot", "They carry their own bread and know where the snow holds.");
   F("horsebows", "Horse archers", "land", "horse", 2, "stirrup bows", "horses", 5, 3.4, 4, 0.7, 0.7, "horse shot loose", "line heavy plain desert", "shot forest mountain city", "They retreat beautifully. That is when most people are killed.");
-  F("lancers", "Heavy lancers", "land", "horse", 2, "stirrup steel", "horses iron", 7, 4.2, 3, 1.4, 1.2, "horse heavy", "shot loose plain", "pike hill mountain forest marsh city", "One rider costs a village. For ten minutes he is worth it.");
-  F("crossbows", "Crossbow companies", "land", "shot", 2, "crossbow", "", 4.2, 4.3, 1, 0.8, 0.6, "foot shot", "heavy city horse", "loose pike", "A week's training and a long memory.");
-  F("pikes", "Pike squares", "land", "foot", 2, "pikes", "", 4, 5, 1, 0.8, 0.6, "foot line pike", "horse shot plain", "gun engine mountain forest", "A hedge that walks. It has one good side, and it needs a year of drill to have four.");
+  F("lancers", "Heavy lancers", "land", "horse", 2, "stirrup steel", "horses iron", 7.6, 4.2, 3, 1.4, 1.1, "horse heavy", "shot loose plain", "pike hill mountain forest marsh city", "One rider costs a village. For ten minutes he is worth it.");
+  F("crossbows", "Crossbow companies", "land", "shot", 2, "crossbow", "", 4.2, 4.3, 1, 0.8, 0.6, "foot shot", "heavy pike line city", "loose horse", "A week's training and a long memory.");
+  F("pikes", "Pike squares", "land", "foot", 2, "pikes", "", 4, 5, 1, 0.8, 0.6, "foot line pike", "horse plain", "shot gun engine mountain forest", "A hedge that walks. It has one good side, and it needs a year of drill to have four.");
   F("towers", "Siege towers", "land", "engine", 2, "siegecraft", "", 5, 1.8, 1, 1.8, 0.9, "engine", "walls city", "horse loose hill marsh", "Worth ten thousand men at a wall, and nothing on the way there.");
-  F("musketeers", "Musketeers", "land", "shot", 3, "muskets", "", 6.2, 5.5, 1, 1.1, 0.9, "foot shot gun", "pike line heavy", "loose winter marsh", "They fire once a minute and look brave in between.");
-  F("cannon", "Field cannon", "land", "engine", 3, "cannon", "iron|copper", 6.8, 4, 1, 2, 1.4, "engine gun", "walls line city plain", "horse loose hill marsh", "The last argument, and a heavy one to pull through mud.");
+  F("musketeers", "Musketeers", "land", "shot", 3, "muskets", "", 6.2, 5, 1, 1.1, 0.9, "foot shot gun", "pike line heavy", "horse loose winter marsh", "They fire once a minute and look brave in between.");
+  F("cannon", "Field cannon", "land", "engine", 3, "cannon", "iron|copper", 7.4, 4.2, 1, 2, 1.4, "engine gun", "walls line city plain", "horse loose hill marsh", "The last argument, and a heavy one to pull through mud.");
   F("flyguns", "Horse artillery", "land", "horse", 3, "horseguns", "horses", 7.2, 4.6, 3, 1.7, 1.6, "horse engine gun", "line plain engine", "forest mountain loose city", "The guns arrive before the news of them.");
   F("frigates", "Frigates", "sea", "sea", 3, "gundecks", "", 7, 6.2, 3, 1.4, 1.5, "ship gunship", "ram loose coast", "steamship undersea", "Fast enough to choose their fights, and paid to choose well.");
-  F("rifles", "Rifle companies", "land", "foot", 4, "rifling", "", 7.4, 7.4, 2, 1, 1, "foot shot gun loose", "horse line hill forest", "dugin armoured air engine", "They have learned to lie down, which older officers find undignified.");
-  F("railfoot", "Rail-borne infantry", "land", "foot", 4, "railways rifling", "", 8.4, 7.4, 4, 0.6, 1.2, "foot gun line", "plain city loose", "mountain desert marsh air", "Forty thousand by Thursday, with soup. Beyond the last station they are only people walking.");
+  F("rifles", "Rifle companies", "land", "foot", 4, "rifling", "", 7, 6.6, 2, 1, 1, "foot shot gun loose", "horse hill forest", "dugin armoured air engine", "They have learned to lie down, which older officers find undignified.");
+  F("railfoot", "Rail-borne infantry", "land", "foot", 4, "railways rifling", "", 8.8, 7.4, 4, 0.6, 1.2, "foot gun line", "plain city loose", "mountain desert marsh air", "Forty thousand by Thursday, with soup. Beyond the last station they are only people walking.");
   F("ironclads", "Ironclads", "sea", "sea", 4, "ironclads", "iron", 10, 10, 2, 2, 2, "ship gunship steamship", "ram coast loose", "undersea air", "Slow, blind, and unbothered by cannon.");
   F("dugin", "Dug-in guns", "land", "engine", 5, "rifling electricity", "", 7, 12, 1, 1.4, 1.3, "foot gun dugin line", "foot horse plain", "armoured air engine", "Nobody comes across that field. Nobody leaves it either.");
   F("armour", "Armoured columns", "land", "engine", 5, "armour", "iron", 14, 9.5, 4, 2.4, 2.3, "engine armoured", "dugin gun plain desert", "mountain city marsh rocket forest", "They go through anything, as long as the fuel keeps up.");
@@ -384,13 +388,14 @@
   F("homeguard", "Hill and street fighters", "land", "foot", 5, "radio", "", 7, 10.5, 2, 0.3, 0.7, "foot loose", "armoured mountain city forest marsh engine", "plain desert drone jam gun", "Bakers with radios who know the cellars. They win by still being there.");
   F("rockets", "Rocket batteries", "land", "shot", 6, "space", "", 15, 13, 3, 1.8, 2.1, "engine rocket", "air armoured deck walls", "loose drone jam", "Whatever can be seen can be hit. So everyone hides, including the batteries.");
   F("drones", "Drone companies", "air", "air", 6, "drones", "", 15, 12.5, 4, 1, 1.6, "air drone", "armoured gun rocket loose engine deck", "jam wing winter", "Cheap, patient, and bought in the same shop as toys.");
-  F("signals", "Signal companies", "land", "shot", 6, "computing radio", "", 11, 12.5, 3, 0.9, 1.6, "foot jam", "drone orbit swarm rocket wing", "armoured loose line warden", "They win when nothing happens on the other side, at the right moment.");
+  F("signals", "Signal companies", "land", "shot", 6, "computing radio", "", 11, 11.5, 3, 0.9, 1.7, "foot jam", "drone orbit swarm rocket wing", "armoured loose line warden", "They win when nothing happens on the other side, at the right moment.");
   F("watch", "Orbital watch", "orbit", "air", 6, "orbitwatch", "", 18, 14, 5, 2.6, 3, "orbit", "ship armoured engine desert plain", "jam forest city loose", "Everything on an open plain is already known to them. A wood, or a crowd, is not.");
   F("swarms", "Thinking swarms", "air", "air", 7, "swarms", "", 22, 17, 5, 1.6, 2.4, "air drone swarm", "armoured rocket gun wing orbit", "jam warden", "They do exactly as asked. This has been the trouble twice.");
   F("wardens", "Shield wardens", "land", "engine", 7, "smallsuns", "", 14, 24, 1, 2.2, 2.6, "engine warden", "swarm rocket air orbit", "foot jam hill", "A dome of clear light over the city, and a hum that keeps the dogs awake.");
   Ages.unit = (key) => UB[key] || null;
 
-  const ANSWER = 0.9, DRILL = 4; // how strongly an army leans towards what beats the known enemy, and towards the drill the ruler ordered
+  const ANSWER = 0.35, DRILL = 7; // how strongly an army leans by itself towards what beats the known enemy, and towards the arm the ruler drills
+  const EDGE = 1.2, RUST = 0.88; // a drilled arm fights better, all others in that army worse. Marked in the force itself, so Realm need not do anything
   Ages.army = function (view) {
     const known = view.inventions || ["fire"], k = setOf(known), can = U.filter((u) => u.from.every((f) => k[f]) && u.wants.every((w) => met(view, w))); if (!can.length) return [{ unit: "bands", share: 1 }];
     const top = Math.max(...can.map((u) => u.age)), h = habitOf(view, known), l = share(view), t = view.temper || "";
@@ -407,14 +412,14 @@
     // some feet on the ground, always; five kinds at most
     const five = ranked.slice(0, 5), foot = ranked.find((r) => r[0].kind === "land"); if (foot && !five.some((r) => r[0].kind === "land")) five[five.length - 1] = foot;
     const sum = (q) => q.reduce((n, r) => n + r[1], 0) || 1, tot = sum(five), keep = five.filter((r) => r[1] / tot >= 0.05), all = sum(keep);
-    const out = keep.map((r) => ({ unit: r[0].key, share: Math.round((r[1] / all) * 100) / 100 })); out[0].share = Math.round((out[0].share + 1 - out.reduce((n, f) => n + f.share, 0)) * 100) / 100;
+    const out = keep.map((r) => ({ unit: r[0].key, share: Math.round((r[1] / all) * 100) / 100, ...(view.drill ? { drilled: r[0].arm === view.drill } : {}) })); out[0].share = Math.round((out[0].share + 1 - out.reduce((n, f) => n + f.share, 0)) * 100) / 100;
     return out;
   };
 
   const GOOD = 1.5, POOR = 1 / 1.4;
   const names = (list, u) => list.includes(u.key) || u.tags.some((t) => list.includes(t));
   const duel = (u, e) => (names(u.good, e) ? GOOD : 1) * (names(u.bad, e) ? POOR : 1);
-  const ground1 = (u, tags) => { let m = 1; for (const g of tags || []) { if (u.good.includes(g)) m *= 1.25; if (u.bad.includes(g)) m *= 0.78; } return m; };
+  const ground1 = (u, tags) => { let m = 1; for (const g of tags || []) { if (u.good.includes(g)) m *= g === "walls" ? 1.6 : 1.25; if (u.bad.includes(g)) m *= 0.78; } return m; };
   function edge(u, force, tags) { // how well a unit does against this enemy, on this ground
     let m = 0, tot = 0; for (const f of force || []) { const e = UB[f.unit]; if (!e) continue; m += f.share * duel(u, e); tot += f.share; }
     return (tot ? m / tot : 1) * ground1(u, tags);
@@ -424,7 +429,7 @@
   /* side = {count, force, supply, unity, morale, war, mods}; ground = {land, walls 0..1, winter}. The factors multiply to the power. */
   function factors(side, foe, ground, attacking) {
     const g = ground || {}, land = g.land || "plain", w = clamp(num(g.walls, 0), 0, 1), tags = [land].concat(g.winter ? ["winter"] : [], attacking && w > 0.2 ? ["walls"] : []), m = side.mods || {}, fm = foe.mods || {}; let arms = 0, plainly = 0, matched = 0, tot = 0;
-    for (const f of side.force || []) { const u = UB[f.unit]; if (!u) continue; const s = f.share * (attacking ? u.attack : u.defence), d = edge(u, foe.force, null); tot += f.share; arms += s; plainly += s * d; matched += s * d * ground1(u, tags) * fits(u, land); }
+    for (const f of side.force || []) { const u = UB[f.unit]; if (!u) continue; const s = f.share * (attacking ? u.attack : u.defence) * (f.drilled === true ? EDGE : f.drilled === false ? RUST : 1), d = edge(u, foe.force, null); tot += f.share; arms += s; plainly += s * d; matched += s * d * ground1(u, tags) * fits(u, land); }
     return {
       number: Math.pow(Math.max(0, num(side.count, 0)), 0.85), arms: tot ? arms / tot : 1, match: arms ? plainly / arms : 1, land: plainly ? matched / plainly : 1,
       supply: 0.35 + 0.65 * clamp(num(side.supply, 1), 0, 1), unity: 0.7 + 0.6 * clamp(num(side.unity, 0.5), 0, 1), morale: 0.7 + 0.6 * clamp(num(side.morale, 0.5), 0, 1), lead: 1 + 0.03 * (clamp(num(side.war, 5), 0, 10) - 5),
@@ -443,7 +448,7 @@
     const sum = out.filter((r) => r[1] > 0).reduce((n, r) => n + r[1], 0) || 1;
     const say = {
       number: () => { const r = num(win.count, 0) / Math.max(1, num(lose.count, 0)); return `${W} had ${r >= 3.5 ? "many times" : r >= 2.6 ? "three times" : r >= 1.75 ? "twice" : r >= 1.35 ? "half again" : "more"}${r >= 1.75 ? " as many soldiers" : r >= 1.35 ? " as many soldiers" : " soldiers"}.`; },
-      arms: () => { const a = mw && UB[mw.unit], b = ml && UB[ml.unit]; return a && b && a.age > b.age ? `${W} had newer weapons: ${low(a)} against ${low(b)}.` : defends ? "It is easier to hold ground than to take it, and the defenders only had to hold." : "The attackers had arms made for attack."; },
+      arms: () => { const a = mw && UB[mw.unit], b = ml && UB[ml.unit]; const dr = (win.force || []).filter((f) => f.drilled).reduce((n, f) => n + f.share, 0); return dr > 0.4 ? `${W} had drilled for exactly this, for a generation.` : a && b && a.age > b.age ? `${W} had newer weapons: ${low(a)} against ${low(b)}.` : defends ? "It is easier to hold ground than to take it, and the defenders only had to hold." : "The attackers had arms made for attack."; },
       match: () => { // the pair that moved the scales most, from either end
         let best = null; for (const f of win.force || []) for (const e of lose.force || []) { const u = UB[f.unit], z = UB[e.unit]; if (!u || !z) continue; const n = f.share * e.share * Math.log(duel(u, z) / duel(z, u)); if (!best || n > best[0]) best = [n, u, z]; }
         return best && best[0] > 0 ? (duel(best[1], best[2]) > 1 ? `${best[1].name} are the right answer to ${low(best[2])}, and ${O} had brought ${low(best[2])}.` : `${best[2].name} do badly against ${low(best[1])}, and that is what ${O} had brought.`) : `${W} had the better mix of arms.`; },
@@ -453,16 +458,16 @@
       unity: () => `${Oc} came from a divided realm, and some of them went home.`, morale: () => `${Oc} had stopped believing in the war.`, lead: () => (num(win.war, 5) > 6 ? `${W} were the better led.` : `${Oc} were badly led.`),
       craft: () => ((g.land === "sea" ? `${W} knew more about ships and the sea.` : `${W} were better equipped and drilled.`)), walls: () => "The walls were worth an army."
     };
-    const told = out.filter((r) => r[1] > 0.04 && r[1] / sum > 0.12).sort((a, b) => b[1] - a[1]).slice(0, 3).map((r) => say[r[0]]());
+    const told = out.filter((r) => r[1] > 0.04 && r[1] / sum > 0.12).sort((a, b) => b[1] - a[1]).slice(0, 3).map((r) => say[r[0]]()); if (told.length > 2 && out.some((r) => r[1] < -0.25)) told.pop();
     const against = out.filter((r) => r[1] < -0.25).sort((a, b) => a[1] - b[1])[0]; // what they won in spite of
-    if (told.length && against && ["number", "arms", "walls"].includes(against[0])) told.push(against[0] === "number" ? `They won although ${O} had more soldiers.` : against[0] === "arms" ? `They won although ${O} had the better weapons.` : "They won in spite of the walls.");
+    if (told.length && against && ["number", "arms", "walls"].includes(against[0])) told.push(against[0] === "number" ? `${W} won although ${O} had more soldiers.` : against[0] === "arms" ? `${W} won although ${O} had the better weapons.` : "The attackers won in spite of the walls.");
     return told;
   }
   /* No dice in here: Realm rolls against odds, then shows ifA when a (the attacker) won and ifB when b won. `because` belongs to the likelier
    * winner. When the unlikelier side wins, its list says what spoke for it and that luck did the rest. */
   Ages.clash = function (a, b, ground) {
     const fa = factors(a, b, ground, true), fb = factors(b, a, ground, false), pa = product(fa), pb = product(fb), odds = pa + pb > 0 ? (pa * pa) / (pa * pa + pb * pb) : 0.5, loss = (o) => Math.round((0.28 * o + 0.04) * 1000) / 1000;
-    const luck = (l, o) => (o < 0.3 ? l.filter((t) => !t.startsWith("They won")).slice(0, 2).concat("The odds were against them. Luck did the rest.") : o < 0.45 ? l.concat("It was close, and luck leaned their way.") : l), even = (l) => (l.length ? l : ["The two sides were an even match, and the day decided."]);
+    const luck = (l, o) => (o < 0.3 ? l.filter((t) => !/ won (although|in spite)/.test(t)).slice(0, 2).concat("The odds were against them. Luck did the rest.") : o < 0.45 ? l.concat("It was close, and luck leaned their way.") : l), even = (l) => (l.length ? l : ["The two sides were an even match, and the day decided."]);
     const ifA = even(luck(reasons(a, b, fa, fb, ground, false), odds)), ifB = even(luck(reasons(b, a, fb, fa, ground, true), 1 - odds));
     return { odds: Math.round(odds * 1000) / 1000, a: { power: pa, loss: loss(1 - odds) }, b: { power: pb, loss: loss(odds) }, because: odds >= 0.5 ? ifA : ifB, ifA, ifB };
   };

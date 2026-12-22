@@ -122,11 +122,18 @@
   const move3 = (p, d) => { for (let i = 0; i < 3; i++) { p.at[i] = rnd(p.at[i] + d[i]); if (p.move && p.move.around) p.move.around[i] = rnd(p.move.around[i] + d[i]); } };
   const near = (a, b, e) => a[0] <= b[3] + e && b[0] <= a[3] + e && a[1] <= b[4] + e && b[1] <= a[4] + e && a[2] <= b[5] + e && b[2] <= a[5] + e;
 
+  // A chimney on a slope must reach the slope, not the height of the ridge: the box of a sloping part is cut down to what lies under `a`.
+  function under(p, q, b, a) {
+    if (!SLOPED[p.shape] || p.turn[0] || p.turn[2] || (a[1] + a[4]) / 2 <= (b[1] + b[4]) / 2) return b;
+    const x = clamp(q.c[0], a[0], a[3]) - q.c[0], z = clamp(q.c[2], a[2], a[5]) - q.c[2], m = q.m, u = Math.abs(m[0] * x + m[6] * z) * 2 / (p.scale[0] * q.k), v = Math.abs(m[2] * x + m[8] * z) * 2 / (p.scale[2] * q.k), r = p.shape === "prism" ? (v > 1 ? 2 : u) : p.shape === "cone" && p.sides === 4 ? Math.max(u, v) : hyp(u, v);
+    if (r >= 0.98 || r < 0.03) return b; const t = p.shape === "dome" ? Math.sqrt(1 - r * r) : p.shape === "sphere" ? 0.5 + 0.5 * Math.sqrt(1 - r * r) : 1 - r, o = b.slice(); o[4] = b[1] + (b[4] - b[1]) * t; return o;
+  }
+  const SLOPED = { prism: 1, cone: 1, dome: 1, sphere: 1 };
   // Everything must stand on the ground or touch something that does. Loose groups move the shortest way; what cannot be joined goes.
   function settle(parts) {
     for (let round = 0; round < 24; round++) {
-      const B = parts.map(boxesOf), U = B.map(join), all = join(U), E = extent(all), eps = E * 0.012, N = parts.length, grp = new Array(N).fill(-1); let G = 0;
-      const touch = (i, j) => { if (!near(U[i], U[j], eps)) return false; for (const a of B[i]) for (const b of B[j]) if (near(a, b, eps)) return true; return false; };
+      const Q = parts.map(copies), B = parts.map((p, i) => Q[i].map((q) => boxOf(p, q))), U = B.map(join), all = join(U), E = extent(all), eps = E * 0.012, N = parts.length, grp = new Array(N).fill(-1); let G = 0;
+      const touch = (i, j) => { if (!near(U[i], U[j], eps)) return false; for (let a = 0; a < B[i].length; a++) for (let b = 0; b < B[j].length; b++) if (near(B[i][a], B[j][b], eps) && near(under(parts[i], Q[i][a], B[i][a], B[j][b]), under(parts[j], Q[j][b], B[j][b], B[i][a]), eps)) return true; return false; };
       for (let i = 0; i < N; i++) if (grp[i] < 0) { const st = [i]; grp[i] = G; while (st.length) { const k = st.pop(); for (let j = 0; j < N; j++) if (grp[j] < 0 && touch(k, j)) { grp[j] = G; st.push(j); } } G++; }
       if (G === 1 && all[1] <= eps) return parts;
       const gs = []; for (let g = 0; g < G; g++) { const ids = []; for (let i = 0; i < N; i++) if (grp[i] === g) ids.push(i); let mass = 0; for (const i of ids) mass += area(parts[i]); gs.push({ ids, mass, box: join(ids.map((i) => U[i])), air: ids.every((i) => parts[i].move && parts[i].move.kind === "bob") }); }
@@ -136,7 +143,7 @@
       const len = (d) => Math.hypot(d[0], d[1], d[2]); let loose = null, best = null;
       for (const g of gs) {
         if (g === main) continue; let d = null, dl = 1e9;
-        for (const i of g.ids) for (const j of ok) { const u = gap(U[i], U[j]); if (Math.hypot(u[0] * 1.4, u[1], u[2] * 1.4) >= dl) continue; for (const a of B[i]) for (const b of B[j]) { const v = gap(a, b), l = Math.hypot(v[0] * 1.4, v[1], v[2] * 1.4); if (l < dl) { dl = l; d = v; } } }
+        for (const i of g.ids) for (const j of ok) { const u = gap(U[i], U[j]); if (Math.hypot(u[0] * 1.4, u[1], u[2] * 1.4) >= dl) continue; for (let a = 0; a < B[i].length; a++) for (let b = 0; b < B[j].length; b++) { const v = gap(under(parts[i], Q[i][a], B[i][a], B[j][b]), under(parts[j], Q[j][b], B[j][b], B[i][a])), l = Math.hypot(v[0] * 1.4, v[1], v[2] * 1.4); if (l < dl) { dl = l; d = v; } } }
         const side = Math.hypot(d[0], d[2]), grounded = g.box[1] <= eps;
         if ((grounded || g.air) && len(d) <= ME * (g.air ? 0.4 : 0.6)) { g.ids.forEach((i) => ok.add(i)); continue; }
         if (g.air || grounded) { const f = 1 - (ME * 0.3) / len(d); d = [d[0] * f, grounded ? 0 : d[1] * f, d[2] * f]; }
@@ -149,8 +156,8 @@
     return parts;
   }
   function loose(r) { // for tests: parts that neither stand nor touch; bobbing ones may hover
-    const B = r.parts.map(boxesOf), E = extent(join(B.map(join))), e = E * 0.013, ok = new Set(); r.parts.forEach((p, i) => { if (join(B[i])[1] <= e) ok.add(i); });
-    for (let more = true; more;) { more = false; for (let i = 0; i < B.length; i++) if (!ok.has(i)) for (const j of ok) if (B[i].some((a) => B[j].some((b) => near(a, b, e)))) { ok.add(i); more = true; break; } } let n = 0; r.parts.forEach((p, i) => { if (!ok.has(i) && !(p.move && p.move.kind === "bob")) { const s = [...B[i]]; n += s.length ? 1 : 0; } }); return n;
+    const P = r.parts, Q = P.map(copies), B = P.map((p, i) => Q[i].map((q) => boxOf(p, q))), E = extent(join(B.map(join))), e = E * 0.013, ok = new Set(); r.parts.forEach((p, i) => { if (join(B[i])[1] <= e) ok.add(i); });
+    for (let more = true; more;) { more = false; for (let i = 0; i < B.length; i++) if (!ok.has(i)) for (const j of ok) if (B[i].some((a, k) => B[j].some((b, l) => near(under(P[i], Q[i][k], a, b), under(P[j], Q[j][l], b, a), e)))) { ok.add(i); more = true; break; } } let n = 0; r.parts.forEach((p, i) => { if (!ok.has(i) && !(p.move && p.move.kind === "bob")) n++; }); return n;
   }
   const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -160,6 +167,10 @@
     const given = raw.parts.slice(0, 200); let parts = given.map(cleanPart).filter(Boolean); if (parts.length < 3 || parts.length < given.length * 0.4) return null;
     if (parts.length > MAX_PARTS) { const keep = new Set(parts.map((p, i) => [area(p), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, MAX_PARTS).map((e) => e[1])); parts = parts.filter((p, i) => keep.has(i)); }
     if (parts.length > 4) { const c = {}; let m = 0; for (const p of parts) { const k = p.at.map((v) => v.toFixed(2)).join(); c[k] = (c[k] || 0) + 1; m = Math.max(m, c[k]); } if (m > parts.length * 0.8) return null; } // a heap: positions were forgotten
+    { // some answers give middles instead of undersides: then nothing stands at 0, but something would if y were its middle
+      const E = extent(join(parts.map((p) => join(boxesOf(p))))) * 0.02, up = (p) => reach(p, -turnOf(p.turn)[3], -turnOf(p.turn)[4], -turnOf(p.turn)[5]), plain = parts.filter((p) => !(p.repeat && p.repeat.axis));
+      if (!parts.some((p) => p.at[1] < E) && plain.some((p) => up(p) > E * 2 && Math.abs(p.at[1] - up(p)) < E * 0.2)) plain.forEach((p) => { p.at[1] -= up(p); });
+    }
     for (let i = 0; i < 4; i++) { // one part must not dwarf all others; ground plates shrink to a plinth
       const U = parts.map((p) => join(boxesOf(p))), ext = U.map(extent), b = ext.indexOf(Math.max(...ext)), rest = extent(join(U.filter((u, j) => j !== b))), flat = parts[b].scale[1] < ext[b] * 0.05 && parts[b].at[1] < rest * 0.1;
       const lim = flat ? 1.7 : 3.5; if (!(rest > 0) || ext[b] <= rest * lim) break; const f = (rest * (flat ? 1.3 : 1.6)) / ext[b], p = parts[b]; p.scale = p.scale.map((v, k) => (flat && k === 1 ? Math.min(v, rest * 0.04) : v * f)); if (p.repeat) p.repeat.step = Array.isArray(p.repeat.step) ? p.repeat.step.map((v) => v * f) : p.repeat.step * f; if (flat) { p.at[0] *= f; p.at[2] *= f; }
@@ -178,7 +189,9 @@
     const size = number(raw.size);
     return { name: plainName(raw.name), size: rnd(clamp(size === null ? 2 : size, 0.5, 6)), parts: parts.map((p) => { const o = { shape: p.shape, at: p.at, turn: p.turn, scale: p.scale, paint: p.paint }; for (const k of ["taper", "sides", "plain", "repeat", "move", "profile"]) if (p[k] !== undefined) o[k] = p[k]; return o; }) };
   }
-  function check(raw) { try { return examine(raw); } catch (e) { return null; } }
+  function check(raw) { // repairs until nothing changes any more, so that a stored recipe comes back from the log exactly as it was
+    try { let r = examine(raw), t = JSON.stringify(r); for (let i = 0; r && i < 6; i++) { const n = examine(r), u = JSON.stringify(n); if (!n || u === t) return n; r = n; t = u; } return r; } catch (e) { return null; }
+  }
 
   // Text of an answer -> data. Only JSON.parse; forgives fences, talk around it, comments, trailing commas and a cut-off end.
   function read(text) {
@@ -306,9 +319,10 @@
   function mesh(recipe, style, detail) { // plain typed arrays, no THREE: {position, normal, color, aLook, aPivot, aAxis, index, moves, bounds, triangles}
     detail = clamp(detail | 0, 0, 2); const D = dress(style), src = recipe.parts, over = 1 + D.over * 0.55, flatK = D.roof === "flat" ? 0.42 : 1;
     // roofs take the people's pitch and overhang; whatever stands on a roof moves with it
-    const U0 = src.map((p) => join(boxesOf(p))), lift = new Float32Array(src.length);
-    const parts = src.map((p, i) => { const b = U0[i]; if (p.paint !== "roof" || p.turn[0] || p.turn[2] || (p.shape !== "cone" && p.shape !== "prism")) return Object.assign({}, p); const nh = p.scale[1] * D.pitch * flatK, dy = nh - p.scale[1]; src.forEach((q, j) => { const c = U0[j]; if (j !== i && c[1] >= b[1] + p.scale[1] * 0.45 && c[0] < b[3] && c[3] > b[0] && c[2] < b[5] && c[5] > b[2]) { const x = (c[0] + c[3]) / 2, z = (c[2] + c[5]) / 2; if (x > b[0] && x < b[3] && z > b[2] && z < b[5]) lift[j] = Math.abs(dy) > Math.abs(lift[j]) ? dy : lift[j]; } }); return Object.assign({}, p, { scale: [p.scale[0] * over, nh, p.scale[2] * over] }); });
+    const U0 = src.map((p) => join(boxesOf(p))), lift = new Float32Array(src.length), root_ = []; // root_: chimneys on a slope grow down into the roof, whatever its curve
+    const parts = src.map((p, i) => { const b = U0[i]; if (p.paint !== "roof" || p.turn[0] || p.turn[2] || (p.shape !== "cone" && p.shape !== "prism")) return Object.assign({}, p); const nh = p.scale[1] * D.pitch * flatK, dy = nh - p.scale[1]; src.forEach((q, j) => { const c = U0[j]; if (j !== i && c[1] > b[1] + 0.02 && c[4] > b[4] - p.scale[1] * 0.5 && c[0] < b[3] && c[3] > b[0] && c[2] < b[5] && c[5] > b[2]) { const x = (c[0] + c[3]) / 2, z = (c[2] + c[5]) / 2; if (x > b[0] && x < b[3] && z > b[2] && z < b[5]) { const yaw = Math.abs(Math.sin(p.turn[1] * DEG)) > 0.7, ox = Math.abs(x - (b[0] + b[3]) / 2) / (b[3] - b[0]), oz = Math.abs(z - (b[2] + b[5]) / 2) / (b[5] - b[2]), off = 2 * (p.shape === "cone" ? Math.max(ox, oz) : yaw ? oz : ox); if (off < 0.12) { if (c[1] >= b[1] + p.scale[1] * 0.45) lift[j] = Math.abs(dy) > Math.abs(lift[j]) ? dy : lift[j]; } else if (["box", "cylinder", "beam"].includes(q.shape) && !q.turn[0] && !q.turn[2]) root_[j] = [dy * (1 - off), Math.min(c[1], b[1] + 0.05)]; } } }); return Object.assign({}, p, { scale: [p.scale[0] * over, nh, p.scale[2] * over] }); });
     parts.forEach((p, i) => { if (lift[i]) { p.at = [p.at[0], p.at[1] + lift[i], p.at[2]]; if (p.move && p.move.around) p.move = Object.assign({}, p.move, { around: [p.move.around[0], p.move.around[1] + lift[i], p.move.around[2]] }); } });
+    parts.forEach((p, i) => { const g = root_[i]; if (!g || p.repeat && p.repeat.kind === "stack") return; const top = p.at[1] + p.scale[1] + g[0], y = Math.min(p.at[1], g[1]); p.scale = [p.scale[0], Math.max(0.05, top - y), p.scale[2]]; p.at = [p.at[0], y, p.at[2]]; });
     if (detail) { const thin = extent(join(U0)) * (detail === 2 ? 0.034 : 0.014); parts.forEach((p) => { if (["beam", "cylinder", "box"].includes(p.shape)) p.scale = [Math.max(p.scale[0], thin), p.scale[1], Math.max(p.scale[2], thin)]; else if (p.shape === "torus") p.scale = [p.scale[0], p.scale[1], Math.max(p.scale[2], thin)]; }); } // masts and spokes must survive the distance
     const C = parts.map(copies), B = parts.map((p, i) => C[i].map((q) => boxOf(p, q))), all = join(B.map(join)), E = extent(all), K = 1 / E, cx = (all[0] + all[3]) / 2, cz = (all[2] + all[5]) / 2;
     const occ = []; parts.forEach((p, i) => { if (["torus", "arch", "sail", "beam", "tree"].includes(p.shape) || (p.move && p.move.kind !== "blink")) return; const f = ["cone", "sphere", "dome", "prism", "lathe"].includes(p.shape) ? 0.7 : 1; B[i].forEach((b, k) => { const mx = (b[0] + b[3]) / 2, mz = (b[2] + b[5]) / 2, hx = ((b[3] - b[0]) / 2) * f, hz = ((b[5] - b[2]) / 2) * f; occ.push({ i, k, x0: mx - hx, x1: mx + hx, y0: b[1], y1: b[4], z0: mz - hz, z1: mz + hz, v: hx * hz * (b[4] - b[1] + 0.5) }); }); }); occ.sort((a, b) => b.v - a.v || a.i - b.i || a.k - b.k); if (occ.length > 18) occ.length = 18;
