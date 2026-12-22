@@ -1,7 +1,8 @@
 // Balance test: plays whole games with every bot and prints what happened.
-//   node test/balance.js                 standard run, about a minute
-//   node test/balance.js --quick | --long
-//   options: --seeds 6 --turns 34 --style farmer,trader --json out.json --threads 8 --nochoice --noswap --nostory
+//   tools/solo.sh node test/balance.js                 standard run (about a minute on a quiet machine with --threads 8)
+//   tools/solo.sh node test/balance.js --quick | --long
+//   tools/solo.sh node test/balance.js --turns 100 --seeds 3 --nochoice --noswap --nostory     3,000 years
+//   options: --seeds 6 --turns 34 --style farmer,trader --json out.json --threads 3 (default; at most all cores but two) --nochoice --noswap --nostory
 //   env: STUBS=1 (harness check only), JSDIR=/path/to/a/changed/copy/of/js
 const { Worker, isMainThread, parentPort } = require("worker_threads"), os = require("os");
 const med = (a) => { a = a.filter((x) => x != null).sort((x, y) => x - y); return a.length ? a[a.length >> 1] : null; }, mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0), pct = (x, n) => (n ? Math.round((100 * x) / n) + "%" : "-"), pad = (s, n) => String(s).padEnd(n), num = (x) => (x == null ? "-" : Math.abs(x) >= 1e6 ? (x / 1e6).toFixed(1) + "M" : Math.abs(x) >= 1e4 ? (x / 1e3).toFixed(0) + "k" : Math.abs(x) >= 10 ? Math.round(x) : +x.toFixed(2));
@@ -17,7 +18,7 @@ function main() {
     if (!has("nostory") && C.source.stories !== "absent") for (const teller of C.TELLERS) { for (const pick of C.PICKS) if (!has("quick") || pick === "random") jobs.push({ kind: "game", set: "story", seed, style: "careful", temper: C.TEMPERS[s % 5], site: s * 3, teller, pick, turns }); if (s < 4 || has("long")) jobs.push({ kind: "scene", seed, style: "careful", temper: C.TEMPERS[s % 5], site: s + 1, teller, pick: "random", turns: 28 }); }
     if (!has("noswap")) for (const style of ["conqueror", "farmer", "trader"]) if (C.styleNames.includes(style)) jobs.push({ kind: "swap", seed, style, temper: C.TEMPERS[s % 5], site: s, turns: 20 });
   }
-  const N = Math.min(jobs.length, +arg("threads", Math.max(1, os.cpus().length - 2))), out = Array(jobs.length), queue = jobs.map((j, i) => i), t0 = Date.now(); let done = 0;
+  const N = Math.min(jobs.length, Math.max(1, os.cpus().length - 2), +arg("threads", Math.min(3, Math.max(1, os.cpus().length - 2)))), out = Array(jobs.length), queue = jobs.map((j, i) => i), t0 = Date.now(); let done = 0;
   for (let n = 0; n < N; n++) { const w = new Worker(__filename); let last = null;
     const feed = () => { if (!queue.length) return w.postMessage(null); let q = queue.findIndex((i) => jobs[i].seed === last); if (q < 0) q = Math.floor((n / N) * queue.length); const i = queue.splice(q, 1)[0]; last = jobs[i].seed; w.postMessage({ i, job: jobs[i] }); }; // a seed stays on one worker as far as possible: worlds are slow to build
     w.on("message", (m) => { if (!m.ready) { out[m.i] = m.r; if (++done === jobs.length) { if (arg("json")) require("fs").writeFileSync(arg("json"), JSON.stringify(out.map((r, i) => ({ job: jobs[i], r })))); report(jobs, out, C, (Date.now() - t0) / 1000); } } feed(); });

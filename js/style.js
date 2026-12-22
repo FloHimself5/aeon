@@ -212,7 +212,7 @@
     return { n, d: b.d, c, glass: S.glass, soot: S.soot, age };
   }
   function great(g) { // temples, halls, towers: the same hand, spoken louder
-    const n = Object.assign({}, g.n), c = Object.assign({}, g.c); n.width *= 1.3; n.height = Math.min(n.height * 1.5, 7); n.pitch *= 1.18; n.core = 0; n.jitter = 0; n.gaps *= 0.8; c.wall = shift(c.wall, 0.064); c.roof = mix(c.roof, c.people, 0.32); return Object.assign({}, g, { n, c });
+    const n = Object.assign({}, g.n), c = Object.assign({}, g.c); n.width *= 1.3; n.height = Math.min(n.height * 1.5, 7); n.pitch *= 1.18; n.core = 0; n.jitter = 0; n.gaps *= 0.8; c.wall = shift(c.wall, 0.064); c.roof = mix(c.roof, shift(c.roof, c.roof[0] > 0.58 ? -0.12 : 0.12, 1.1), 0.9); return Object.assign({}, g, { n, c });
   }
   function express(gene, age) {
     age = clamp(age == null ? 2 : +age || 0, 0, 7); const b = blend(gene), g = grown(b, age), n = g.n, d = g.d, c = g.c, H = {}; for (const k in c) H[k] = hex(c[k]);
@@ -302,7 +302,7 @@
     float on=smoothstep(iD.y,iD.y+.045,sz)*step(.004,sz), ru=step(.01,s.w)*step(iD.y,s.w*.62)*(1.-on)*smoothstep(0.,.3,s.w), core=1.-iD.y;
     float md=smoothstep(.72,.93,tech), ind=smoothstep(.5,.64,tech)*(1.-md), great=step(4.5,kind)*step(kind,6.5), sty=max(great,step(kind,.5)), u0=.0078;
     float co=(h11(seed*53.+1.)<sl.z?sl.y:sl.x)*4.; co+=great>.5?3.:(iD.y<.2&&sl.w>3.5&&r1<.5?2.:step(h11(seed*91.+7.),fract(sl.w)));
-    vec4 S2=st(co,2.),S5=st(co,5.),S6=st(co,6.),S8=st(co,8.); vec3 cv=civ(s1.x), wall=S6.rgb*(.90+.2*r1), rf=mix(S8.rgb,cv,.08)*(.88+.24*r2); float win=1., lift=0., tip=S2.x, tz=S2.y, eh=S2.w, th=1.-.9*step(.5,eh), eave=1.1;
+    vec4 S2=st(co,2.),S5=st(co,5.),S6=st(co,6.),S8=st(co,8.); vec3 wall=S6.rgb*(.90+.2*r1), rf=S8.rgb*(.88+.24*r2); float win=1., lift=0., tip=S2.x, tz=S2.y, eh=S2.w, th=1.-.9*step(.5,eh), eave=1.1;
     float w=u0*S5.x, l=w*S5.y, H=w*S5.z*(1.+S5.w*core*core*(.35+.65*r3)*(.35+sz)), roof=w*S2.z;
     ${near ? "vec4 S0=st(co,0.),S1=st(co,1.),S3=st(co,3.),S4=st(co,4.),S7=st(co,7.),S9=st(co,9.),SA=st(co,10.),SB=st(co,11.); H*=1.+nr*SB.x*(r2-.5)*1.4;" : ""}
     if(sty>.5){ lift=iS.w*H+step(.01,iS.w)*roof*.3; H*=iS.z; w*=iS.y; l*=iS.x; roof*=iS.y; }
@@ -314,6 +314,7 @@
     if(kind==7.){ on=smoothstep(.12,.5,s1.z)*(1.-step(.9,iD.y)); ru=0.; win=0.; w=.0072; l=w; H=.0006; roof=.0078; tip=.03; tz=.03; rf=mix(civ(s2.w),vec3(.95,.88,.74),.25); wall=rf*.6; }
     if(sty<.5){ eh=0.; th=1.; if(kind==2.||kind==4.||kind==0.) { eave=1.; tip=1.; tz=1.; } }
     { float lf=smoothstep(0.,.22,uLife*1.2-.25-iD.y*.45-seed*.2); on*=lf; ru*=lf; }
+    if(kind<.5||great>.5) on*=smoothstep(.13,.22,sz); /* until then render draws a camp */
     float gone=max(on,ru); if(gone<.08) ${HIDE}
     if(ru>on){ H*=.16+.42*r2; roof=0.; w*=.9; win=0.; sty=0.; lift=0.; wall=mix(vec3(.38,.35,.31),vec3(.26,.31,.18),r1); rf=wall; }
     float burn=smoothstep(.6,1.,s1.z)*step(kind,6.5); if(burn>.0&&kind!=1.&&kind!=2.){ float hit=step(.45,r2)*burn; H*=1.-.5*hit; roof*=1.-hit; wall=mix(wall,vec3(.10,.07,.06),burn*.75); rf=mix(rf,vec3(.09,.06,.05),burn*.8); }
@@ -326,7 +327,7 @@
     if(kind==1.&&R<3.5) z*=1.35-.35*y/max(H,1e-6);
     z=mix(z,z1,nx); y=mix(y,y1,nx); d=mix(d,normalize(d)*.54,S0.w*nx); k=R<3.5?0.:R<5.5?1.:R<6.5?1.35:R<7.5?1.7:2.;
     vec2 q=vec2(d.x*l*z.x,d.y*w*z.y+w*S3.y*hf*S3.z*nx*step(4.5,R)); float tw=SB.z*nx*y/max(H+roof,1e-6), ct=cos(tw), sn=sin(tw); q=vec2(q.x*ct-q.y*sn,q.x*sn+q.y*ct);
-    vG=vec4(q.x,y,q.y,H)/(u0*K); vQ=vec4(nr,floor(SB.y+.5),S4.w>.5&&sty>.5?S4.x:0.,SB.w); vT=S7.rgb; vA=vec4(S9.rgb,sty>.5?S8.w:-1.); vE=vec4(S7.w,S6.w,SA.w,S9.w); vM=vec3(S3.w<.5&&S2.w<.5&&sty>.5?1.:0.,great,seed); wall=mix(wall,S6.rgb,0.);` : `k=aK; y=aK<.5?H*position.y:aK<1.5?H+roof*eh:H+roof*th; if(aK>.5) z=aK<1.5?vec2(eave):vec2(tip,tz); if(kind==1.&&aK<.5) z*=1.35-.35*position.y; vec2 q=vec2(d.x*l*z.x,d.y*w*z.y);`}
+    vG=vec4(q.x,y,q.y,H)/(u0*K); vQ=vec4(nr,floor(SB.y+.5),S4.w>.5&&sty>.5?S4.x:0.,SB.w); vT=mix(S7.rgb,civ(s1.x),great*.7); /* the people's colour: only in the trim of great buildings */ vA=vec4(S9.rgb,sty>.5?S8.w:-1.); vE=vec4(S7.w,S6.w,SA.w,S9.w); vM=vec3(S3.w<.5&&S2.w<.5&&sty>.5?1.:0.,great,seed); ` : `k=aK; y=aK<.5?H*position.y:aK<1.5?H+roof*eh:H+roof*th; if(aK>.5) z=aK<1.5?vec2(eave):vec2(tip,tz); if(kind==1.&&aK<.5) z*=1.35-.35*position.y; vec2 q=vec2(d.x*l*z.x,d.y*w*z.y);`}
     vec3 e=east(up), n=cross(up,e); float cr=cos(iD.w), sr=sin(iD.w);
     vec3 bs=iC+(iP-iC)*Kp+e*(q.x*cr-q.y*sr)+n*(q.x*sr+q.y*cr); y+=lift; vec3 p=bs+up*(y-(lift>0.?0.:.0014*K));
     if(uShadow>.5){ float g=max(dot(up,uSun),.14); vec3 t=uSun-up*dot(up,uSun); float tl=length(t); p=bs-t/max(tl,1e-3)*(y*min(tl/g,2.4))+up*.0013; }

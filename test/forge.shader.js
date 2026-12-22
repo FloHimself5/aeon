@@ -35,7 +35,9 @@
   const MODEL_F = `varying vec3 vCol,vPw,vUp,vN,vLook,vQ; varying float vForgeGlow; uniform float uShadow;
   void main(){ if(uShadow>.5){ gl_FragColor=vec4(.03,.02,.05,.42*smoothstep(-.02,.2,dot(vUp,uSun))); return; }
     vec3 N=normalize(vN), V=normalize(uCam-vPw); if(dot(N,V)<-.2) N=-N; float dabs=texture(tN,vQ*vec3(2.1,3.4,2.1)).a, grain=texture(tN,vQ*vec3(9.,5.,9.)).r;
-    vec3 al=vCol*mix(1.,(.80+.26*dabs)*(.88+.22*grain),(1.-vLook.x)*uNear); float day=dayAt(vUp), night=max(1.-smoothstep(-.1,.16,dot(vUp,uSun)),uDark*.9);
+    vec3 al=vCol*mix(1.,(.80+.26*dabs)*(.88+.22*grain),(1.-vLook.x)*uNear);
+    if(vLook.z>1.5&&uNear>.02){ float r=vQ.y*34., w=fwidth(r); al*=mix(1.,(.76+.32*fract(r))*(.88+.22*h21(vec2(floor(r),floor((vQ.x+vQ.z)*22.+.5*mod(floor(r),2.))))),smoothstep(.8,.25,w)*uNear); } // courses on roofs, as on the houses
+    float day=dayAt(vUp), night=max(1.-smoothstep(-.1,.16,dot(vUp,uSun)),uDark*.9);
     vec3 c=lit(al*(1.-.65*vLook.x),N,vUp,cloudSh(vUp),1.); vec3 H=normalize(V+uSun); float fr=pow(1.-max(dot(N,V),0.),3.);
     c+=uSunCol*vLook.y*(1.-vLook.x)*(pow(max(0.,dot(N,H)),40.)*.5+.02*fr)*day; c+=uAtm*uAtm*vLook.y*fr*.12*day; // metal and glass
     c+=mix(vCol,vec3(1.,.5,.16),vLook.y)*vLook.x*vForgeGlow*(.62+.5*max(dot(N,V),0.))*(.8*(1.-vLook.y)+2.2*night); // lamps, and lamplight behind windows

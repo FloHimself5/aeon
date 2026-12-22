@@ -4,9 +4,13 @@
 import { start, AUDIT, contrast, tabs, fps, sleep, slow, OUT, root } from "./qa.lib.mjs"; import { spawn } from "node:child_process"; import fs from "node:fs";
 const arg = (n, d = "") => (process.argv.find((a) => a.startsWith("--" + n + "=")) || "=" + d).split("=").slice(1).join("=");
 const ALL = ["found", "turns", "orders", "talk", "war", "lose", "heir", "save", "away", "second", "frame", "claude", "keys", "speed"], parts = arg("only", ALL.join()).split(",").filter(Boolean);
-if (parts.length > 1) { // one process per part, a few at a time
-  const jobs = +arg("jobs", slow > 2 ? 2 : 3), rest = process.argv.slice(2).filter((a) => !/^--(only|jobs)=/.test(a)), queue = [...parts]; let bad = 0, t0 = Date.now(); const kids = new Set(); process.on("SIGINT", () => { kids.forEach((k) => k.kill("SIGINT")); process.exit(130); });
-  await Promise.all(Array.from({ length: jobs }, async () => { while (queue.length) { const n = queue.shift(), t = Date.now(), r = await new Promise((done) => { const k = spawn(process.execPath, [import.meta.filename, "--only=" + n, ...rest]); kids.add(k); let s = ""; k.stdout.on("data", (d) => (s += d)); k.stderr.on("data", (d) => (s += d)); k.on("exit", (c) => { kids.delete(k); done([c, s]); }); }); if (r[0]) bad++; console.log(`\n== ${n} (${Math.round((Date.now() - t) / 1000)} s) ${r[0] ? "FAILED" : "ok"}\n${r[1].trim()}`); } }));
+const solo = (args, how) => spawn(root + "/tools/solo.sh", [process.execPath, import.meta.filename, ...args], { detached: true, env: { ...process.env, AEON_SLOT: "1", ...(args.includes("--only=speed") ? { SLOTS: "1" } : {}) }, ...how }), end = (k) => { try { process.kill(-k.pid, "SIGTERM"); } catch {} };
+if (parts.length === 1 && !process.env.AEON_SLOT) { // wait for a slot of the machine first; the time limits start once it is ours
+  const k = solo(process.argv.slice(2), { stdio: "inherit" }); for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => end(k)); process.exit(await new Promise((r) => k.on("exit", (c) => r(c ?? 1))));
+}
+if (parts.length > 1) { // one process per part, each with a slot of its own
+  const jobs = +arg("jobs", slow > 2 ? 2 : 3), rest = process.argv.slice(2).filter((a) => !/^--(only|jobs)=/.test(a)), queue = [...parts]; let bad = 0, t0 = Date.now(); const kids = new Set(); for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { kids.forEach(end); process.exit(130); });
+  await Promise.all(Array.from({ length: jobs }, async () => { while (queue.length) { const n = queue.shift(), t = Date.now(), r = await new Promise((done) => { const k = solo(["--only=" + n, ...rest]); kids.add(k); let s = ""; k.stdout.on("data", (d) => (s += d)); k.stderr.on("data", (d) => (s += d)); k.on("exit", (c) => { kids.delete(k); done([c, s]); }); }); if (r[0]) bad++; console.log(`\n== ${n} (${Math.round((Date.now() - t) / 1000)} s) ${r[0] ? "FAILED" : "ok"}\n${r[1].trim()}`); } }));
   console.log(`\n${parts.length} parts, ${bad} with failures, ${Math.round((Date.now() - t0) / 1000)} s`); process.exit(bad ? 1 : 0);
 }
 const part = parts[0], T0 = Date.now(), S = await start({ dir: arg("dir"), entry: arg("entry", arg("dir") ? "index.html" : "play.html") }), SIZE = { desk: { w: 1440, h: 900 }, mid: { w: 700, h: 860 }, phone: { w: 390, h: 844, mobile: true } }, sizes = arg("size", "desk,mid,phone").split(",");

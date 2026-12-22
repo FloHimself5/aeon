@@ -338,7 +338,7 @@
         const ownGlow = code === M_ || code === EDGE ? glow : code === PANE ? 0.55 : 0; let s = t * seedTint * (code === EDGE ? 1.06 : 1);
         if (!ownGlow || code === PANE) { let ao = 1; if (ny < 0.6 && y < 1.3) ao *= 0.7 + 0.3 * clamp(y / 1.3, 0, 1); if (ny < -0.4) ao *= 0.72; if (!mv && inside(x + nx * 0.3, y + ny * 0.3, z + nz * 0.3, i, k)) ao *= 0.72; if (detail < 2 && !mv && ny < 0.5 && inside(x + nx * 0.12, y + 0.42, z + nz * 0.12, i, k)) ao *= 0.8; s *= ao * (1 + 0.075 * Math.sin(x * 1.9 + z * 1.3 + i) * Math.sin(y * 1.7 - z * 1.1 + i * 2.1)); }
         const up = ny * 0.5 + 0.5, w0 = s * (0.86 + 0.2 * up), w1 = s * (0.9 + 0.13 * up), w2 = s * (1 - 0.04 * up); if (ownGlow && code !== PANE) { sc_[j] = col[0] * t; sc_[j + 1] = col[1] * t; sc_[j + 2] = col[2] * t; } else { sc_[j] = Math.min(1, col[0] * w0); sc_[j + 1] = Math.min(1, col[1] * w1); sc_[j + 2] = Math.min(1, col[2] * w2); }
-        sl[j] = ownGlow; sl[j + 1] = code === M_ || code === EDGE ? shine : code === PANE ? 1 : 0; sl[j + 2] = mv ? mv.phase : 0; const f = nv * 4;
+        sl[j] = ownGlow; sl[j + 1] = code === M_ || code === EDGE ? shine : code === PANE ? 1 : 0; sl[j + 2] = mv ? mv.phase : p.paint === "roof" && code === M_ ? 2 : 0; const f = nv * 4;
         if (mv) { sm[f] = (mv.pivot[0] - cx) * K; sm[f + 1] = mv.pivot[1] * K; sm[f + 2] = (mv.pivot[2] - cz) * K; sm[f + 3] = kind; sa[f] = mv.axis[0]; sa[f + 1] = mv.axis[1]; sa[f + 2] = mv.axis[2]; sa[f + 3] = mv.speed; } else { sm[f] = sm[f + 1] = sm[f + 2] = sm[f + 3] = sa[f] = sa[f + 1] = sa[f + 2] = sa[f + 3] = 0; }
       }
       const I = L.i; for (let v = 0; v < I.length; v += 3) { if (q.flip) idx.push(off + I[v], off + I[v + 2], off + I[v + 1]); else idx.push(off + I[v], off + I[v + 1], off + I[v + 2]); }

@@ -8,7 +8,7 @@ const BADTEXT = /undefined|NaN|null|[<>{}]|\[object|  /, clean = (s) => typeof s
   const a = make("det"), b = make("det"); let ra, rb; for (let i = 0; i < 40; i++) { a.next(); b.next(); } assert.equal(J(a.peril), J(b.peril)); assert.equal(J(a.links), J(b.links));
   const back = JSON.parse(J(a.peril)), before = J(a.peril), land = a.land(), l0 = J(land); let p = a.peril, q = back; const w = JSON.parse(l0); w.cities.reverse(); w.civs.reverse();
   for (let i = 0; i < 12; i++) { ra = Hz.step(p, land, A.rng("r" + i)); rb = Hz.step(JSON.parse(J(q)), w, A.rng("r" + i)); assert.equal(J(ra), J(rb)); p = ra.peril; q = rb.peril; }
-  assert.equal(J(a.peril), before); assert.equal(J(land), l0); ok("same input, same output; survives JSON; order of cities does not matter; input unchanged"); }
+  assert.equal(J(a.peril), before); const fz = JSON.parse(before), deep = (o) => { if (o && typeof o === "object") { Object.values(o).forEach(deep); Object.freeze(o); } return o; }; deep(fz); assert.equal(J(Hz.step(fz, land, A.rng("r0"))), J(Hz.step(a.peril, land, A.rng("r0")))); assert.equal(J(fz), before); assert.equal(J(land), l0); ok("same input, same output; survives JSON; order of cities does not matter; input unchanged"); }
 
 { // structure over many worlds: signs, causes, bounds, limits, texts
   let harms = 0, signs = 0, hits = 0, eff = 0, maxPop = 0, texts = new Set();

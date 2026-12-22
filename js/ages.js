@@ -265,11 +265,11 @@
   function techOf(s) { let n = -1; while (n + 1 < 16 && s.known.includes(SPINE[n + 1])) n++; const nx = BY[SPINE[n + 1]]; return n < 0 ? 0 : Math.round((n + (nx ? clamp((s.points[nx.key] || 0) / (nx.cost * 1.6), 0, 0.99) : 0)) * 1000) / 1000; }
 
   // points of learning in one turn
-  const PACE = 3.8, GROWTH = [1, 1, 1.2, 1.5, 1.7, 2.7, 3.6, 3.7]; // later ages ask for more and have more hands, schools and books to give
+  const PACE = 3, GROWTH = [1, 1, 1.2, 1.5, 1.7, 2.7, 3.6, 3.7]; // later ages ask for more and have more hands, schools and books to give
   const effort = (Ages.effort = function (v, known) {
     const j = Object.assign({ farm: 5, craft: 2, mind: 1, faith: 1 }, v.jobs), e = Ages.effects({ inventions: known, off: v.off }), laws = v.laws || [];
-    const minds = 0.55 + 0.26 * Math.pow(Math.max(0, j.mind), 0.75) + 0.05 * j.craft, folk = clamp(Math.pow(Math.max(50, num(v.people, 1000)) / 4000, 0.09), 0.65, 1.5);
-    const calm = 1 - 0.45 * clamp((num(v.unrest, 20) - 25) / 75, 0, 1), fed = 1 - 0.3 * hunger(v), talk = 1 + 0.05 * Math.min(4, trading(v)) + 0.03 * Math.min(4, (v.neighbours || []).length);
+    const minds = 0.55 + 0.26 * Math.pow(Math.max(0, j.mind), 0.75) + 0.05 * j.craft, folk = clamp(Math.pow(Math.max(50, num(v.people, 1000)) / 4000, 0.08), 0.65, 1.35);
+    const calm = 1 - 0.45 * clamp((num(v.unrest, 20) - 25) / 75, 0, 1), fed = 1 - 0.3 * hunger(v), talk = 1 + 0.04 * Math.min(4, trading(v)) + 0.015 * Math.min(4, (v.neighbours || []).length);
     const school = 1 + 0.12 * clamp(built(v, "school") / Math.max(1, (v.cities || []).length), 0, 1) + (laws.includes("schools for all") ? 0.08 : 0) - (laws.includes("closed gates") ? 0.08 : 0);
     let n = 0; const kn = setOf(known); while (n < 15 && kn[SPINE[n + 1]]) n++;
     return PACE * GROWTH[ageOf(n)] * minds * folk * calm * fed * talk * school * (1 + 0.55 * e.learning) * (0.85 + 0.3 * num(v.learning, 0.5));
@@ -395,7 +395,7 @@
   Ages.unit = (key) => UB[key] || null;
 
   const ANSWER = 0.35, DRILL = 7; // how strongly an army leans by itself towards what beats the known enemy, and towards the arm the ruler drills
-  const EDGE = 1.2, RUST = 0.88; // a drilled arm fights better, all others in that army worse. Marked in the force itself, so Realm need not do anything
+  const EDGE = 1.2, RUST = 0.85; // a drilled arm fights better, all others in that army worse. Marked in the force itself, so Realm need not do anything
   Ages.army = function (view) {
     const known = view.inventions || ["fire"], k = setOf(known), can = U.filter((u) => u.from.every((f) => k[f]) && u.wants.every((w) => met(view, w))); if (!can.length) return [{ unit: "bands", share: 1 }];
     const top = Math.max(...can.map((u) => u.age)), h = habitOf(view, known), l = share(view), t = view.temper || "";
@@ -427,11 +427,13 @@
   const fits = (u, land) => land === "sea" ? (u.kind === "sea" ? 1 : u.kind === "land" ? 0.12 : 0.8) : u.kind === "sea" ? (land === "coast" ? 0.7 : 0.08) : 1;
 
   /* side = {count, force, supply, unity, morale, war, mods}; ground = {land, walls 0..1, winter}. The factors multiply to the power. */
+  const era = (force) => { let a = 0, t = 0; for (const f of force || []) if (UB[f.unit]) { a += f.share * UB[f.unit].age; t += f.share; } return t ? a / t : 0; };
   function factors(side, foe, ground, attacking) {
     const g = ground || {}, land = g.land || "plain", w = clamp(num(g.walls, 0), 0, 1), tags = [land].concat(g.winter ? ["winter"] : [], attacking && w > 0.2 ? ["walls"] : []), m = side.mods || {}, fm = foe.mods || {}; let arms = 0, plainly = 0, matched = 0, tot = 0;
     for (const f of side.force || []) { const u = UB[f.unit]; if (!u) continue; const s = f.share * (attacking ? u.attack : u.defence) * (f.drilled === true ? EDGE : f.drilled === false ? RUST : 1), d = edge(u, foe.force, null); tot += f.share; arms += s; plainly += s * d; matched += s * d * ground1(u, tags) * fits(u, land); }
     return {
-      number: Math.pow(Math.max(0, num(side.count, 0)), 0.85), arms: tot ? arms / tot : 1, match: arms ? plainly / arms : 1, land: plainly ? matched / plainly : 1,
+      number: Math.pow(Math.max(0, num(side.count, 0)), 0.85), arms: (tot ? arms / tot : 1) * Math.pow(1.1, clamp(era(side.force) - era(foe.force), 0, 4)), // a gap in time counts for more than the numbers on paper
+      match: arms ? plainly / arms : 1, land: plainly ? matched / plainly : 1,
       supply: 0.35 + 0.65 * clamp(num(side.supply, 1), 0, 1), unity: 0.7 + 0.6 * clamp(num(side.unity, 0.5), 0, 1), morale: 0.7 + 0.6 * clamp(num(side.morale, 0.5), 0, 1), lead: 1 + 0.03 * (clamp(num(side.war, 5), 0, 10) - 5),
       craft: (1 + num(m.army, 0)) * (land === "sea" ? 1 + 0.7 * num(m.sea, 0) : 1), walls: !attacking && w > 0 ? 1 + (0.9 * w * (1 + num(m.wall, 0))) / (1 + num(fm.siege, 0)) : 1
     };

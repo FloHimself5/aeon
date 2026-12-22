@@ -526,7 +526,7 @@
     while (at > 0 && o[at + 2] > o[at - 1]) { for (let k = 0; k < 3; k++) { const s = o[at + k]; o[at + k] = o[at - 3 + k]; o[at - 3 + k] = s; } at -= 3; }
   }
   const EMPTY = [], str = (x) => { if (typeof x === "number") return LINK[x]; const i = x.indexOf("|"); return LINK[+x.slice(0, i)].replace("{from}", x.slice(i + 1)); };
-  function fade(l, keep) { if (!l.length) return l; if (l.length === 3) { const w = l[2] * keep; return w > 0.02 ? [l[0], l[1], w] : EMPTY; } const o = []; for (let k = 0; k < l.length; k += 3) { const w = l[k + 2] * keep; if (w > 0.02) o.push(l[k], l[k + 1], w); } return o.length ? o : EMPTY; }
+  function fade(l, keep) { if (!l.length) return EMPTY; if (l.length === 3) { const w = l[2] * keep; return w > 0.02 ? [l[0], l[1], w] : EMPTY; } const o = []; for (let k = 0; k < l.length; k += 3) { const w = l[k + 2] * keep; if (w > 0.02) o.push(l[k], l[k + 1], w); } return o.length ? o : EMPTY; }
   const fill = (s, c, extra) => s.replace(/\{(\w+)\}/g, (_, k) => (k === "city" ? c.src.name || "the camp" : (extra && extra[k]) || "the next valley"));
 
   function step(old, land, rng) {
