@@ -32,5 +32,5 @@
       events: () => news.splice(0), save: () => ({ setup, seed, S: JSON.parse(JSON.stringify(S)) }), parse(text, cell) { const t = text.toLowerCase(); return /settle|village/.test(t) ? { do: "settle", path: line(near(cell).cell, cell) } : /clear|forest|trees/.test(t) ? { do: "clear", cell } : /granary|walls|market/.test(t) ? { do: "build", what: /granary|walls|market/.exec(t)[0], town: near(cell).id } : null; },
     }; return R;
   }
-  A.Reign = { places, canFound: (w, c) => (w.elev[c] > 0 ? { ok: true } : { ok: false, reason: "The sea puts it out. Choose dry land" }), create, load: (w, s) => create(w, s.seed, s.setup, s.S), stub: true };
+  A.Reign = { parse: (t, r, o) => r.parse(t, o.cell), places, canFound: (w, c) => (w.elev[c] > 0 ? { ok: true } : { ok: false, reason: "The sea puts it out. Choose dry land" }), create, load: (w, s) => create(w, s.seed, s.setup, s.S), stub: true };
 })(typeof window !== "undefined" ? window : globalThis);
