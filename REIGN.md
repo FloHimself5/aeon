@@ -84,3 +84,20 @@ another, and the choice says so in plain words. After the first build: knights, 
 Close up, no house is a box with a lid. js/houses.js (architect) makes real small buildings for each nation, seen from the player's usual distance: composed
 of several volumes, with a base, a body, a roof with depth and an edge, a way in, and signs of the people who live there. Far away the simple mesh stays.
 Bar: a screenshot of any town at close range could be the cover picture of the game. The approved light, colours and calm stay as they are.
+
+## Corrections after the independent review (22 Dec 2026; these override earlier passages)
+1. THE CLOCK IS ONLY A CEILING. Times such as "first conflict within 7 minutes" or "a decision every 2 to 3 minutes" say how much is allowed, never that
+   something must happen. Quarrels and decisions fire from tensions that grow out of true things: a border that touches, a well shared, hunger next door,
+   a broken promise. A ruler who gives, trades and keeps their distance can have peace. If tension is missing, the world is set up with more of it at the
+   start (closer neighbours, scarcer land); nothing is set by a script during play.
+2. SCARCITY FIRST. The four numbers must bind before decisions are written on top. Hands, food, gold and loyalty each run short in every reign at some
+   time, a ruler who does nothing gets into visible trouble within 5 minutes, and clearing, settling and building take something that is missed.
+3. NO SINGLE TRICK WINS. Settling only, building only, giving only, fighting only: each must do clearly worse than a varied reign. New villages strain
+   food, loyalty and the reach of the ruler's word; the limit is felt, not forbidden.
+4. NEVER TWICE is replaced by: what is scarce at this moment makes a decision unique. If a kind of situation returns, it returns openly as an echo and
+   quotes the earlier answer ("Last time you shut the gate. Year 34.").
+5. A CAUSE MUST HAVE BEEN SHOWN. First a sign on the map, then the decision; it may cite only what the player was really shown.
+6. CHANCE IS SPOKEN. The temper of a neighbour's ruler is visible in plain words when you tap them ("proud, short of bread, has not forgotten the ford").
+   Strength and timing of an attack follow from what the scouts can tell. A sign says what it depends on.
+7. Rivals live by the same rules as far as the player can tell. Remaining exceptions (no attack before a certain year, towns that cannot be lost early)
+   are protection for the beginning: written down here, and to be replaced by causes, for instance a rival that is still too weak.
