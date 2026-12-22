@@ -1,0 +1,641 @@
+
+================ moth, player "first" ================
+0:51 y10 
+  ? Lize, sent from Lekhli [lead] at 631
+    You settled Lekhli, and Efithi dug its first well and asks nobody. Lize asks you about everything. The village wants to know whom to follow.
+      - Let Efithi lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Lize lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Efithi simply goes on, and nobody has thanked him.
+1:03 y13   > Let Efithi lead: Efithi is outside with an axe before you finish the sentence. Lize takes the long way home.
+2:12 y27   < Efithi has had a seal cut for Lekhli. It shows a well. It does not show you.
+        because: In the year 13: you let Efithi lead Lekhli.
+3:06 y37 
+  ? Sathesh, Efithi's son [seal] at 631  (year 13: You let Efithi lead Lekhli)
+    You let Efithi rule Lekhli without asking. Sathesh, his son, has written that down as a law and wants your mark under it.
+      - Put your mark on it | + Lekhli will never want to leave you | - your judges stop at its gate
+      - There is one law here | + the same law in every village | - Sathesh goes, with everyone who agrees
+      . They sign it themselves, quite well, in your name.
+3:18 y40   > Put your mark on it: They hang the law above the gate of Lekhli. It rains on it at once, and nobody takes it down.
+4:36 y55   < Two farms that belonged to nobody asked to live under the law of Lekhli. They made it clear that they did not mean yours.
+        because: In the year 40: you let Lekhli rule itself.
+4:54 y59   < No smoke over the bakery of Yengedo. The Yato have begun to look at your granary from the hill.
+        because: null
+5:21 y64   < The herds of Lekhli and Nesinuse arrive at the same spring at the same time. So do their owners.
+        because: You sent 19 people from Nesinuse to settle.
+6:24 y77 
+  ? - [well] at 10021
+    You settled Nesinuse within a day's walk of Lekhli. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Lekhli | + Lekhli can keep twice the cattle | - Nesinuse carries water, and a grudge
+      - It belongs to Nesinuse | + Nesinuse grows, and knows who did it | - Lekhli loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Lekhli is bigger, and comes earlier in the morning.
+6:36 y79   > It belongs to Lekhli: Lekhli builds a trough. Nesinuse turns its cattle around, slowly, so that you can see it.
+7:54 y95   < Somebody filled the spring of Lekhli with stones in the night. Nesinuse is sorry to hear it, and laughs until the dog barks.
+        because: In the year 79: you gave the spring to Lekhli.
+8:30 y102 
+  ? - [grove] at 10006
+    You had two woods cut around Lekhli. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 20 more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Lekhli keeps its dead, and its shelter | - 20 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+8:42 y105   > Plough it: They plough around the first three graves. After that they stop looking down.
+9:42 y117   < The Quiet Field gives the best barley in the land. The old people of Lekhli buy theirs somewhere else.
+        because: In the year 105: you ploughed the wood of the dead.
+12:25 y149   < No smoke over the bakery of Ngiluwo. The Tato have begun to look at your granary from the hill.
+        because: null
+13:09 y158 
+  ? Layambe, who rules the Tato [plenty] at 8245
+    The granary of Skithen is so full that the rats walk upright. In Ngiluwo they are boiling bark. Layambe offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Tato owe you their lives | - more than a third of Skithen's stores, for nothing
+      - It is for our own winters | + three safe winters for Skithen | - the rats, and what Ngiluwo tells its children
+      . Layambe waits three days in the yard, next to the granary.
+13:21 y160   > Grain for the valley: The carts go one way and the settlers another. They meet in the middle, and look at the road.
+14:48 y178   < In Bread Valley the ploughs still turn up fence posts of the Tato. The children there use them as goals.
+        because: In the year 160: you took a valley for grain.
+
+   5 decisions at lead 0:52, seal 3:07, well 6:25, grove 8:31, plenty 13:10 | 8 returns | people 839 food 2.3 gold 5 loyalty 58 | places Efithi's Field, The Free Gate, The Stopped Spring, The Quiet Field, Bread Valley
+
+================ moth, player "last" ================
+0:51 y10 
+  ? Lize, sent from Lekhli [lead] at 631
+    You settled Lekhli, and Efithi dug its first well and asks nobody. Lize asks you about everything. The village wants to know whom to follow.
+      - Let Efithi lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Lize lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Efithi simply goes on, and nobody has thanked him.
+1:03 y13   > Let Lize lead: Lize paces out a granary, exactly as large as the one you have at home. Efithi puts the axe away.
+2:14 y27   < Frost came early to Lekhli. Lize had heard from you not long ago, and dared to bring the harvest in. The frost found empty fields.
+        because: In the year 13: you let Lize lead Lekhli.
+3:33 y43   < No smoke over the bakery of Yengedo. The Yato have begun to look at your granary from the hill.
+        because: null
+4:00 y48   < The herds of Nesinuse and Lekhli arrive at the same spring at the same time. So do their owners.
+        because: You sent 19 people from Nesinuse to settle.
+4:36 y55 
+  ? Ngulawe, who rules the Yato [plenty] at 9986
+    The granary of Nesinuse is so full that the rats walk upright. In Yengedo they are boiling bark. Ngulawe offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Yato owe you their lives | - more than a third of Nesinuse's stores, for nothing
+      - It is for our own winters | + three safe winters for Nesinuse | - the rats, and what Yengedo tells its children
+      . Ngulawe waits three days in the yard, next to the granary.
+4:48 y58   > It is for our own winters: Ngulawe asks for a cup of water, drinks it, and thanks you for exactly that.
+5:41 y68   < The rats of Nesinuse have moved from the full granary into the houses. People sleep with their boots on. The boots get eaten.
+        because: In the year 58: you kept the grain from Yengedo.
+6:42 y81 
+  ? - [well] at 10021
+    You settled Lekhli within a day's walk of Nesinuse. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Nesinuse | + Nesinuse can keep twice the cattle | - Lekhli carries water, and a grudge
+      - It belongs to Lekhli | + Lekhli grows, and knows who did it | - Nesinuse loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Nesinuse is bigger, and comes earlier in the morning.
+6:54 y83   > Cut the rock deeper: Both villages send their strongest. They dig from opposite sides and argue about the middle.
+7:18 y88   < The rock cracked, as people do who are hurried. The spring runs somewhere below now. You can hear it.
+        because: In the year 83: you had the rock cut deeper.
+8:21 y100   < Neither village blames the other for the spring. They blame you, together, every autumn, with a fire and a meal.
+        because: In the year 83: you had the rock cut deeper.
+8:57 y108 
+  ? - [grove] at 1617
+    You had one wood cut around Skithen. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 13 more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Skithen keeps its dead, and its shelter | - 13 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+9:09 y110   > Nobody touches it, ever: They tie a cord around the wood. 13 people tie up their bundles.
+10:18 y124   < The storm came over the hill and stopped at the Winter Wood. Behind it, Skithen lost two hats.
+        because: In the year 110: you kept the Winter Wood.
+
+   4 decisions at lead 0:52, plenty 4:37, well 6:43, grove 8:58 | 7 returns | people 670 food 1.9 gold 8 loyalty 59 | places The Waiting Stone, The Bark Winter, The Deaf Spring, The Winter Wood
+
+================ moth, player "mixed" ================
+0:51 y10 
+  ? Lize, sent from Lekhli [lead] at 631
+    You settled Lekhli, and Efithi dug its first well and asks nobody. Lize asks you about everything. The village wants to know whom to follow.
+      - Let Efithi lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Lize lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Efithi simply goes on, and nobody has thanked him.
+1:03 y13   > Let Lize lead: Lize paces out a granary, exactly as large as the one you have at home. Efithi puts the axe away.
+2:14 y27   < Frost came early to Lekhli. Lize had heard from you not long ago, and dared to bring the harvest in. The frost found empty fields.
+        because: In the year 13: you let Lize lead Lekhli.
+3:33 y43   < No smoke over the bakery of Yengedo. The Yato have begun to look at your granary from the hill.
+        because: null
+4:00 y48   < The herds of Nesinuse and Lekhli arrive at the same spring at the same time. So do their owners.
+        because: You sent 19 people from Nesinuse to settle.
+4:36 y55 
+  ? Ngulawe, who rules the Yato [plenty] at 9986
+    The granary of Nesinuse is so full that the rats walk upright. In Yengedo they are boiling bark. Ngulawe offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Yato owe you their lives | - more than a third of Nesinuse's stores, for nothing
+      - It is for our own winters | + three safe winters for Nesinuse | - the rats, and what Yengedo tells its children
+      . Ngulawe waits three days in the yard, next to the granary.
+4:48 y58   > Send it, and ask nothing: The carts leave in the dark, so that Nesinuse does not count them. Nesinuse counts them.
+6:06 y73   < In Yengedo they name the seventh child after your baker, because nobody could pronounce you. The road there is safe at night.
+        because: In the year 58: you fed Yengedo for nothing.
+6:51 y82 
+  ? - [well] at 10021
+    You settled Lekhli within a day's walk of Nesinuse. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Nesinuse | + Nesinuse can keep twice the cattle | - Lekhli carries water, and a grudge
+      - It belongs to Lekhli | + Lekhli grows, and knows who did it | - Nesinuse loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Nesinuse is bigger, and comes earlier in the morning.
+7:03 y85   > It belongs to Lekhli: Lekhli dances around a hole with water in it. Nesinuse scratches its sign off the stone.
+8:21 y100   < Nesinuse never got the spring, so it dug for eleven years. It has its own water now, and lets nobody from Lekhli drink.
+        because: In the year 85: you gave the spring to Lekhli.
+9:24 y113 
+  ? - [grove] at 417
+    You had two woods cut around Skithen. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 15 more, from the best soil | - the graves, and the last wood against the wind
+      - Nobody touches it, ever | + Skithen keeps its dead, and its shelter | - 15 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+9:36 y115   > Plough it: They plough around the first three graves. After that they stop looking down.
+10:36 y127   < There is no wood left around Skithen. The wind took the soil of the Quiet Field in one afternoon, and it was not quiet.
+        because: In the year 115: you ploughed the wood of the dead.
+12:51 y154   < The mill of Ngiluwo stands still. The Tato have nothing left to put in it.
+        because: null
+
+   4 decisions at lead 0:52, plenty 4:37, well 6:52, grove 9:25 | 7 returns | people 728 food 1.5 gold 13 loyalty 50 | places The Waiting Stone, The Forty Carts, Lekhli Spring, The Quiet Field
+
+================ salt, player "first" ================
+0:51 y10 
+  ? Lifiel, sent from Sovidi [lead] at 2446
+    You settled Sovidi, and Ala dug its first well and asks nobody. Lifiel asks you about everything. The village wants to know whom to follow.
+      - Let Ala lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Lifiel lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Ala simply goes on, and nobody has thanked her.
+1:03 y13   > Let Ala lead: Ala is outside with an axe before you finish the sentence. Lifiel takes the long way home.
+2:12 y27   < Ala has had a seal cut for Sovidi. It shows a well. It does not show you.
+        because: In the year 13: you let Ala lead Sovidi.
+2:57 y36   < No smoke over the bakery of Shamokh. The Krokhamum have begun to look at your granary from the hill.
+        because: null
+3:16 y39   < The mill of Shamokh stands still. The Krokhamum have nothing left to put in it.
+        because: null
+3:42 y45 
+  ? Ferano, Ala's daughter [seal] at 2446  (year 13: You let Ala lead Sovidi)
+    You let Ala rule Sovidi without asking. Ferano, her daughter, has written that down as a law and wants your mark under it.
+      - Put your mark on it | + Sovidi will never want to leave you | - your judges stop at its gate
+      - There is one law here | + the same law in every village | - Ferano goes, with everyone who agrees
+      . They sign it themselves, quite well, in your name.
+3:54 y47   > Put your mark on it: They hang the law above the gate of Sovidi. It rains on it at once, and nobody takes it down.
+5:12 y63   < Two farms that belonged to nobody asked to live under the law of Sovidi. They made it clear that they did not mean yours.
+        because: In the year 47: you let Sovidi rule itself.
+5:41 y68   < The herds of Sovidi and Dilvidi arrive at the same spring at the same time. So do their owners.
+        because: You sent 19 people from Dilvidi to settle.
+6:15 y75 
+  ? - [well] at 2450
+    You settled Dilvidi within a day's walk of Sovidi. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Sovidi | + Sovidi can keep twice the cattle | - Dilvidi carries water, and a grudge
+      - It belongs to Dilvidi | + Dilvidi grows, and knows who did it | - Sovidi loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Sovidi is bigger, and comes earlier in the morning.
+6:27 y78   > It belongs to Sovidi: Sovidi builds a trough. Dilvidi turns its cattle around, slowly, so that you can see it.
+7:45 y93   < Dilvidi never got the spring, so it dug for eleven years. It has its own water now, and lets nobody from Sovidi drink.
+        because: In the year 78: you gave the spring to Sovidi.
+8:03 y97   < No smoke over the bakery of Shamokh. The Krokhamum have begun to look at your granary from the hill.
+        because: null
+8:30 y102 
+  ? - [grove] at 9753
+    You had two woods cut around Dilvidi. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 14 more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Dilvidi keeps its dead, and its shelter | - 14 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+8:42 y105   > Plough it: They plough around the first three graves. After that they stop looking down.
+9:42 y117   < The Quiet Field gives the best barley in the land. The old people of Dilvidi buy theirs somewhere else.
+        because: In the year 105: you ploughed the wood of the dead.
+11:57 y144 
+  ? Seyosi, who rules the Ngasi [river] at 2446
+    Since you had the canal dug, the river reaches Dokeyamo as a line of mud. Seyosi asks for the water every second week, and has brought a jar of the mud.
+      - Every second week | + Dokeyamo lives, and will not forget it | - Sovidi waters only half its fields
+      - The water stays here | + full fields in Sovidi | - Dokeyamo dries out, and knows the reason
+      . The gate stays as it is. Seyosi leaves the jar with you.
+12:09 y146   > Every second week: They build a gate that opens every second week, and a bench for the two people who do not trust each other.
+13:18 y160   < The bench at the water gate is full now. Dokeyamo brings cheese and Sovidi brings opinions. It counts as a market.
+        because: In the year 146: you shared the river.
+13:36 y163   < In Isvidi they no longer count the sacks. They count the handfuls.
+        because: null
+13:54 y167   < No smoke over the bakery of Koyemewu. The Ngasi have begun to look at your granary from the hill.
+        because: null
+14:21 y172 
+  ? 17 people, with a cart [tablets] at 5861
+    When Isvidi went hungry 13 years ago, Siten lent grain and wrote it down. Now 17 people owe him their fields, and stand outside with their beds.
+      - Break the tablets | + the fields go back to those who dig them | - nobody will lend a sack in the next hunger
+      - A debt is a debt | + there will be grain to borrow next time | - 17 people leave their fields
+      . The beds get wet. Siten moves the fences.
+14:33 y175   > Break the tablets: They break the tablets in the square. Siten counts along: not the tablets, the people.
+
+   6 decisions at lead 0:52, seal 3:43, well 6:16, grove 8:31, river 11:58, tablets 14:22 | 11 returns | people 632 food 1.4 gold 9 loyalty 54 | places Ala's Field, Sovidi Spring, The Quiet Field, The Second Week, The Broken Tablets
+
+================ salt, player "last" ================
+0:51 y10 
+  ? Lifiel, sent from Sovidi [lead] at 2446
+    You settled Sovidi, and Ala dug its first well and asks nobody. Lifiel asks you about everything. The village wants to know whom to follow.
+      - Let Ala lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Lifiel lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Ala simply goes on, and nobody has thanked her.
+1:03 y13   > Let Lifiel lead: Lifiel paces out a granary, exactly as large as the one you have at home. Ala puts the axe away.
+2:12 y27   < Frost came early to Sovidi. The harvest stood ready, and Lifiel stood beside it, waiting for a word from you.
+        because: In the year 13: you let Lifiel lead Sovidi.
+2:30 y30   < No smoke over the bakery of Shamokh. The Krokhamum have begun to look at your granary from the hill.
+        because: null
+2:57 y36 
+  ? Korak, who rules the Krokhamum [plenty] at 5861
+    The granary of Dilvidi is so full that the rats walk upright. In Shamokh they are boiling bark. Korak offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Krokhamum owe you their lives | - more than a third of Dilvidi's stores, for nothing
+      - It is for our own winters | + three safe winters for Dilvidi | - the rats, and what Shamokh tells its children
+      . Korak waits three days in the yard, next to the granary.
+3:09 y38   > It is for our own winters: Korak asks for a cup of water, drinks it, and thanks you for exactly that.
+4:01 y48   < The rats of Dilvidi have moved from the full granary into the houses. People sleep with their boots on. The boots get eaten.
+        because: In the year 38: you kept the grain from Shamokh.
+5:12 y63   < The herds of Sovidi and Dilvidi arrive at the same spring at the same time. So do their owners.
+        because: You sent 30 people from Dilvidi to settle.
+6:33 y79   < The herds of Dilvidi and Sovidi arrive at the same spring at the same time. So do their owners.
+        because: You sent 30 people from Dilvidi to settle.
+7:00 y84 
+  ? - [well] at 2450
+    You settled Sovidi within a day's walk of Dilvidi. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Dilvidi | + Dilvidi can keep twice the cattle | - Sovidi carries water, and a grudge
+      - It belongs to Sovidi | + Sovidi grows, and knows who did it | - Dilvidi loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Dilvidi is bigger, and comes earlier in the morning.
+7:12 y87   > Cut the rock deeper: Both villages send their strongest. They dig from opposite sides and argue about the middle.
+7:36 y91   < The rock cracked, as people do who are hurried. The spring runs somewhere below now. You can hear it.
+        because: In the year 87: you had the rock cut deeper.
+8:39 y104   < Neither village blames the other for the spring. They blame you, together, every autumn, with a fire and a meal.
+        because: In the year 87: you had the rock cut deeper.
+9:06 y109 
+  ? Tarokh, who rules the Krokhamum [river] at 9787
+    Since you had the canal dug, the river reaches Shamokh as a line of mud. Tarokh asks for the water every second week, and has brought a jar of the mud.
+      - Every second week | + Shamokh lives, and will not forget it | - Vaferli waters only half its fields
+      - The water stays here | + full fields in Vaferli | - Shamokh dries out, and knows the reason
+      . The gate stays as it is. Tarokh leaves the jar with you.
+9:18 y112   > The water stays here: Tarokh pours the mud on your floor, carefully, and goes home.
+10:09 y122   < Shamokh followed the dry bed upstream, with children and pots. They stand at your canal and ask who needs hands.
+        because: In the year 112: you kept the river.
+
+   4 decisions at lead 0:52, plenty 2:58, well 7:01, river 9:07 | 8 returns | people 626 food 1.7 gold 3 loyalty 50 | places The Waiting Stone, The Deaf Spring, The Mud of Shamokh
+
+================ salt, player "mixed" ================
+0:51 y10 
+  ? Lifiel, sent from Sovidi [lead] at 2446
+    You settled Sovidi, and Ala dug its first well and asks nobody. Lifiel asks you about everything. The village wants to know whom to follow.
+      - Let Ala lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Lifiel lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Ala simply goes on, and nobody has thanked her.
+1:03 y13   > Let Lifiel lead: Lifiel paces out a granary, exactly as large as the one you have at home. Ala puts the axe away.
+2:12 y27   < Frost came early to Sovidi. The harvest stood ready, and Lifiel stood beside it, waiting for a word from you.
+        because: In the year 13: you let Lifiel lead Sovidi.
+2:30 y30   < No smoke over the bakery of Shamokh. The Krokhamum have begun to look at your granary from the hill.
+        because: null
+2:57 y36 
+  ? Korak, who rules the Krokhamum [plenty] at 5861
+    The granary of Dilvidi is so full that the rats walk upright. In Shamokh they are boiling bark. Korak offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Krokhamum owe you their lives | - more than a third of Dilvidi's stores, for nothing
+      - It is for our own winters | + three safe winters for Dilvidi | - the rats, and what Shamokh tells its children
+      . Korak waits three days in the yard, next to the granary.
+3:09 y38   > Grain for the valley: The carts go one way and the settlers another. They meet in the middle, and look at the road.
+4:36 y55   < In Bread Valley the ploughs still turn up fence posts of the Krokhamum. The children there use them as goals.
+        because: In the year 38: you took a valley for grain.
+4:56 y59   < The herds of Dilvidi and Sovidi arrive at the same spring at the same time. So do their owners.
+        because: You sent 15 people from Dilvidi to settle.
+6:16 y75   < The herds of Sovidi and Dilvidi arrive at the same spring at the same time. So do their owners.
+        because: You sent 15 people from Dilvidi to settle.
+6:42 y81 
+  ? - [well] at 2450
+    You settled Dilvidi within a day's walk of Sovidi. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Sovidi | + Sovidi can keep twice the cattle | - Dilvidi carries water, and a grudge
+      - It belongs to Dilvidi | + Dilvidi grows, and knows who did it | - Sovidi loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Sovidi is bigger, and comes earlier in the morning.
+6:54 y83   > It belongs to Dilvidi: Dilvidi dances around a hole with water in it. Sovidi scratches its sign off the stone.
+8:12 y99   < Sovidi never got the spring, so it dug for eleven years. It has its own water now, and lets nobody from Dilvidi drink.
+        because: In the year 83: you gave the spring to Dilvidi.
+9:24 y113 
+  ? - [grove] at 9753
+    You had four woods cut around Dilvidi. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 20 more, from the best soil | - the graves, and the last wood against the wind
+      - Nobody touches it, ever | + Dilvidi keeps its dead, and its shelter | - 20 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+9:36 y115   > Plough it: They plough around the first three graves. After that they stop looking down.
+10:36 y127   < There is no wood left around Dilvidi. The wind took the soil of the Quiet Field in one afternoon, and it was not quiet.
+        because: In the year 115: you ploughed the wood of the dead.
+11:57 y144 
+  ? Seyosi, who rules the Ngasi [river] at 1486
+    Since you had the canal dug, the river reaches Dokeyamo as a line of mud. Seyosi asks for the water every second week, and has brought a jar of the mud.
+      - Every second week | + Dokeyamo lives, and will not forget it | - Dilvidi waters only half its fields
+      - The water stays here | + full fields in Dilvidi | - Dokeyamo dries out, and knows the reason
+      . The gate stays as it is. Seyosi leaves the jar with you.
+12:09 y146   > Every second week: They build a gate that opens every second week, and a bench for the two people who do not trust each other.
+13:18 y160   < The bench at the water gate is full now. Dokeyamo brings cheese and Dilvidi brings opinions. It counts as a market.
+        because: In the year 146: you shared the river.
+14:32 y175   < The mill of Koyemewu stands still. The Ngasi have nothing left to put in it.
+        because: null
+14:57 y180 
+  ? Tomoba, a weaver from Koyemewu [loom] at 5895
+    Koyemewu has eaten its seed. 18 Ngasi stand at the gate of Nader. They have saved a loom and their front door.
+      - Let them in | + 18 hands, and the first weavers | - Nader shares its bread; Seyosi wants them back
+      - Give them land | + a village on the border, and grateful | - foreign laws, right in front of your gate
+      - Send them on | + the bread of Nader stays in Nader | - the Krokhamum get them, and the loom
+      . They sit down by the gate. One morning only the loom is there.
+
+   6 decisions at lead 0:52, plenty 2:58, well 6:43, grove 9:25, river 11:58, loom 14:58 | 9 returns | people 696 food 1.5 gold 11 loyalty 49 | places The Waiting Stone, Bread Valley, Dilvidi Spring, The Quiet Field, The Second Week
+
+================ 42, player "first" ================
+0:51 y10 
+  ? Wexin, sent from Chakchi [lead] at 8326
+    You settled Chakchi, and Awotzin dug its first well and asks nobody. Wexin asks you about everything. The village wants to know whom to follow.
+      - Let Awotzin lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Wexin lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Awotzin simply goes on, and nobody has thanked her.
+1:03 y13   > Let Awotzin lead: Awotzin is outside with an axe before you finish the sentence. Wexin takes the long way home.
+2:12 y27   < Awotzin has had a seal cut for Chakchi. It shows a well. It does not show you.
+        because: In the year 13: you let Awotzin lead Chakchi.
+3:06 y37 
+  ? Matzotz, Awotzin's daughter [seal] at 8326  (year 13: You let Awotzin lead Chakchi)
+    You let Awotzin rule Chakchi without asking. Matzotz, her daughter, has written that down as a law and wants your mark under it.
+      - Put your mark on it | + Chakchi will never want to leave you | - your judges stop at its gate
+      - There is one law here | + the same law in every village | - Matzotz goes, with everyone who agrees
+      . They sign it themselves, quite well, in your name.
+3:18 y40   > Put your mark on it: They hang the law above the gate of Chakchi. It rains on it at once, and nobody takes it down.
+4:36 y55   < Two farms that belonged to nobody asked to live under the law of Chakchi. They made it clear that they did not mean yours.
+        because: In the year 40: you let Chakchi rule itself.
+5:39 y68   < The herds of Chakchi and Naktana arrive at the same spring at the same time. So do their owners.
+        because: You sent 21 people from Naktana to settle.
+6:33 y79 
+  ? - [grove] at 8324
+    You had one wood cut around Chakchi. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 15 more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Chakchi keeps its dead, and its shelter | - 15 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+6:45 y81   > Plough it: They plough around the first three graves. After that they stop looking down.
+7:45 y93   < The Quiet Field gives the best barley in the land. The old people of Chakchi buy theirs somewhere else.
+        because: In the year 81: you ploughed the wood of the dead.
+8:12 y99   < No smoke over the bakery of Lifin. The Kiekhe have begun to look at your granary from the hill.
+        because: null
+8:32 y103   < The herds of Naktana and Chakchi arrive at the same spring at the same time. So do their owners.
+        because: You sent 21 people from Naktana to settle.
+9:33 y115   < The herds of Chakchi and Naktana arrive at the same spring at the same time. So do their owners.
+        because: You sent 21 people from Naktana to settle.
+9:52 y119   < The mill of Lifin stands still. The Kiekhe have nothing left to put in it.
+        because: null
+10:18 y124 
+  ? Imithe, who rules the Kiekhe [plenty] at 8349
+    The granary of Moxko is so full that the rats walk upright. In Lifin they are boiling bark. Imithe offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Kiekhe owe you their lives | - more than a third of Moxko's stores, for nothing
+      - It is for our own winters | + three safe winters for Moxko | - the rats, and what Lifin tells its children
+      . Imithe waits three days in the yard, next to the granary.
+10:30 y126   > Grain for the valley: The carts go one way and the settlers another. They meet in the middle, and look at the road.
+11:57 y144   < In Bread Valley the ploughs still turn up fence posts of the Kiekhe. The children there use them as goals.
+        because: In the year 126: you took a valley for grain.
+12:24 y149 
+  ? - [well] at 146
+    You settled Naktana within a day's walk of Chakchi. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Chakchi | + Chakchi can keep twice the cattle | - Naktana carries water, and a grudge
+      - It belongs to Naktana | + Naktana grows, and knows who did it | - Chakchi loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Chakchi is bigger, and comes earlier in the morning.
+12:36 y151   > It belongs to Chakchi: Chakchi builds a trough. Naktana turns its cattle around, slowly, so that you can see it.
+13:56 y167   < Naktana never got the spring, so it dug for eleven years. It has its own water now, and lets nobody from Chakchi drink.
+        because: In the year 151: you gave the spring to Chakchi.
+
+   5 decisions at lead 0:52, seal 3:07, grove 6:34, plenty 10:19, well 12:25 | 10 returns | people 640 food 1.5 gold 4 loyalty 58 | places Awotzin's Field, The Free Gate, The Quiet Field, Bread Valley, Chakchi Spring
+
+================ 42, player "last" ================
+0:51 y10 
+  ? Wexin, sent from Chakchi [lead] at 8326
+    You settled Chakchi, and Awotzin dug its first well and asks nobody. Wexin asks you about everything. The village wants to know whom to follow.
+      - Let Awotzin lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Wexin lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Awotzin simply goes on, and nobody has thanked her.
+1:03 y13   > Let Wexin lead: Wexin paces out a granary, exactly as large as the one you have at home. Awotzin puts the axe away.
+2:12 y27   < Frost came early to Chakchi. The harvest stood ready, and Wexin stood beside it, waiting for a word from you.
+        because: In the year 13: you let Wexin lead Chakchi.
+4:45 y57   < The herds of Naktana and Chakchi arrive at the same spring at the same time. So do their owners.
+        because: You sent 24 people from Naktana to settle.
+5:30 y66 
+  ? - [well] at 146
+    You settled Chakchi within a day's walk of Naktana. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Naktana | + Naktana can keep twice the cattle | - Chakchi carries water, and a grudge
+      - It belongs to Chakchi | + Chakchi grows, and knows who did it | - Naktana loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Naktana is bigger, and comes earlier in the morning.
+5:42 y69   > Cut the rock deeper: Both villages send their strongest. They dig from opposite sides and argue about the middle.
+6:06 y73   < The rock cracked, as people do who are hurried. The spring runs somewhere below now. You can hear it.
+        because: In the year 69: you had the rock cut deeper.
+7:09 y86   < Neither village blames the other for the spring. They blame you, together, every autumn, with a fire and a meal.
+        because: In the year 69: you had the rock cut deeper.
+7:27 y90   < No smoke over the bakery of Lifin. The Kiekhe have begun to look at your granary from the hill.
+        because: null
+7:54 y95 
+  ? Imithe, who rules the Kiekhe [plenty] at 8349
+    The granary of Chakchi is so full that the rats walk upright. In Lifin they are boiling bark. Imithe offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Kiekhe owe you their lives | - more than a third of Chakchi's stores, for nothing
+      - It is for our own winters | + three safe winters for Chakchi | - the rats, and what Lifin tells its children
+      . Imithe waits three days in the yard, next to the granary.
+8:06 y97   > It is for our own winters: Imithe asks for a cup of water, drinks it, and thanks you for exactly that.
+8:57 y108   < The rats of Chakchi have moved from the full granary into the houses. People sleep with their boots on. The boots get eaten.
+        because: In the year 97: you kept the grain from Lifin.
+10:00 y120   < The mill of Lifin stands still. The Kiekhe have nothing left to put in it.
+        because: null
+10:27 y126 
+  ? - [grove] at 2484
+    You had four woods cut around Naktana. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 21 more, from the best soil | - the graves, and the last wood against the wind
+      - Nobody touches it, ever | + Naktana keeps its dead, and its shelter | - 21 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+10:39 y128   > Nobody touches it, ever: They tie a cord around the wood. 21 people tie up their bundles.
+11:48 y142   < The storm came over the hill and stopped at the Winter Wood. Behind it, Naktana lost two hats.
+        because: In the year 128: you kept the Winter Wood.
+14:21 y172 
+  ? Skithi, a weaver from Lifin [loom] at 8326
+    The Raren have burned the fields of Lifin. 24 Kiekhe stand at the gate of Chakchi. They have saved a loom and their front door.
+      - Let them in | + 24 hands, and the first weavers | - Chakchi shares its bread; Zishesh wants them back
+      - Give them land | + a village on the border, and grateful | - foreign laws, right in front of your gate
+      - Send them on | + the bread of Chakchi stays in Chakchi | - the Raren get them, and the loom
+      . They sit down by the gate. One morning only the loom is there.
+14:33 y175   > Send them on: They pick up the loom, the door and the grandmother. Chakchi watches from the roofs, and does not wave.
+
+   5 decisions at lead 0:52, well 5:31, plenty 7:55, grove 10:28, loom 14:22 | 8 returns | people 570 food 1.4 gold 6 loyalty 63 | places The Deaf Spring, The Bark Winter, The Winter Wood, The Shut Gate
+
+================ 42, player "mixed" ================
+0:51 y10 
+  ? Wexin, sent from Chakchi [lead] at 8326
+    You settled Chakchi, and Awotzin dug its first well and asks nobody. Wexin asks you about everything. The village wants to know whom to follow.
+      - Let Awotzin lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Wexin lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Awotzin simply goes on, and nobody has thanked her.
+1:03 y13   > Let Wexin lead: Wexin paces out a granary, exactly as large as the one you have at home. Awotzin puts the axe away.
+2:12 y27   < Frost came early to Chakchi. The harvest stood ready, and Wexin stood beside it, waiting for a word from you.
+        because: In the year 13: you let Wexin lead Chakchi.
+4:45 y57   < The herds of Naktana and Chakchi arrive at the same spring at the same time. So do their owners.
+        because: You sent 24 people from Naktana to settle.
+5:30 y66 
+  ? - [well] at 146
+    You settled Chakchi within a day's walk of Naktana. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Naktana | + Naktana can keep twice the cattle | - Chakchi carries water, and a grudge
+      - It belongs to Chakchi | + Chakchi grows, and knows who did it | - Naktana loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Naktana is bigger, and comes earlier in the morning.
+5:42 y69   > Cut the rock deeper: Both villages send their strongest. They dig from opposite sides and argue about the middle.
+6:06 y73   < The rock cracked, as people do who are hurried. The spring runs somewhere below now. You can hear it.
+        because: In the year 69: you had the rock cut deeper.
+7:09 y86   < Neither village blames the other for the spring. They blame you, together, every autumn, with a fire and a meal.
+        because: In the year 69: you had the rock cut deeper.
+7:27 y90   < No smoke over the bakery of Lifin. The Kiekhe have begun to look at your granary from the hill.
+        because: null
+7:54 y95 
+  ? Imithe, who rules the Kiekhe [plenty] at 8349
+    The granary of Chakchi is so full that the rats walk upright. In Lifin they are boiling bark. Imithe offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Kiekhe owe you their lives | - more than a third of Chakchi's stores, for nothing
+      - It is for our own winters | + three safe winters for Chakchi | - the rats, and what Lifin tells its children
+      . Imithe waits three days in the yard, next to the granary.
+8:06 y97   > Send it, and ask nothing: The carts leave in the dark, so that Chakchi does not count them. Chakchi counts them.
+9:26 y113   < In Lifin they name the seventh child after your baker, because nobody could pronounce you. The road there is safe at night.
+        because: In the year 97: you fed Lifin for nothing.
+9:42 y117   < The mill of Lifin stands still. The Kiekhe have nothing left to put in it.
+        because: null
+10:09 y122 
+  ? Skithi, a weaver from Lifin [loom] at 8326
+    Lifin has eaten its seed. 24 Kiekhe stand at the gate of Chakchi. They have saved a loom and their front door.
+      - Let them in | + 24 hands, and the first weavers | - Chakchi shares its bread; Zishesh wants them back
+      - Give them land | + a village on the border, and grateful | - foreign laws, right in front of your gate
+      - Send them on | + the bread of Chakchi stays in Chakchi | - the Raren get them, and the loom
+      . They sit down by the gate. One morning only the loom is there.
+10:21 y124   > Send them on: They pick up the loom, the door and the grandmother. Chakchi watches from the roofs, and does not wave.
+11:30 y138   < The Raren sell blue cloth now, the best anywhere. Chakchi pays a high price for it, and knows the pattern from its own gate.
+        because: In the year 124: you sent the weavers away.
+12:15 y147 
+  ? - [grove] at 9905
+    You had four woods cut around Naktana. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 26 more, from the best soil | - the graves, and the last wood against the wind
+      - Nobody touches it, ever | + Naktana keeps its dead, and its shelter | - 26 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+12:27 y150   > Plough it: They plough around the first three graves. After that they stop looking down.
+13:28 y162   < There is no wood left around Naktana. The wind took the soil of the Quiet Field in one afternoon, and it was not quiet.
+        because: In the year 150: you ploughed the wood of the dead.
+
+   5 decisions at lead 0:52, well 5:31, plenty 7:55, loom 10:10, grove 12:16 | 9 returns | people 549 food 1.1 gold 5 loyalty 60 | places The Deaf Spring, The Forty Carts, The Shut Gate, The Quiet Field
+
+================ ember, player "first" ================
+0:51 y10 
+  ? Glatei, sent from Elultuch [lead] at 5317
+    You settled Elultuch, and Roeddai dug its first well and asks nobody. Glatei asks you about everything. The village wants to know whom to follow.
+      - Let Roeddai lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Glatei lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Roeddai simply goes on, and nobody has thanked her.
+1:03 y13   > Let Roeddai lead: Roeddai is outside with an axe before you finish the sentence. Glatei takes the long way home.
+2:12 y27   < Roeddai has had a seal cut for Elultuch. It shows a well. It does not show you.
+        because: In the year 13: you let Roeddai lead Elultuch.
+3:06 y37 
+  ? Meison, Roeddai's son [seal] at 5317  (year 13: You let Roeddai lead Elultuch)
+    You let Roeddai rule Elultuch without asking. Meison, her son, has written that down as a law and wants your mark under it.
+      - Put your mark on it | + Elultuch will never want to leave you | - your judges stop at its gate
+      - There is one law here | + the same law in every village | - Meison goes, with everyone who agrees
+      . They sign it themselves, quite well, in your name.
+3:18 y40   > Put your mark on it: They hang the law above the gate of Elultuch. It rains on it at once, and nobody takes it down.
+4:36 y55   < Two farms that belonged to nobody asked to live under the law of Elultuch. They made it clear that they did not mean yours.
+        because: In the year 40: you let Elultuch rule itself.
+4:54 y59   < The herds of Uddacrus and Elultuch arrive at the same spring at the same time. So do their owners.
+        because: You sent 10 people from Elultuch to settle.
+5:21 y64 
+  ? - [grove] at 344
+    You had one wood cut around Uddacrus. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for 15 more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Uddacrus keeps its dead, and its shelter | - 15 people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+5:33 y67   > Plough it: They plough around the first three graves. After that they stop looking down.
+6:33 y79   < There is no wood left around Uddacrus. The wind took the soil of the Quiet Field in one afternoon, and it was not quiet.
+        because: In the year 67: you ploughed the wood of the dead.
+7:00 y84   < The herds of Elultuch and Uddacrus arrive at the same spring at the same time. So do their owners.
+        because: You sent 10 people from Elultuch to settle.
+7:36 y91 
+  ? - [well] at 5330
+    You settled Uddacrus within a day's walk of Elultuch. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Elultuch | + Elultuch can keep twice the cattle | - Uddacrus carries water, and a grudge
+      - It belongs to Uddacrus | + Uddacrus grows, and knows who did it | - Elultuch loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Elultuch is bigger, and comes earlier in the morning.
+7:48 y94   > It belongs to Elultuch: Elultuch builds a trough. Uddacrus turns its cattle around, slowly, so that you can see it.
+9:06 y109   < Uddacrus never got the spring, so it dug for eleven years. It has its own water now, and lets nobody from Elultuch drink.
+        because: In the year 94: you gave the spring to Elultuch.
+
+   4 decisions at lead 0:52, seal 3:07, grove 5:22, well 7:37 | 6 returns | people 621 food 1.8 gold 5 loyalty 64 | places Roeddai's Field, The Free Gate, The Quiet Field, Elultuch Spring
+
+================ ember, player "last" ================
+0:51 y10 
+  ? Glatei, sent from Elultuch [lead] at 5317
+    You settled Elultuch, and Roeddai dug its first well and asks nobody. Glatei asks you about everything. The village wants to know whom to follow.
+      - Let Roeddai lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Glatei lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Roeddai simply goes on, and nobody has thanked her.
+1:03 y13   > Let Glatei lead: Glatei paces out a granary, exactly as large as the one you have at home. Roeddai puts the axe away.
+2:12 y27   < Frost came early to Elultuch. The harvest stood ready, and Glatei stood beside it, waiting for a word from you.
+        because: In the year 13: you let Glatei lead Elultuch.
+4:18 y52   < The herds of Uddacrus and Elultuch arrive at the same spring at the same time. So do their owners.
+        because: You sent 11 people from Elultuch to settle.
+4:45 y57 
+  ? - [well] at 5392
+    You settled Elultuch within a day's walk of Uddacrus. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Uddacrus | + Uddacrus can keep twice the cattle | - Elultuch carries water, and a grudge
+      - It belongs to Elultuch | + Elultuch grows, and knows who did it | - Uddacrus loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Uddacrus is bigger, and comes earlier in the morning.
+4:57 y60   > Cut the rock deeper: Both villages send their strongest. They dig from opposite sides and argue about the middle.
+5:21 y64   < The rock cracked, as people do who are hurried. The spring runs somewhere below now. You can hear it.
+        because: In the year 60: you had the rock cut deeper.
+6:24 y77   < Neither village blames the other for the spring. They blame you, together, every autumn, with a fire and a meal.
+        because: In the year 60: you had the rock cut deeper.
+6:51 y82 
+  ? - [grove] at 344
+    You had one wood cut around Uddacrus. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for eleven more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Uddacrus keeps its dead, and its shelter | - eleven people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+7:03 y85   > Nobody touches it, ever: They tie a cord around the wood. Eleven people tie up their bundles.
+8:13 y99   < The storm came over the hill and stopped at the Winter Wood. Behind it, Uddacrus lost two hats.
+        because: In the year 85: you kept the Winter Wood.
+
+   3 decisions at lead 0:52, well 4:46, grove 6:52 | 5 returns | people 872 food 2 gold 15 loyalty 53 | places The Waiting Stone, The Deaf Spring, The Winter Wood
+
+================ ember, player "mixed" ================
+0:51 y10 
+  ? Glatei, sent from Elultuch [lead] at 5317
+    You settled Elultuch, and Roeddai dug its first well and asks nobody. Glatei asks you about everything. The village wants to know whom to follow.
+      - Let Roeddai lead | + fields cleared before you think of them | - they get used to deciding without you
+      - Let Glatei lead | + a granary next, and your word is law | - nothing moves there until you say so
+      . Roeddai simply goes on, and nobody has thanked her.
+1:03 y13   > Let Glatei lead: Glatei paces out a granary, exactly as large as the one you have at home. Roeddai puts the axe away.
+2:12 y27   < Frost came early to Elultuch. The harvest stood ready, and Glatei stood beside it, waiting for a word from you.
+        because: In the year 13: you let Glatei lead Elultuch.
+4:18 y52   < The herds of Uddacrus and Elultuch arrive at the same spring at the same time. So do their owners.
+        because: You sent 11 people from Elultuch to settle.
+4:45 y57 
+  ? - [well] at 5392
+    You settled Elultuch within a day's walk of Uddacrus. The one good spring lies between them, and gives water for one herd. Both have cut their sign into the same stone.
+      - It belongs to Uddacrus | + Uddacrus can keep twice the cattle | - Elultuch carries water, and a grudge
+      - It belongs to Elultuch | + Elultuch grows, and knows who did it | - Uddacrus loses its best pasture
+      - Cut the rock deeper | + water for both, if the rock holds | - nobody here has ever mined; it may crack
+      . Uddacrus is bigger, and comes earlier in the morning.
+4:57 y60   > It belongs to Uddacrus: Uddacrus builds a trough. Elultuch turns its cattle around, slowly, so that you can see it.
+6:15 y75   < Elultuch never got the spring, so it dug for eleven years. It has its own water now, and lets nobody from Uddacrus drink.
+        because: In the year 60: you gave the spring to Uddacrus.
+6:51 y82 
+  ? - [grove] at 344
+    You had one wood cut around Uddacrus. The next one shelters the graves of the first winter. The axes are already there.
+      - Plough it | + bread for eleven more, from the best soil | - the graves, and one wood less against the wind
+      - Nobody touches it, ever | + Uddacrus keeps its dead, and its shelter | - eleven people have to find bread elsewhere
+      . The axes start at the edge, politely, and do not stop.
+7:03 y85   > Nobody touches it, ever: They tie a cord around the wood. Eleven people tie up their bundles.
+8:13 y99   < The storm came over the hill and stopped at the Winter Wood. Behind it, Uddacrus lost two hats.
+        because: In the year 85: you kept the Winter Wood.
+14:30 y174   < No smoke over the bakery of Ecafami. The Lallwen have begun to look at your granary from the hill.
+        because: null
+14:57 y180 
+  ? Leichei, who rules the Lallwen [plenty] at 4387
+    The granary of Elultuch is so full that the rats walk upright. In Ecafami they are boiling bark. Leichei offers you the valley between you, for grain.
+      - Grain for the valley | + new land and a village, for ever | - they will know what a loaf cost them
+      - Send it, and ask nothing | + the Lallwen owe you their lives | - more than a third of Elultuch's stores, for nothing
+      - It is for our own winters | + three safe winters for Elultuch | - the rats, and what Ecafami tells its children
+      . Leichei waits three days in the yard, next to the granary.
+
+   4 decisions at lead 0:52, well 4:46, grove 6:52, plenty 14:58 | 5 returns | people 793 food 1.9 gold 9 loyalty 57 | places The Waiting Stone, Uddacrus Spring, The Winter Wood

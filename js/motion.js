@@ -80,7 +80,7 @@
         const p = 3 * i, d = 4 * i, k = hash(D[d + 2], E[d], E[d + 2]); let h = k & (size - 1), e = -1; while (H[h] >= 0) { const j = H[h]; if (key[j] === k && mark[j] !== frame) { e = j; break; } h = (h + 1) & (size - 1); }
         if (e < 0) { if (live >= cap) continue; e = live++; key[e] = k; const x = 8 * e; X.fill(0, x, x + 8); X[x + 3] = first || calm() ? 1 : 0.02; }
         else { const l = F * e, x = 8 * e, dx = P[p] - L[l], dy = P[p + 1] - L[l + 1], dz = P[p + 2] - L[l + 2], m = Math.sqrt(dx * dx + dy * dy + dz * dz), before = X[x + 4]; X[x + 7] = 0;
-          if (m > 0.0011 + before * 2.5) { X[x] -= dx; X[x + 1] -= dy; X[x + 2] -= dz; X[x + 4] = 0; } else X[x + 4] = m; // a leap: stay where you are and walk
+          if (m > 0.0011 + before * 2.5) { X[x] -= dx; X[x + 1] -= dy; X[x + 2] -= dz; } X[x + 4] = m; // a leap: stay where you are and walk; whoever keeps running is not leaping
           const q = Math.sqrt(X[x] * X[x] + X[x + 1] * X[x + 1] + X[x + 2] * X[x + 2]); if (q > far || calm()) { X[x] = X[x + 1] = X[x + 2] = 0; X[x + 3] = calm() ? 1 : 0.02; } else if (q > 0) { const v = walks ? Math.min(q * 5, stride / Math.max(0.35, pace)) + 0.0004 : q * 9, w = Math.max(0, q - v * dt) / q; X[x] *= w; X[x + 1] *= w; X[x + 2] *= w; } }
         mark[e] = frame; const l = F * e, x = 8 * e; for (let c = 0; c < 3; c++) { L[l + c] = P[p + c]; L[l + 3 + c] = Q[p + c]; } for (let c = 0; c < 4; c++) { L[l + 6 + c] = D[d + c]; L[l + 10 + c] = E[d + c]; }
         X[x + 3] += (1 - X[x + 3]) * grow; if (X[x + 3] > 0.995) X[x + 3] = 1; D[d] *= X[x + 3]; const ox = X[x], oy = X[x + 1], oz = X[x + 2], s = ox * ox + oy * oy + oz * oz;
