@@ -1,4 +1,6 @@
 // Aeon ages: inventions, forces, late-age crises and the look of each age. Pure functions on plain JSON, no DOM.
+// Works without menus: call learn() (and spread(), step()) once per 30 years of a people's life, and it finds things by itself, from what it
+// does, owns and suffers. study(), options() and view.drill are only needed where somebody chooses.
 // State per nation: {v, turn, temper, known:[key], when:{key:turn}, points:{key:n}, habit:{branch:0..1}, study, heard:[key],
 // tech, off:{key:turn}, risk:{}, open:[sceneId], rest}
 (function (root) {
@@ -240,8 +242,8 @@
     for (const key of heard || []) if (BY[key] && BY[key].made && !out.includes(BY[key]) && fits(BY[key])) out.push(BY[key]);
     return out;
   }
-  const costOf = (Ages.costOf = (x, v, known) => { // the spine is dearer without its materials, and for a people that knows little else
-    if (x.spine === undefined) return x.cost;
+  const costOf = (Ages.costOf = (x, v, known) => { // practice makes cheap, strangeness dear; the spine is dearer without its materials, and for a people that knows little else
+    if (x.spine === undefined) return Math.round(x.cost * (v && v.habit && v.habit[x.branch] !== undefined ? clamp(1.9 - 1.6 * v.habit[x.branch], 0.7, 1.9) : 1));
     const lack = x.wants.filter((w) => !met(v, w)).length, side = known.length - x.spine, wanted = x.spine * 2;
     return Math.round(x.cost * (1 + 0.35 * lack) * (1 + 0.45 * clamp((wanted - side) / (wanted + 4), 0, 1)));
   });
@@ -265,7 +267,7 @@
   function techOf(s) { let n = -1; while (n + 1 < 16 && s.known.includes(SPINE[n + 1])) n++; const nx = BY[SPINE[n + 1]]; return n < 0 ? 0 : Math.round((n + (nx ? clamp((s.points[nx.key] || 0) / (nx.cost * 1.6), 0, 0.99) : 0)) * 1000) / 1000; }
 
   // points of learning in one turn
-  const PACE = 3, GROWTH = [1, 1, 1.2, 1.5, 1.7, 2.7, 3.6, 3.7]; // later ages ask for more and have more hands, schools and books to give
+  const PACE = 3.3, GROWTH = [1, 1, 1.2, 1.5, 1.7, 2.7, 3.6, 3.7]; // later ages ask for more and have more hands, schools and books to give
   const effort = (Ages.effort = function (v, known) {
     const j = Object.assign({ farm: 5, craft: 2, mind: 1, faith: 1 }, v.jobs), e = Ages.effects({ inventions: known, off: v.off }), laws = v.laws || [];
     const minds = 0.55 + 0.26 * Math.pow(Math.max(0, j.mind), 0.75) + 0.05 * j.craft, folk = clamp(Math.pow(Math.max(50, num(v.people, 1000)) / 4000, 0.08), 0.65, 1.35);
@@ -284,7 +286,7 @@
     const s = copy(state); s.turn = num(view.turn, s.turn + 1); const v = Object.assign({}, view, { inventions: s.known, off: s.off }); if (!v.temper) v.temper = s.temper;
     for (const k in s.off) if (s.off[k] <= s.turn) delete s.off[k];
     const now = practice(v, s.known); for (const b in now) s.habit[b] = Math.round((s.habit[b] === undefined ? now[b] : s.habit[b] + 0.12 * (now[b] - s.habit[b])) * 1e4) / 1e4;
-    const can = open(s.known, v, s.heard), pts = effort(v, s.known) * rng.range(0.8, 1.2), found = [];
+    v.habit = s.habit; const can = open(s.known, v, s.heard), pts = effort(v, s.known) * rng.range(0.8, 1.2), found = [];
     const next = can.find((x) => x.spine !== undefined), side = can.filter((x) => x.spine === undefined), aim = can.find((x) => x.key === s.study);
     if (s.study && !aim) s.study = null; const stuck = blocked(s.known);
     const put = (x, p) => { if (x) s.points[x.key] = (s.points[x.key] || 0) + p; };
@@ -316,9 +318,9 @@
   // from = {known, name?, key?}. The numbers above are shares of the whole work. A people can take in only so much at once: the second contact
   // of a turn brings half, the third a third (gifts and spies always bring all). So Realm may call this for every partner and turn.
   Ages.spread = function (state, from, how, view, rng) {
-    const s = copy(state), h = HOW[how] || HOW.trade, k = setOf(from.known), v = Object.assign({}, view, { inventions: s.known });
+    const s = copy(state), h = HOW[how] || HOW.trade, k = setOf(from.known), v = Object.assign({}, view, { inventions: s.known, habit: s.habit });
     const can = open(s.known, v, (from.known || []).concat(s.heard || [])).filter((x) => k[x.key]); if (!can.length) return { state: s, found: [], key: null, text: "" };
-    const x = can.find((q) => q.key === from.key) || can.map((q) => [q, ((q.spine !== undefined ? 0.8 : 0.3) + pull(q, v, s.habit)) * rng.range(0.5, 1.5)]).sort((a, b) => b[1] - a[1])[0][0];
+    const x = can.find((q) => q.key === from.key) || can.map((q) => [q, (q.spine !== undefined ? 0.7 : pull(q, v, s.habit)) * rng.range(0.5, 1.5)]).sort((a, b) => b[1] - a[1])[0][0];
     if (x.made && !(s.heard || []).includes(x.key)) s.heard = (s.heard || []).concat(x.key);
     const now = num(view.turn, s.turn), nth = how === "gift" || how === "spy" ? 1 : (s.met = s.met && s.met[0] === now ? [now, s.met[1] + 1] : [now, 1])[1];
     const c = costOf(x, v, s.known), found = []; s.points[x.key] = Math.round(((s.points[x.key] || 0) + (c * h[0] * rng.range(0.7, 1.3)) / nth) * 100) / 100;
@@ -342,7 +344,7 @@
     sky: [() => false, "", "Several young people have been jumping off roofs."]
   };
   Ages.options = function (view) {
-    const known = view.inventions || ["fire"], v = Object.assign({}, view, { inventions: known }), can = open(known, v, view.heard), habit = habitOf(view, known);
+    const known = view.inventions || ["fire"], habit = habitOf(view, known), v = Object.assign({}, view, { inventions: known, habit }), can = open(known, v, view.heard);
     const next = can.find((x) => x.spine !== undefined), side = can.filter((x) => x.spine === undefined).map((x) => [x, pull(x, v, habit)]).sort((a, b) => b[1] - a[1] || (a[0].key < b[0].key ? -1 : 1));
     const stuck = blocked(known), key = stuck && side.find(([x]) => stuck.any.includes(x.key)), pick = next ? [next] : key ? [key[0]] : [], used = key ? { [key[0].branch]: 1 } : {};
     for (const [x] of side) if (pick.length < 4 && !used[x.branch]) { used[x.branch] = 1; pick.push(x); }
@@ -371,12 +373,12 @@
   F("crossbows", "Crossbow companies", "land", "shot", 2, "crossbow", "", 4.2, 4.3, 1, 0.8, 0.6, "foot shot", "heavy pike line city", "loose horse", "A week's training and a long memory.");
   F("pikes", "Pike squares", "land", "foot", 2, "pikes", "", 4, 5, 1, 0.8, 0.6, "foot line pike", "horse plain", "shot gun engine mountain forest", "A hedge that walks. It has one good side, and it needs a year of drill to have four.");
   F("towers", "Siege towers", "land", "engine", 2, "siegecraft", "", 5, 1.8, 1, 1.8, 0.9, "engine", "walls city", "horse loose hill marsh", "Worth ten thousand men at a wall, and nothing on the way there.");
-  F("musketeers", "Musketeers", "land", "shot", 3, "muskets", "", 6.2, 5, 1, 1.1, 0.9, "foot shot gun", "pike line heavy", "horse loose winter marsh", "They fire once a minute and look brave in between.");
+  F("musketeers", "Musketeers", "land", "shot", 3, "muskets", "", 6.2, 4.7, 1, 1.1, 0.9, "foot shot gun", "pike line heavy", "horse loose winter marsh", "They fire once a minute and look brave in between.");
   F("cannon", "Field cannon", "land", "engine", 3, "cannon", "iron|copper", 7.4, 4.2, 1, 2, 1.4, "engine gun", "walls line city plain", "horse loose hill marsh", "The last argument, and a heavy one to pull through mud.");
   F("flyguns", "Horse artillery", "land", "horse", 3, "horseguns", "horses", 7.2, 4.6, 3, 1.7, 1.6, "horse engine gun", "line plain engine", "forest mountain loose city", "The guns arrive before the news of them.");
   F("frigates", "Frigates", "sea", "sea", 3, "gundecks", "", 7, 6.2, 3, 1.4, 1.5, "ship gunship", "ram loose coast", "steamship undersea", "Fast enough to choose their fights, and paid to choose well.");
   F("rifles", "Rifle companies", "land", "foot", 4, "rifling", "", 7, 6.6, 2, 1, 1, "foot shot gun loose", "horse hill forest", "dugin armoured air engine", "They have learned to lie down, which older officers find undignified.");
-  F("railfoot", "Rail-borne infantry", "land", "foot", 4, "railways rifling", "", 8.8, 7.4, 4, 0.6, 1.2, "foot gun line", "plain city loose", "mountain desert marsh air", "Forty thousand by Thursday, with soup. Beyond the last station they are only people walking.");
+  F("railfoot", "Rail-borne infantry", "land", "foot", 4, "railways rifling", "", 8.4, 7, 4, 0.6, 1.2, "foot gun line", "plain city loose", "mountain desert marsh air engine", "Forty thousand by Thursday, with soup. Beyond the last station they are only people walking.");
   F("ironclads", "Ironclads", "sea", "sea", 4, "ironclads", "iron", 10, 10, 2, 2, 2, "ship gunship steamship", "ram coast loose", "undersea air", "Slow, blind, and unbothered by cannon.");
   F("dugin", "Dug-in guns", "land", "engine", 5, "rifling electricity", "", 7, 12, 1, 1.4, 1.3, "foot gun dugin line", "foot horse plain", "armoured air engine", "Nobody comes across that field. Nobody leaves it either.");
   F("armour", "Armoured columns", "land", "engine", 5, "armour", "iron", 14, 9.5, 4, 2.4, 2.3, "engine armoured", "dugin gun plain desert", "mountain city marsh rocket forest", "They go through anything, as long as the fuel keeps up.");
@@ -395,7 +397,7 @@
   Ages.unit = (key) => UB[key] || null;
 
   const ANSWER = 0.35, DRILL = 7; // how strongly an army leans by itself towards what beats the known enemy, and towards the arm the ruler drills
-  const EDGE = 1.2, RUST = 0.85; // a drilled arm fights better, all others in that army worse. Marked in the force itself, so Realm need not do anything
+  const EDGE = 1.12, RUST = 0.85; // a drilled arm fights better, all others in that army worse. Marked in the force itself, so Realm need not do anything
   Ages.army = function (view) {
     const known = view.inventions || ["fire"], k = setOf(known), can = U.filter((u) => u.from.every((f) => k[f]) && u.wants.every((w) => met(view, w))); if (!can.length) return [{ unit: "bands", share: 1 }];
     const top = Math.max(...can.map((u) => u.age)), h = habitOf(view, known), l = share(view), t = view.temper || "";
@@ -405,12 +407,13 @@
       w *= u.arm === "horse" ? 0.1 + 2.4 * (h.horse || 0) : u.arm === "sea" ? 0.1 + 1.7 * (h.sea || 0) : u.arm === "engine" ? 0.35 + 0.6 * (h.metal || 0) : u.arm === "air" ? 0.6 + 0.8 * (h.sky || 0) : 0.9;
       if (u.good.includes("mountain")) w *= 0.7 + 1.6 * (l.mountain + l.hill * 0.6); if (u.bad.includes("mountain")) w *= 1 - 0.55 * clamp(l.mountain + l.hill * 0.5, 0, 1); if (u.good.includes("plain")) w *= 0.85 + 0.4 * l.plain;
       if (t === "warlike" && (u.arm === "engine" || u.tags.includes("heavy"))) w *= 1.25; if (t === "seafaring" && u.arm === "sea") w *= 1.35;
-      w *= Math.pow(0.42, Math.max(0, top - u.age)); if (view.drill && view.drill === u.arm) w *= DRILL;
+      w *= Math.pow(0.5, Math.max(0, top - u.age)); if (view.drill && view.drill === u.arm) w *= DRILL;
       for (const n of foes) w *= 1 + ANSWER * (edge(u, n.force, null) - 1);
       return [u, w];
     }).sort((a, b) => b[1] - a[1] || (a[0].key < b[0].key ? -1 : 1));
     // some feet on the ground, always; five kinds at most
     const five = ranked.slice(0, 5), foot = ranked.find((r) => r[0].kind === "land"); if (foot && !five.some((r) => r[0].kind === "land")) five[five.length - 1] = foot;
+    if (five.length > 1) five[0][1] = Math.min(five[0][1], (view.drill === five[0][0].arm ? 4 : 1.6) * five.slice(1).reduce((n, r) => n + r[1], 0)); // no army is made of one thing
     const sum = (q) => q.reduce((n, r) => n + r[1], 0) || 1, tot = sum(five), keep = five.filter((r) => r[1] / tot >= 0.05), all = sum(keep);
     const out = keep.map((r) => ({ unit: r[0].key, share: Math.round((r[1] / all) * 100) / 100, ...(view.drill ? { drilled: r[0].arm === view.drill } : {}) })); out[0].share = Math.round((out[0].share + 1 - out.reduce((n, f) => n + f.share, 0)) * 100) / 100;
     return out;

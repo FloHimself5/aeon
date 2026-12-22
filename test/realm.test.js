@@ -22,6 +22,9 @@ for (let s = 0; s < SEEDS; s++) {
     if (t === 40) { mid = print(h, R.now); midAt = R.now; forked = R.fork(); }
   }
   firsts.push(met); if (mid) ok(print(h, midAt) === mid, seed + " the past changed"); if (forked) ok(print(forked.history, midAt) === mid, seed + " fork differs");
+  if (s === 0) { // a save that no longer fits must say so, at the right turn
+    const b = JSON.parse(JSON.stringify(R.save())); b.log = b.log.slice(0, 20); b.log[12].mark = "changed"; const err = (f) => { try { f(); return null; } catch (e) { return e; } }, e1 = err(() => Rm.load(w, b)), e2 = err(() => Rm.load(w, { v: 1, seed, setup, log: b.log })), e3 = err(() => Rm.load(w, { v: 9 })); ok(e1 && e1.code === "rules" && e1.turn === 12, "a changed world was not noticed"); ok(e2 && e2.code === "rules" && e3 && e3.code === "unreadable", "old or broken saves"); ok(Rm.load(w, b, { until: 12 }).turn === 12, "load until");
+  }
   const save = JSON.parse(JSON.stringify(R.save())), t1 = (process.cpuUsage().user / 1000), L = Rm.load(w, save); slow.load = Math.max(slow.load, (process.cpuUsage().user / 1000) - t1); slow.save = Math.max(slow.save, JSON.stringify(save).length); ok(print(L.history, L.now) === print(h, R.now) && JSON.stringify(Object.assign(L.view(0), { lang: 0 })) === JSON.stringify(Object.assign(R.view(0), { lang: 0 })), seed + " replay differs");
   const v = R.view(0); ends.push(v.cities.length); if (process.env.V) console.log(seed, "met", met, "turn", R.turn, "people", v.people, "tech", v.tech, "cities", v.cities.length, "exile", !!v.exile, "over", R.over && R.over.kind, "| wars", h.wars.length, "battles", h.wars.reduce((m, q) => m + q.battles.length, 0), "civs", h.civs.length, "alive", h.civs.filter((c) => h.civStats(c.id, R.now).cells > 0).length);
 }

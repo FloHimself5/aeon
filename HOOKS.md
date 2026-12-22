@@ -138,3 +138,10 @@ from now on: a later version must either load them or say plainly that an old re
 ## Heavy commands: tools/solo.sh (binding for everybody)
 The user plays on this machine. Every browser test, screenshot run and simulation over 5 seconds goes through `tools/solo.sh <command...>`: at
 most 3 run at once, at low priority. For measuring times: `SLOTS=1 tools/solo.sh ...`. One browser per run, several pages in it. Close what you start.
+
+## Building shaders of js/style.js (finished; nothing to copy)
+`AEON.Style.GLSL.vertex(near)`, `.fragment(near)`, `.mesh()` -> {position, aR, index} (detailed: 72 vertices, 118 triangles). Simple mesh = render's own box and
+roof with aK; shadows = vertex(false) with uShadow = 1. Expects HEAD, CLOUD, civ(), east(), cs() with 5 rows, tN, uShadow, uYear, uCity, uNear, tStyle.
+New attribute in both: iS vec4 = (length, width, height, lift): [h.scale[0]*h.size, h.scale[1]*h.size, h.scale[2]*(h.kind ? h.size : 1),
+h.lift*(h.kind ? h.size : 1)] for a layout house h, else 1,1,1,0. Row 4 .x of tCity may be eased 0..1 over half a second. Wiring: build() and set() in
+test/style.html. The people's colour appears only in trim of great buildings, cloth and banners.

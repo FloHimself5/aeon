@@ -21,7 +21,7 @@
 (function (root) {
   const A = (root.AEON = root.AEON || {});
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), c01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-  const PER_TURN = 3, KEEP = 600, HI = 0.5, LO = 0.28;
+  const PER_TURN = 3, KEEP = 600, HI = 0.5, LO = 0.28, FAINT = 0.12; // below FAINT nobody asks where a thing came from
 
   // ---- quantities: share lost per tick, then title and text for the moment the quantity becomes plain to see -----------------
   const QUANT = {
@@ -584,22 +584,22 @@
 
     // --- the rules, all from the old values --------------------------------------------------------------------------------------
     const D = C.map((c) => {
-      const d = new Float64Array(NQ), q = c.q, hit = [];
+      const d = new Float64Array(NQ), q = c.q, hit = []; let alert = false; for (const k in c.warn) { alert = true; break; } // relief matters only while a sign is open
       for (let i = 0; i < NR; i++) {
         const m = RM[i], z = RS[i]; let v, n = null;
         if (m === 0) v = q[z]; else if (m === 1) v = c.f[z];
         else { if (!c.nb.length) continue; v = 0; for (const o of c.nb) if (o.q[z] > v) { v = o.q[z]; n = o; } if (v < 0.12) continue; v *= c.f[FI.closed] ? 0.25 : c.f[FI.open] ? 1.25 : 1; }
         if (v <= 0.03) continue;
         const g = RG[i], a = RK[i] * v * (g ? g(c) : 1); if (!a) continue;
-        d[RD[i]] += a; if (stat) stat("rule", R[i].id); if (a > RT[i] || (a < -RT[i] && RISKY[RD[i]])) hit.push(R[i], a, n, m === 1 ? -z - 1 : srcOf(n || c, z));
+        d[RD[i]] += a; if (stat) stat("rule", R[i].id); if (a > RT[i] || (alert && a < -RT[i] && RISKY[RD[i]])) hit.push(R[i], a, n, m === 1 ? -z - 1 : srcOf(n || c, z));
       }
       return { d, hit };
     });
     C.forEach((c, ci) => { // apply, and remember who pushed
       const { d, hit } = D[ci];
-      for (let i = 0; i < NQ; i++) { const keep = 1 - DEC[i], v = c01(c.q[i] * keep + d[i]); c.q[i] = v < 0.001 ? 0 : v; c.up[i] = fade(c.up[i], keep); c.dn[i] = fade(c.dn[i], keep); }
+      for (let i = 0; i < NQ; i++) { const keep = 1 - DEC[i], v = c01(c.q[i] * keep + d[i]); c.q[i] = v < 0.001 ? 0 : v; c.up[i] = v < FAINT ? EMPTY : fade(c.up[i], keep); c.dn[i] = fade(c.dn[i], keep); }
       for (let h = 0; h < hit.length; h += 4) {
-        const r = hit[h], a = hit[h + 1], n = hit[h + 2], o = a > 0 ? c.up : c.dn; let src = hit[h + 3]; if (!src) continue;
+        const r = hit[h], a = hit[h + 1], n = hit[h + 2], o = a > 0 ? c.up : c.dn; if (a > 0 && c.q[r.d] < FAINT) continue; let src = hit[h + 3]; if (!src) continue;
         if (n && src < 0) src = factNode(n, -src - 1); // a neighbour's decision must become a happening, or it would be read as ours
         feed(o, r.d, src, n ? r.n + "|" + (n.src.name || "the next valley") : r.n, Math.abs(a));
       }

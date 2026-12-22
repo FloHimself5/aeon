@@ -1,6 +1,7 @@
-// node test/ages.histories.js [seeds]: a tiny realm around js/ages.js. Six nations, 330 turns: growth, trade, spies, wars, crises, drill.
+// node test/ages.histories.js [seeds] [study]: a tiny realm around js/ages.js. Six nations, 330 turns: growth, trade, spies, wars, crises, drill.
 // The economy is deliberately plain; it only has to feed Ages what Realm will feed it.
-const { G, A, FIX, R } = require("./ages.test.js"), N = +process.argv[2] || 12, med = (l) => l.slice().sort((a, b) => a - b)[l.length >> 1], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const { G, A, FIX, R } = require("./ages.test.js"), N = +process.argv[2] || 12, STUDY = process.argv.includes("study"), // study: somebody chooses from Ages.options; without it peoples follow their habits
+   med = (l) => l.slice().sort((a, b) => a - b)[l.length >> 1], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const PEOPLES = [["horse", FIX.horse], ["harbour", FIX.harbour], ["mountain", FIX.mountain],
   ["river", { temper: "inventive", land: { river: 0.4, plain: 0.4, coast: 0.05, hill: 0.1, forest: 0.1, mountain: 0, desert: 0, cold: 0 }, resources: R("copper", "timber"), jobs: { farm: 5, craft: 2, army: 0.5, mind: 2, faith: 0.5 } }],
   ["forest", { temper: "devout", land: { forest: 0.7, river: 0.1, hill: 0.1, plain: 0.05, cold: 0.3, coast: 0, mountain: 0, desert: 0 }, resources: R("timber", "iron"), jobs: { farm: 5, craft: 1.5, army: 1, mind: 1, faith: 1.5 } }],
@@ -13,7 +14,7 @@ function world(seed, turns) {
     const view = (x, know) => ({ civ: x.i, name: x.name, turn: t, people: x.pop, grain: x.pop / 2, gold: x.gold, harvest: x.pop * (x.fed || 1.05), need: x.pop, unrest: x.unrest, unity: x.unity, learning: 0.5, army: x.army || x.pop * 0.03 * x.f.jobs.army, laws: [], classes: { poor: { share: 0.3, mood: 0 } }, temper: x.f.temper, land: x.f.land, resources: x.f.resources, jobs: x.f.jobs,
       cities: Array.from({ length: 1 + Math.min(8, t >> 5) }, (_, q) => ({ id: q, name: x.name + q, pop: x.pop / (3 + q) })), built: Array.from({ length: Math.min(6, t / 45) }, () => ({ city: 0, what: x.f.land.coast > 0.1 ? "harbour" : "school" })), inventions: x.s.known, habit: x.s.habit, off: x.s.off, heard: x.s.heard,
       neighbours: t < 4 ? [] : X.filter((y) => y !== x && Math.min((x.i - y.i + 6) % 6, (y.i - x.i + 6) % 6) < 3).map((y) => ({ civ: y.i, name: y.name, trust: 45, fear: 30, tech: y.s.tech, war: x.war === y.i ? 1 : null, treaties: t > 30 && x.war !== y.i ? ["trade"] : [], force: know ? y.force : undefined })) });
-    for (const x of X) { const r = A.rng([seed, t, x.i].join(":")), t0 = process.cpuUsage().user; let v = view(x, true); if (!x.s.study) { const o = G.options(v); if (o.length) x.s = G.study(x.s, r.pick(o).key, v).state; else x.full = x.full || t; }
+    for (const x of X) { const r = A.rng([seed, t, x.i].join(":")), t0 = process.cpuUsage().user; let v = view(x, true); if (STUDY && !x.s.study) { const o = G.options(v); if (o.length) x.s = G.study(x.s, r.pick(o).key, v).state; else x.full = x.full || t; }
       const l = G.learn(x.s, v, r); x.s = l.state; const c = G.step(x.s, v, r); x.s = c.state; let fx = c.effects; x.breaks += c.links.filter((q) => q.broke).length;
       for (const z of c.scenes) { x.crises++; const y = G.choose(x.s, z.id, r.pick(z.choices).id, v, r); x.s = y.state; fx = fx.concat(y.effects); }
       const e = G.effects({ inventions: x.s.known, off: x.s.off }); x.e = e; x.force = G.army(view(x, true)); ms += (process.cpuUsage().user - t0) / 1e3; calls++;

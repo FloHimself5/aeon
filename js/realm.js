@@ -4,6 +4,7 @@
 (function (root) {
   const A = (root.AEON = root.AEON || {});
   const clamp = (x, a, b) => (x < a ? a : x > b ? b : x), sum = (l, f) => l.reduce((m, v) => m + f(v), 0), r1 = (v) => Math.round(v * 10) / 10, r2 = (v) => Math.round(v * 100) / 100;
+  const RULES = 2; // raise it when a change makes old orders lead to another world; load() also notices by itself, from the marks in the log
   const TICKS = 3, TEMPERS = ["warlike", "seafaring", "devout", "inventive", "mercantile"], JOBS = ["farm", "craft", "army", "mind", "faith"], CLASSES = ["land", "craft", "court", "poor"];
   const LAWS = ["open gates", "closed gates", "land reform", "old privileges", "levy", "free guilds", "temple tithe", "schools for all"], CLASH = { "open gates": "closed gates", "closed gates": "open gates", "land reform": "old privileges", "old privileges": "land reform" };
   const BUILD = { granary: 9, walls: 14, temple: 12, market: 16, harbour: 16, school: 18, wonder: 60 }, TREATIES = ["trade", "passage", "defence", "nonaggression"];
@@ -437,10 +438,11 @@
     function submit(orders) {
       const seen = {}, x = X[player]; let gold = 0; mine = []; return (Array.isArray(orders) ? orders : []).slice(0, 40).map((o) => { let no = check(x, o); const k = !o ? null : o.do === "jobs" || o.do === "heir" ? o.do : o.do === "build" ? "build" + o.city + o.what : o.do === "found" ? "found" + G.prov[o.cell] : o.do === "choose" ? "choose" + o.scene : o.do === "answer" ? "answer" + o.offer : null; if (!no && k && seen[k]) no = "That was ordered already."; const v = o && o.do === "build" ? priceOf(x, o.what) : o && o.do === "gift" ? o.gold : o && o.do === "scheme" ? 5 * worth(x) : 0; if (!no && gold + v > x.g.gold) no = "There is not enough gold for all of that."; if (no) return { order: o, ok: false, reason: no }; gold += v; if (k) seen[k] = 1; mine.push(copy(o)); return { order: o, ok: true }; });
     }
+    const mark = () => A.hash(JSON.stringify([E.events.length, E.allWars.length, cities.length, X.map((x) => (x.g ? [Math.round(people(x)), Math.round(x.g.grain), Math.round(x.g.gold), Math.round(x.g.army), Math.round(x.g.unrest * 10), Math.round(x.tech * 100), x.provs.length] : 0)), tale && tale.threads ? tale.threads.length : 0, scenes.map((q) => q.id)])).toString(36);
     const shot = (x) => ({ people: people(x), grain: x.g.grain, gold: x.g.gold, army: x.g.army, unrest: x.g.unrest, unity: x.g.unity, tech: x.tech, land: x.provs.length });
     function advance() {
       const me = X[player], from = E.t * 10; if (over || E.t + TICKS >= 1499) return { from, to: from, events: [], news: [], changes: [], rulerDied: false, ruler: me.g.ruler, heirs: [], offers: [], answers: [], battles: [], won: [], lost: [], notes: [], scenes: [], told: [], over: over || (over = { kind: "end", title: "The book is full", text: "There are no more pages. The world goes on without being written down." }) };
-      if (busy) throw new Error("A turn is already running."); busy = true; turn++; const orders = mine, before = shot(me), team = acts(); done.push({ turn, orders }); mine = []; answers = []; told = []; E.holdArmies(); for (const x of team) Object.assign(x.g, { tale: {}, grew: 0, ate: 0, earned: 0, lostNow: [], wonNow: [], coup: null });
+      if (busy) throw new Error("A turn is already running."); busy = true; turn++; const orders = mine, before = shot(me), team = acts(); const entry = { turn, orders }; done.push(entry); mine = []; answers = []; told = []; E.holdArmies(); for (const x of team) Object.assign(x.g, { tale: {}, grew: 0, ate: 0, earned: 0, lostNow: [], wonNow: [], coup: null });
       // everyone decides on what they knew this morning; then the orders are carried out, in an order that changes every turn
       const plans = team.map((x) => { if (x.id === player) return [x, orders]; const d = mind("decide")(view(x.id, true), x.g.temper, A.rng(`${seed}:mind:${x.id}:${turn}`)) || {}; for (const q of d.reasons || []) if (q.order && q.told && typeof q.order === "object") q.order.told = q.told; x.g.reasons = d.reasons || []; return [x, [...(d.orders || []).slice(0, 24), ...lesser(x)]]; });
       const r = A.rng(`${seed}:turn:${turn}`), queue = plans.map((p) => [r(), p]).sort((a, b) => a[0] - b[0]).map((p) => p[1]), old = new Set(offers.map((f) => f.id)); E.begin(); offers.forEach((f) => (f.fresh = false));
@@ -455,7 +457,7 @@
         for (const x of acts()) { if (x.g.lord && !here(X[x.g.lord.civ])) free(x, `There was no court left to pay.`); E.moveCap(x); if (!here(x) && !x.g.under) fallen(x, null, x.g.lost && x.g.lost.e); else if (here(x)) x.pop = sum(x.provs, (p) => p.pop); } if (k === TICKS - 1) { contacts(); relations(); } E.end();
       }
       const crown = {}; for (const x of acts()) { x.g.harvest = x.g.grew; x.g.income = x.g.earned; succession(x, crown); } const fresh = E.writeDown(); fresh.forEach(index); const rep = report(me, from, before, fresh, crown[player]); if (rep.news.length < 4 && daily(me, before, Math.max(1, 3 - rep.news.length))) { const more = E.writeDown(); more.forEach(index); for (const e of more) { rep.events.push(e.id); rep.news.push(item(e)); } }
-      if (A.Stories && !over) { const o = A.Stories.step(tale, view(player), rep, A.rng(`${seed}:tale:${turn}`)) || {}; tale = o.tale || tale; for (const f of o.effects || []) effect(me, f, f.finale ? 0.3 : 0.15); scenes = (o.scenes || []).slice(0, 2); } rep.scenes = scenes.slice(); rep.told = told.slice(); busy = false; return rep;
+      if (A.Stories && !over) { const o = A.Stories.step(tale, view(player), rep, A.rng(`${seed}:tale:${turn}`)) || {}; tale = o.tale || tale; for (const f of o.effects || []) effect(me, f, f.finale ? 0.3 : 0.15); scenes = (o.scenes || []).slice(0, 2); } rep.scenes = scenes.slice(); rep.told = told.slice(); entry.mark = mark(); busy = false; return rep;
     }
     function daily(x, before, count) { // when little happened: small things that are true all the same
       const g = x.g; if (!here(x)) return false; const c = E.biggest(x) || x.capP.city, n = c ? c.name : "the camp", hall = g.ruler, age = E.t * 10 - hall.born, d = x.pop - before.people, ds = g.unrest - before.unrest, L = [], add = (k, on, title, text, why1, from) => on && L.push([k, title, text, why1, from]), w = g.works[0], lean = Object.values(g.classes).length && CLASSES.slice().sort((a, b) => g.classes[a].mood - g.classes[b].mood)[0], nb = [...g.rel.entries()].filter(([i, l]) => l.met >= 0 && here(X[i])).sort((a, b) => b[1].fear - a[1].fear)[0];
@@ -502,10 +504,19 @@
 
     begin(); const realm = {
       get now() { return E.t * 10; }, get turn() { return turn; }, get player() { return player; }, get over() { return over; }, get tale() { return tale; }, get peril() { return peril; }, get scenes() { return scenes; }, get marks() { return marks; }, history: E.api, view: (id) => view(id), submit, advance, why, check: (civ, o) => (X[civ] && X[civ].g ? check(X[civ], o) : "There is no such people."),
-      save: () => ({ v: 1, seed, setup: copy(setup), log: copy(done) }), fork: () => create(world, seed, setup, copy(done)),
+      get mark() { return done.length ? done[done.length - 1].mark : null; }, save: () => ({ v: 2, rules: RULES, seed, setup: copy(setup), log: copy(done) }), fork: () => create(world, seed, setup, copy(done)),
       away(n, standing) { const l = []; for (let i = 0; i < clamp(Math.round(n) || 0, 0, 3) && !over; i++) { const d = mind("regent")(view(player), standing || {}) || {}; submit(d.orders || []); const sent = mine.slice(), rep = advance(); rep.orders = sent; l.push(rep); } return l; }
     };
     for (const d of log || []) { submit(d.orders); advance(); } return realm;
   }
-  A.Realm = { sites, canFound, create, load: (world, s) => { if (!s || s.v !== 1) throw new Error("This save cannot be read."); return create(world, s.seed, s.setup, s.log); }, LAWS, LAWTEXT, GOODTEXT, BUILDTEXT, BUILD: Object.keys(BUILD), TREATIES, SPINE, plainMind };
+  // A save is replayed turn by turn, and every turn is compared with the mark it left when it was played. If the two part ways, the old reign
+  // cannot go on here, and that is said aloud: error.code 'rules', with the last true turn and year. load(world, save, {until: turn}) gives
+  // the reign up to that turn, for those who would rather go on from there.
+  function load(world, s, opts) {
+    const no = (code, text, turn) => Object.assign(new Error(text), { code, turn: turn || 0, year: (turn || 0) * 30 }); if (!s || typeof s !== "object" || !Array.isArray(s.log) || !s.setup || ![1, 2].includes(s.v)) throw no("unreadable", "This save cannot be read."); const until = opts && opts.until !== undefined ? opts.until : s.log.length;
+    if (s.v === 1 && s.log.length && until > 0) throw no("rules", "This reign was begun under older rules. The world would not turn out the same today, so it cannot be continued here.");
+    if (s.rules > RULES) throw no("newer", "This reign was begun with a newer version of the game. Please reload the page.");
+    const realm = create(world, s.seed, s.setup); for (const d of s.log.slice(0, until)) { realm.submit(d.orders); realm.advance(); if (realm.mark !== d.mark) throw no("rules", `This reign was begun under older rules. Up to the year ${(d.turn - 1) * 30} the world is still the same, and after that it would turn out differently.`, d.turn - 1); } return realm;
+  }
+  A.Realm = { sites, canFound, create, load, RULES, LAWS, LAWTEXT, GOODTEXT, BUILDTEXT, BUILD: Object.keys(BUILD), TREATIES, SPINE, plainMind };
 })(typeof window !== "undefined" ? window : globalThis);
